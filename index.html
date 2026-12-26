@@ -375,6 +375,36 @@ body.lightbox-open{overflow:hidden}
   align-self:start;
   height:fit-content;
 }
+  /* FINAL PRODUCT SIZE ADJUSTMENT */
+.products{
+  align-items:start;
+}
+
+.products > .product{
+  align-self:start;
+  height:fit-content;
+}
+
+/* Illuminated Car Posters preview */
+.products > .product:nth-child(2) .illuminated-stage{
+  width:100%;
+  height:410px;
+  aspect-ratio:auto;
+  overflow:hidden;
+}
+
+.products > .product:nth-child(2) .illuminated-slide{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+@media(max-width:560px){
+  .products > .product:nth-child(2) .illuminated-stage{
+    height:350px;
+  }
+}
 </style>
 </head>
 <body>
