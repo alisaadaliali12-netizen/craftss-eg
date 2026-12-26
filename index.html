@@ -228,8 +228,21 @@ body.lightbox-open{overflow:hidden}
 <div class="productactions"><button class="btn" onclick="addMpower()">ADD TO BAG</button><button class="outlinebtn" onclick="orderMpower()">ORDER ON WHATSAPP</button></div><div class="mini-note">Fixed sizes: Wood 80 cm wide · Acrylic 100 cm wide.</div>
 </div></article>
 <article class="product">
-<div class="gallery"><img src="assets/neon-car-1.jpeg" alt="Illuminated rear view car wall art"><img src="assets/neon-car-2.webp" alt="Illuminated car poster close-up"><img src="assets/neon-car-3.webp" alt="Illuminated front and rear car art"></div>
-<div class="productbody"><div class="tag">02 · ILLUMINATED AUTOMOTIVE ART</div><h3>Illuminated Car Posters</h3><p>Automotive wall art with illuminated details. Standard size is 100 cm; custom sizes are available.</p>
+<div class="illuminated-gallery" id="illuminatedGallery">
+  <div class="illuminated-stage">
+    <img class="illuminated-slide" src="assets/illuminated-1.webp" alt="BMW illuminated car poster" style="display:block">
+    <img class="illuminated-slide" src="assets/illuminated-2.webp" alt="BMW illuminated wall art" style="display:none">
+    <img class="illuminated-slide" src="assets/illuminated-3.webp" alt="BMW white illuminated wall art" style="display:none">
+    <img class="illuminated-slide" src="assets/illuminated-4.webp" alt="Rear view illuminated car poster" style="display:none">
+    <img class="illuminated-slide" src="assets/illuminated-5.webp" alt="Porsche GT3 illuminated wall art" style="display:none">
+  </div>
+
+  <div class="illuminated-controls">
+    <button type="button" class="illuminated-arrow" onclick="changeIlluminatedSlide(-1)">&#10094;</button>
+    <span id="illuminatedSlideCount">1 / 5</span>
+    <button type="button" class="illuminated-arrow" onclick="changeIlluminatedSlide(1)">&#10095;</button>
+  </div>
+</div><div class="productbody"><div class="tag">02 · ILLUMINATED AUTOMOTIVE ART</div><h3>Illuminated Car Posters</h3><p>Automotive wall art with illuminated details. Standard size is 100 cm; custom sizes are available.</p>
 <div class="options"><div class="field"><label for="neonSize">Size</label><select id="neonSize" onchange="updateNeon()"><option value="Standard · 100 cm">Standard · 100 cm</option><option value="Custom size">Custom size</option></select></div><div class="field"><label>Price</label><div class="price" id="neonPrice">1,600 EGP</div></div></div>
 <div class="productactions"><button class="btn" onclick="addNeon()">ADD TO BAG</button><button class="outlinebtn" onclick="orderNeon()">CUSTOM SIZE / ORDER</button></div><div class="mini-note">Custom-size pricing is quoted according to the requested dimensions.</div>
 </div></article>
