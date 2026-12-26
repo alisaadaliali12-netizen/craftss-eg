@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -116,24 +117,25 @@ button,.btn,.outlinebtn{min-height:44px}
   .checkoutgrid .wide{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-  .deposit-policy{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #8b7046;background:#211b12;color:#f0d9aa;border-radius:4px}
+
+
+.deposit-policy{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #8b7046;background:#211b12;color:#f0d9aa;border-radius:4px}
 .deposit-policy strong{font-size:12px;letter-spacing:.12em}
 .deposit-policy span{font-size:11px;line-height:1.55;color:#e1d3ba}
 .checkoutgrid input[type=file]{height:auto;padding:10px;font-size:11px}
 .checkoutgrid small{color:#aaa;font-size:10px;line-height:1.5}
 .proofname{font-size:11px;color:#d8c49d;overflow-wrap:anywhere}
-
-
-/* M POWER GALLERY — image frame and controls are separate */
+  /* M POWER GALLERY — image frame and controls are separate */
 .mpower-gallery{display:flex;flex-direction:column;gap:0;background:#080808}
 .mpower-stage{position:relative;width:100%;height:clamp(280px,34vw,410px);overflow:hidden;background:#080808}
 .mpower-stage .mpower-slide{position:absolute;inset:0;width:100%;height:100%;display:none;object-fit:cover;object-position:center;grid-column:auto;filter:saturate(.96)}
+/* Third Wood photo: shift the visible image slightly downward in the preview */
+.mpower-stage .mpower-slide:nth-child(3){object-position:center 60%}
 .mpower-controls{min-height:62px;display:flex;justify-content:center;align-items:center;gap:22px;padding:10px 14px;background:linear-gradient(180deg,#11100e,#0b0b0a);border-top:1px solid #393329}
 .mpower-controls span{min-width:42px;text-align:center;color:#c8a96b;font-size:11px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
 .mpower-arrow{width:36px;min-height:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #716044;border-radius:50%;background:#17140f;color:#e6d2ad;font-size:13px;transition:background .2s,border-color .2s,color .2s,transform .2s}
 .mpower-arrow:hover{background:#c8a96b;border-color:#c8a96b;color:#15120c;transform:scale(1.06)}
 @media(max-width:560px){.mpower-stage{height:clamp(250px,78vw,360px)}.mpower-controls{min-height:56px;gap:20px}}
-
 
 /* SITE-WIDE IMAGE LIGHTBOX */
 .site-lightbox{
@@ -384,7 +386,7 @@ function changeMpowerSlide(direction){
   document.getElementById('mpowerSlideCount').textContent =
     (mpowerSlideIndex + 1) + ' / ' + count;
 }
-function addMpower(){const v=document.getElementById('mpowerMaterial').value;addItem('M Power Neon Sign — '+v+' ('+(v==='Wood'?'80 cm':'100 cm')+') — '+(v==='Wood'?'2,000':'3,000')+' EGP')}
+  function addMpower(){const v=document.getElementById('mpowerMaterial').value;addItem('M Power Neon Sign — '+v+' ('+(v==='Wood'?'80 cm':'100 cm')+') — '+(v==='Wood'?'2,000':'3,000')+' EGP')}
 function orderMpower(){const v=document.getElementById('mpowerMaterial').value;sendWhatsApp('Hello CRAFTSS_EG! I would like to order the M Power Neon Sign: '+v+', '+(v==='Wood'?'80 cm':'100 cm')+', '+(v==='Wood'?'2,000':'3,000')+' EGP.')}
 function updateNeon(){const custom=document.getElementById('neonSize').value==='Custom size';document.getElementById('neonPrice').textContent=custom?'Custom quote':'1,600 EGP'}
 function addNeon(){const v=document.getElementById('neonSize').value;if(v==='Custom size'){orderNeon();return}addItem('Illuminated Car Poster — Standard 100 cm — 1,600 EGP')}
