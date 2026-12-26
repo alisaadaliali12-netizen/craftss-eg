@@ -142,6 +142,70 @@ button,.btn,.outlinebtn{min-height:44px}
 .mpower-arrow:hover{background:#c8a96b;border-color:#c8a96b;color:#15120c;transform:scale(1.06)}
 @media(max-width:560px){.mpower-stage{height:clamp(250px,78vw,360px)}.mpower-controls{min-height:56px;gap:20px}}
 
+  /* ILLUMINATED CAR POSTERS GALLERY */
+.illuminated-gallery{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  background:#080808;
+}
+.illuminated-stage{
+  position:relative;
+  width:100%;
+  height:clamp(280px,34vw,410px);
+  overflow:hidden;
+  background:#080808;
+}
+.illuminated-stage .illuminated-slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:none;
+  object-fit:contain;
+  object-position:center;
+  max-width:100%;
+}
+.illuminated-controls{
+  min-height:62px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:22px;
+  padding:10px 14px;
+  background:linear-gradient(180deg,#11100e,#0b0b0a);
+  border-top:1px solid #393329;
+}
+.illuminated-controls span{
+  min-width:42px;
+  text-align:center;
+  color:#c8a96b;
+  font-size:11px;
+  letter-spacing:.12em;
+}
+.illuminated-arrow{
+  width:36px;
+  height:36px;
+  min-height:36px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #716044;
+  border-radius:50%;
+  background:#17140f;
+  color:#e6d2ad;
+  font-size:13px;
+}
+.illuminated-arrow:hover{
+  background:#c8a96b;
+  color:#15120c;
+}
+@media(max-width:560px){
+  .illuminated-stage{height:clamp(250px,78vw,360px)}
+}
 /* SITE-WIDE IMAGE LIGHTBOX */
 .site-lightbox{
   position:fixed;
@@ -367,6 +431,26 @@ function checkout(){
  const message='Hello CRAFTSS_EG! I would like to place an order.\n\nOrder ID: '+orderId+'\n\nItems:\n- '+bag.join('\n- ')+'\n\nCustomer: '+name+'\nPhone: '+phone+'\nGovernorate: '+governorate+'\nAddress: '+address+'\nPayment: InstaPay — 01007573479\nDeposit policy: 50% of the agreed total is required to confirm the order.\nTransfer screenshot: '+(proof?'I have selected the screenshot and will attach it to this WhatsApp chat now.':'I will send the screenshot in this WhatsApp chat after transferring the deposit.')+''+(notes?'\nNotes: '+notes:'')+'\n\nPlease confirm the final total and deposit amount.';
  if(!sheetsQueued) alert('Google Sheets is not connected yet. Your WhatsApp order message will still open. Please complete the Google Sheets setup to enable automatic order logging.');
  sendWhatsApp(message);
+}
+  let illuminatedSlideIndex = 0;
+
+function changeIlluminatedSlide(direction){
+  const images = document.querySelectorAll(
+    '#illuminatedGallery .illuminated-slide'
+  );
+
+  const count = images.length;
+
+  illuminatedSlideIndex =
+    (illuminatedSlideIndex + direction + count) % count;
+
+  images.forEach((img, i) => {
+    img.style.display =
+      i === illuminatedSlideIndex ? 'block' : 'none';
+  });
+
+  document.getElementById('illuminatedSlideCount').textContent =
+    (illuminatedSlideIndex + 1) + ' / ' + count;
 }
 let mpowerSlideIndex = 0;
 
