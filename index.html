@@ -409,6 +409,16 @@ body.lightbox-open{overflow:hidden}
 .illuminated-stage .illuminated-slide:nth-child(4){
   object-position:center bottom !important;
 }
+  /* REDUCE EMPTY SPACE BEFORE NEXT PRODUCT */
+.products > .product:nth-child(5){
+  margin-top:-85px;
+}
+
+@media(max-width:560px){
+  .products > .product:nth-child(5){
+    margin-top:0;
+  }
+}
 </style>
 </head>
 <body>
