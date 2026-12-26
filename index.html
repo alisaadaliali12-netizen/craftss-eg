@@ -366,23 +366,14 @@ body.lightbox-open{overflow:hidden}
   .site-lightbox img{max-width:96vw;max-height:82vh}
   .site-lightbox-close{top:10px;right:10px}
 }
-/* REMOVE EMPTY SPACES BETWEEN PRODUCT CARDS */
+/* RESTORE ORIGINAL PRODUCT GRID */
 .products{
-  display:flex;
-  flex-direction:column;
-  gap:20px;
-  align-items:stretch;
+  align-items:start;
 }
 
 .products > .product{
-  width:100%;
-  height:auto;
-  align-self:stretch;
-  margin:0;
-}
-
-.products > .product .productbody{
-  height:auto;
+  align-self:start;
+  height:fit-content;
 }
 </style>
 </head>
