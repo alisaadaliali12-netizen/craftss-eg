@@ -145,8 +145,19 @@ button,.btn,.outlinebtn{min-height:44px}
 <div class="sectionhead"><div><div class="eyebrow">THE ART OF AUTOMOTIVE DESIGN</div><h2>Signature pieces</h2><div class="muted">Choose a design, select your options and order directly through WhatsApp.</div></div></div>
 <div class="products">
 <article class="product">
-<div class="gallery"><img src="assets/mpower-1.jpeg" alt="M Power neon sign on wall"><img src="assets/mpower-2.jpeg" alt="M Power illuminated sign"><img src="assets/mpower-3.jpeg" alt="M Power sign detail"></div>
-<div class="productbody"><div class="tag">01 · M POWER COLLECTION</div><h3>M Power Neon Sign</h3><p>A bold illuminated M Power statement piece, available in two material editions.</p>
+<div class="gallery" id="mpowerGallery">
+  <img class="mpower-slide" src="assets/Neon M Lounge in a Modern Living Room (1).png" alt="M Power Wood edition" style="display:block">
+  <img class="mpower-slide" src="assets/mpower-3.jpeg" alt="M Power Wood edition" style="display:none">
+  <img class="mpower-slide" src="assets/mpower-5.jpeg" alt="M Power Wood edition" style="display:none">
+  <img class="mpower-slide" src="assets/mpower-2.jpeg" alt="M Power Acrylic edition" style="display:none">
+  <img class="mpower-slide" src="assets/mpower-1.jpeg" alt="M Power Acrylic edition" style="display:none">
+  <div style="display:flex;justify-content:center;align-items:center;gap:18px;padding:12px">
+    <button type="button" class="outlinebtn" onclick="changeMpowerSlide(-1)">&#10094;</button>
+    <span id="mpowerSlideCount">1 / 3</span>
+    <button type="button" class="outlinebtn" onclick="changeMpowerSlide(1)">&#10095;</button>
+  </div>
+</div>
+  <div class="productbody"><div class="tag">01 · M POWER COLLECTION</div><h3>M Power Neon Sign</h3><p>A bold illuminated M Power statement piece, available in two material editions.</p>
 <div class="options"><div class="field"><label for="mpowerMaterial">Material</label><select id="mpowerMaterial" onchange="updateMpower()"><option value="Wood">Wood · 80 cm</option><option value="Acrylic">Acrylic · 100 cm</option></select></div><div class="field"><label>Price</label><div class="price" id="mpowerPrice">2,000 EGP</div></div></div>
 <div class="productactions"><button class="btn" onclick="addMpower()">ADD TO BAG</button><button class="outlinebtn" onclick="orderMpower()">ORDER ON WHATSAPP</button></div><div class="mini-note">Fixed sizes: Wood 80 cm wide · Acrylic 100 cm wide.</div>
 </div></article>
@@ -242,8 +253,43 @@ function checkout(){
  if(!sheetsQueued) alert('Google Sheets is not connected yet. Your WhatsApp order message will still open. Please complete the Google Sheets setup to enable automatic order logging.');
  sendWhatsApp(message);
 }
-function updateMpower(){const acrylic=document.getElementById('mpowerMaterial').value==='Acrylic';document.getElementById('mpowerPrice').textContent=acrylic?'3,000 EGP':'2,000 EGP'}
-function addMpower(){const v=document.getElementById('mpowerMaterial').value;addItem('M Power Neon Sign — '+v+' ('+(v==='Wood'?'80 cm':'100 cm')+') — '+(v==='Wood'?'2,000':'3,000')+' EGP')}
+let mpowerSlideIndex = 0;
+
+function updateMpower(){
+  const acrylic = document.getElementById('mpowerMaterial').value === 'Acrylic';
+  const images = document.querySelectorAll('#mpowerGallery .mpower-slide');
+  const start = acrylic ? 3 : 0;
+  const count = acrylic ? 2 : 3;
+
+  mpowerSlideIndex = 0;
+
+  images.forEach((img, i) => {
+    img.style.display = (i === start) ? 'block' : 'none';
+  });
+
+  document.getElementById('mpowerPrice').textContent =
+    acrylic ? '3,000 EGP' : '2,000 EGP';
+
+  document.getElementById('mpowerSlideCount').textContent =
+    '1 / ' + count;
+}
+
+function changeMpowerSlide(direction){
+  const acrylic = document.getElementById('mpowerMaterial').value === 'Acrylic';
+  const images = document.querySelectorAll('#mpowerGallery .mpower-slide');
+  const start = acrylic ? 3 : 0;
+  const count = acrylic ? 2 : 3;
+
+  mpowerSlideIndex = (mpowerSlideIndex + direction + count) % count;
+
+  images.forEach((img, i) => {
+    img.style.display = (i === start + mpowerSlideIndex) ? 'block' : 'none';
+  });
+
+  document.getElementById('mpowerSlideCount').textContent =
+    (mpowerSlideIndex + 1) + ' / ' + count;
+}
+  function addMpower(){const v=document.getElementById('mpowerMaterial').value;addItem('M Power Neon Sign — '+v+' ('+(v==='Wood'?'80 cm':'100 cm')+') — '+(v==='Wood'?'2,000':'3,000')+' EGP')}
 function orderMpower(){const v=document.getElementById('mpowerMaterial').value;sendWhatsApp('Hello CRAFTSS_EG! I would like to order the M Power Neon Sign: '+v+', '+(v==='Wood'?'80 cm':'100 cm')+', '+(v==='Wood'?'2,000':'3,000')+' EGP.')}
 function updateNeon(){const custom=document.getElementById('neonSize').value==='Custom size';document.getElementById('neonPrice').textContent=custom?'Custom quote':'1,600 EGP'}
 function addNeon(){const v=document.getElementById('neonSize').value;if(v==='Custom size'){orderNeon();return}addItem('Illuminated Car Poster — Standard 100 cm — 1,600 EGP')}
