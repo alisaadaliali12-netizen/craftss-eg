@@ -1598,6 +1598,8 @@ function updateMiniatureGallery() {
 
   const second =
     document.getElementById('miniatureSlideTwo');
+  const third =
+  document.getElementById('miniatureSlideThree');
 
   miniatureSlideIndex = 0;
 
@@ -1620,25 +1622,27 @@ function updateMiniatureGallery() {
 
   second.src = miniatureActiveImages[1];
   second.style.display = 'none';
-
+third.src = miniatureActiveImages[2];
+third.style.display = 'none';
   document.getElementById('miniatureSlideCount').textContent =
-    '1 / 2';
-}
+'1 / 3';}
 
 function changeMiniatureSlide(direction) {
 
-  if (miniatureActiveImages.length < 2) return;
+  if (miniatureActiveImages.length < 3) return;
 
-  miniatureSlideIndex =
-    (miniatureSlideIndex + direction + miniatureActiveImages.length) %
-    miniatureActiveImages.length;
+miniatureSlideIndex =
+  (miniatureSlideIndex + direction + miniatureActiveImages.length) %
+  miniatureActiveImages.length;
 
-  document.getElementById('miniatureSlideOne').style.display =
-    miniatureSlideIndex === 0 ? 'block' : 'none';
+document.getElementById('miniatureSlideOne').style.display =
+  miniatureSlideIndex === 0 ? 'block' : 'none';
 
-  document.getElementById('miniatureSlideTwo').style.display =
-    miniatureSlideIndex === 1 ? 'block' : 'none';
+document.getElementById('miniatureSlideTwo').style.display =
+  miniatureSlideIndex === 1 ? 'block' : 'none';
 
+document.getElementById('miniatureSlideThree').style.display =
+  miniatureSlideIndex === 2 ? 'block' : 'none';
   document.getElementById('miniatureSlideCount').textContent =
     (miniatureSlideIndex + 1) + ' / ' +
     miniatureActiveImages.length;
