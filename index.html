@@ -304,9 +304,11 @@ body.lightbox-open{overflow:hidden}
   .checkoutgrid{grid-template-columns:1fr}
   .checkoutgrid .wide{grid-column:auto}
 }
-  /* Move only the second Custom Neon image down */
-#customNeonGallery .custom-neon-slide:nth-child(2) {
-  object-position: center 100% !important;
+ #customNeonGallery .custom-neon-slide:nth-child(2) {
+  object-fit: cover !important;
+  object-position: center bottom !important;
+  transform: scale(1.15) !important;
+  transform-origin: center bottom !important;
 }
 </style>
 </head>
