@@ -1602,16 +1602,18 @@ function updateMiniatureGallery() {
   miniatureSlideIndex = 0;
 
   if (stand === 'white') {
-    miniatureActiveImages = [
-      'assets/- miniature-garage-white-1.webp.jpg',
-      'assets/- miniature-garage-white-2.webp.jpg'
-    ];
-  } else {
-    miniatureActiveImages = [
-      'assets/- miniature-garage-black-1.webp.jpg',
-      'assets/- miniature-garage-black-2.webp.jpg'
-    ];
-  }
+  miniatureActiveImages = [
+    'assets/miniature-garage-main.webp.jpg',
+    'assets/- miniature-garage-white-1.webp.jpg',
+    'assets/- miniature-garage-white-2.webp.jpg'
+  ];
+} else {
+  miniatureActiveImages = [
+    'assets/miniature-garage-main-dark.webp.jpg.jpg',
+    'assets/- miniature-garage-black-1.webp.jpg',
+    'assets/- miniature-garage-black-2.webp.jpg'
+  ];
+}
 
   first.src = miniatureActiveImages[0];
   first.style.display = 'block';
