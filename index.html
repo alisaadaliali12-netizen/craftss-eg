@@ -461,6 +461,86 @@ margin-top:20px;}
   box-sizing:border-box !important;
   text-align:center !important;
 }
+  /* WOODEN CAR SILHOUETTES GALLERY */
+
+.wood-gallery{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  background:#080808;
+}
+
+.wood-stage{
+  position:relative;
+  width:100%;
+  height:410px;
+  overflow:hidden;
+  background:#080808;
+}
+
+.wood-stage .wood-slide{
+  display:none;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  cursor:zoom-in;
+}
+
+.wood-stage .wood-slide:first-child{
+  display:block;
+}
+
+.wood-controls{
+  min-height:62px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:22px;
+  padding:10px 14px;
+  background:linear-gradient(180deg,#11100e,#0b0b0a);
+  border-top:1px solid #393329;
+}
+
+.wood-controls span{
+  min-width:42px;
+  text-align:center;
+  color:#c8a96b;
+  font-size:11px;
+  letter-spacing:.12em;
+  font-variant-numeric:tabular-nums;
+}
+
+.wood-controls button{
+  width:36px;
+  height:36px;
+  border:1px solid #716044;
+  border-radius:50%;
+  background:#17140f;
+  color:#e6d2ad;
+  font-size:13px;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s;
+}
+
+.wood-controls button:hover{
+  background:#c8a96b;
+  border-color:#c8a96b;
+  color:#15120c;
+}
+
+@media(max-width:560px){
+  .wood-stage{
+    height:350px;
+  }
+
+  .wood-controls{
+    min-height:56px;
+    gap:20px;
+  }
+}
 </style>
 </head>
 <body>
@@ -519,8 +599,20 @@ margin-top:20px;}
 <div class="productactions"><button class="btn" onclick="addNeon()">ADD TO BAG</button><button class="outlinebtn" onclick="orderNeon()">CUSTOM SIZE / ORDER</button></div><div class="mini-note">Custom-size pricing is quoted according to the requested dimensions.</div>
 </div></article>
 <article class="product">
-<div class="gallery"><img src="assets/wood-silhouette-1.jpeg" alt="Wooden car silhouette side profile"><img src="assets/wood-silhouette-2.jpeg" alt="Collection of wooden car silhouettes"><img src="assets/wood-silhouette-4.jpeg" alt="Detailed wooden car silhouette"></div>
-<div class="productbody"><div class="tag">03 · WOODEN COLLECTION</div><h3>Wooden Car Silhouettes</h3><p>Custom car outlines made to celebrate your favourite model. Any car can be requested.</p>
+<div class="wood-gallery" id="woodGallery">
+  <div class="wood-stage">
+    <img class="wood-slide" src="assets/wood-main.webp.jpg" alt="Wooden Car Silhouettes Collection">
+    <img class="wood-slide" src="assets/wood-2.webp.jpg" alt="Wooden Car Silhouettes">
+    <img class="wood-slide" src="assets/wood-3.webp.jpg" alt="Wooden Car Silhouettes">
+    <img class="wood-slide" src="assets/wood-4.webp.jpg" alt="Wooden Car Silhouettes">
+  </div>
+  <div class="wood-controls">
+    <button type="button" onclick="changeWoodSlide(-1)">&#10094;</button>
+    <span id="woodSlideCount">1 / 4</span>
+    <button type="button" onclick="changeWoodSlide(1)">&#10095;</button>
+  </div>
+</div>
+  <div class="productbody"><div class="tag">03 · WOODEN COLLECTION</div><h3>Wooden Car Silhouettes</h3><p>Custom car outlines made to celebrate your favourite model. Any car can be requested.</p>
 <div class="options"><div class="field"><label for="woodStyle">Design style · 100 cm</label><select id="woodStyle" onchange="updateWood()"><option value="Front + Side View">Front + Side View</option><option value="Side View Only">Side View Only</option></select></div><div class="field"><label>Price</label><div class="price" id="woodPrice">900 EGP</div></div></div>
 <div class="productactions"><button class="btn" onclick="addWood()">ADD TO BAG</button><button class="outlinebtn" onclick="orderWood()">CHOOSE YOUR CAR</button></div><div class="mini-note">Standard size: 100 cm. Available for any car model in either style.</div>
 </div></article>
@@ -711,5 +803,23 @@ function customNeon(){sendWhatsApp('Hello CRAFTSS_EG! I would like a custom acry
 function order3d(category){sendWhatsApp('Hello CRAFTSS_EG! I am interested in: '+category+'. I would like to discuss a custom size/design and receive a quote.')}
 function generalCustom(){sendWhatsApp('Hello CRAFTSS_EG! I have a custom product idea. Please contact me to discuss the design, size and price.')}
 document.getElementById('paymentProof').addEventListener('change',function(){document.getElementById('proofName').textContent=this.files[0]?this.files[0].name:'No file selected'});
+/* WOODEN CAR SILHOUETTES SLIDER */
+
+let woodSlideIndex = 0;
+
+function changeWoodSlide(direction){
+  const slides = document.querySelectorAll('#woodGallery .wood-slide');
+
+  if (!slides.length) return;
+
+  woodSlideIndex = (woodSlideIndex + direction + slides.length) % slides.length;
+
+  slides.forEach((slide, index) => {
+    slide.style.display = index === woodSlideIndex ? 'block' : 'none';
+  });
+
+  document.getElementById('woodSlideCount').textContent =
+    (woodSlideIndex + 1) + ' / ' + slides.length;
+}
 </script>
 </body></html>
