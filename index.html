@@ -625,6 +625,84 @@ margin-top:20px;}
     min-height: 56px;
   }
 }
+  /* CUSTOM NEON GALLERY */
+
+.custom-neon-gallery {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #080808;
+}
+
+.custom-neon-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(280px, 34vw, 410px);
+  overflow: hidden;
+  background: #080808;
+}
+
+.custom-neon-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  object-fit: cover;
+  object-position: center;
+  cursor: zoom-in;
+}
+
+.custom-neon-controls {
+  min-height: 62px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #11100e, #0b0b0a);
+  border-top: 1px solid #393329;
+}
+
+.custom-neon-controls span {
+  min-width: 42px;
+  text-align: center;
+  color: #c8a96b;
+  font-size: 11px;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.custom-neon-controls button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #716044;
+  border-radius: 50%;
+  background: #17140f;
+  color: #e6d2ad;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.custom-neon-controls button:hover {
+  background: #c8a96b;
+  border-color: #c8a96b;
+  color: #15120c;
+}
+
+@media(max-width:560px) {
+  .custom-neon-stage {
+    height: clamp(250px, 78vw, 360px);
+  }
+
+  .custom-neon-controls {
+    min-height: 56px;
+  }
+}
 </style>
 </head>
 <body>
@@ -764,8 +842,36 @@ margin-top:20px;}
 </div>
 </article>
 <article class="product">
-<div class="gallery"><img src="assets/custom-neon-1.webp" alt="Custom pink neon silhouette sign"><img src="assets/custom-neon-2.webp" alt="Custom neon script sign"><img src="assets/custom-neon-3.webp" alt="Custom orange neon animal sign"></div>
-<div class="productbody"><div class="tag">05 · MADE-TO-ORDER</div><h3>Custom Acrylic Neon Signs</h3><p>Your idea, your colours, your shape. Request a custom neon sign in the design and size you want.</p>
+<div class="custom-neon-gallery" id="customNeonGallery">
+  <div class="custom-neon-stage">
+    <img class="custom-neon-slide"
+         src="assets/custom-neon-main.webp.png"
+         alt="Custom Neon Main"
+         style="display:block">
+
+    <img class="custom-neon-slide"
+         src="assets/custom-neon-2.webp.jpg"
+         alt="Custom Neon Sign"
+         style="display:none">
+
+    <img class="custom-neon-slide"
+         src="assets/custom-neon-3.webp.webp"
+         alt="Custom Neon Sign"
+         style="display:none">
+
+    <img class="custom-neon-slide"
+         src="assets/custom-neon-4.webp.webp"
+         alt="Custom Neon Sign"
+         style="display:none">
+  </div>
+
+  <div class="custom-neon-controls">
+    <button type="button" onclick="changeCustomNeonSlide(-1)">&#10094;</button>
+    <span id="customNeonSlideCount">1 / 4</span>
+    <button type="button" onclick="changeCustomNeonSlide(1)">&#10095;</button>
+  </div>
+</div>
+  <div class="productbody"><div class="tag">05 · MADE-TO-ORDER</div><h3>Custom Acrylic Neon Signs</h3><p>Your idea, your colours, your shape. Request a custom neon sign in the design and size you want.</p>
 <div class="price">Custom quote <small>· based on size & design</small></div>
 <div class="productactions"><button class="btn" onclick="customNeon()">CREATE YOUR DESIGN</button><button class="outlinebtn" onclick="customNeon()">GET A QUOTE</button></div><div class="mini-note">Choose your preferred colour, shape, design and dimensions with our team.</div>
 </div></article>
@@ -982,6 +1088,30 @@ function changeTableauSlide(direction) {
 
   document.getElementById('tableauSlideCount').textContent =
     (tableauSlideIndex + 1) + ' / ' + slides.length;
+}
+  // باقي أكواد الموقع
+
+/* CUSTOM NEON SIGNS SLIDER */
+
+let customNeonSlideIndex = 0;
+
+function changeCustomNeonSlide(direction) {
+  const slides = document.querySelectorAll(
+    '#customNeonGallery .custom-neon-slide'
+  );
+
+  if (!slides.length) return;
+
+  customNeonSlideIndex =
+    (customNeonSlideIndex + direction + slides.length) % slides.length;
+
+  slides.forEach((slide, index) => {
+    slide.style.display =
+      index === customNeonSlideIndex ? 'block' : 'none';
+  });
+
+  document.getElementById('customNeonSlideCount').textContent =
+    (customNeonSlideIndex + 1) + ' / ' + slides.length;
 }
 </script>
 </body></html>
