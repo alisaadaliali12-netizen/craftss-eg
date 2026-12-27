@@ -1,596 +1,307 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-
-<title>CRAFTSS_EG | Automotive Art & Custom Creations</title>
-
-<meta name="description" content="Premium automotive wall art, illuminated signs, wooden silhouettes and custom 3D creations by CRAFTSS_EG.">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<meta name="description" content="CRAFTSS_EG — automotive wall art, illuminated signs, wooden silhouettes and custom 3D creations. Made in Egypt.">
+<title>CRAFTSS_EG — Automotive Art & Custom Creations</title>
 <style>
-:root{
-  --bg:#090909;
-  --panel:#141311;
-  --panel2:#1c1915;
-  --line:#393329;
-  --gold:#c8a96b;
-  --gold2:#e2c78e;
-  --white:#f5f3ef;
-  --muted:#aaa49a;
-  --max:1220px;
-}
-
-*{
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  letter-spacing:.01em;
-}
-
-body.lightbox-open{
-  overflow:hidden;
-}
-
-a{
-  color:inherit;
-  text-decoration:none;
-}
-
-button,input,select,textarea{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
-
-.wrap{
-  width:min(var(--max),calc(100% - 44px));
-  margin:auto;
-}
-
-/* ANNOUNCEMENT */
-
-.announcement{
-  background:var(--gold);
-  color:#17130c;
-  text-align:center;
-  padding:11px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.18em;
-}
-
-/* HEADER */
-
-header{
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:rgba(9,9,9,.96);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-
-.nav{
-  height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.logo img{
-  display:block;
-  width:90px;
-  height:64px;
-  object-fit:contain;
-}
-
-.navlinks{
-  display:flex;
-  gap:28px;
-  font-size:10px;
-  letter-spacing:.16em;
-  color:#d0c9bd;
-}
-
-.navlinks a:hover{
-  color:var(--gold);
-}
-
-.bag{
-  background:transparent;
-  border:1px solid #766448;
-  color:var(--white);
-  padding:12px 17px;
-  font-size:10px;
-  letter-spacing:.1em;
-}
-
-/* HERO */
-
-.hero{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:45px;
-  align-items:center;
-  padding:75px 0 65px;
-}
-
-.eyebrow{
-  color:var(--gold);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.23em;
-}
-
-.hero h1{
-  font-size:clamp(43px,6vw,78px);
-  line-height:.96;
-  letter-spacing:-.065em;
-  margin:22px 0;
-}
-
-.hero h1 span{
-  color:var(--gold);
-}
-
-.hero p{
-  color:#b8b2a8;
-  font-size:14px;
-  line-height:1.9;
-  max-width:510px;
-}
-
-.actions{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:28px;
-}
-
-.heroimage{
-  height:480px;
-  overflow:hidden;
-  border:1px solid #51432e;
-  background:#101010;
-}
-
-.heroimage img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-}
-
-/* BUTTONS */
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:45px;
-  padding:13px 19px;
-  border:1px solid var(--gold);
-  background:linear-gradient(135deg,var(--gold2),#b18d50);
-  color:#17130c;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:.11em;
-  transition:.2s;
-}
-
-.btn:hover{
-  filter:brightness(1.1);
-  transform:translateY(-2px);
-}
-
-.btn.alt{
-  background:transparent;
-  color:white;
-  border-color:#655943;
-}
-
-.outlinebtn{
-  min-height:44px;
-  padding:12px;
-  border:1px solid #716044;
-  background:transparent;
-  color:#e9dfcf;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.07em;
-  transition:.2s;
-}
-
-.outlinebtn:hover{
-  background:var(--gold);
-  color:#17130c;
-}
-
-/* SECTIONS */
-
-.section{
-  padding:55px 0;
-}
-
-.sectionhead{
-  margin-bottom:25px;
-  padding-bottom:18px;
-  border-bottom:1px solid var(--line);
-}
-
-.sectionhead h2{
-  margin:10px 0;
-  font-size:clamp(28px,4vw,39px);
-  font-weight:500;
-  letter-spacing:-.05em;
-}
-
-.muted{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
-}
-
-/* PRODUCTS */
-
-.products{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  align-items:start;
-  gap:18px;
-}
-
-.product{
-  min-width:0;
-  align-self:start;
-  background:linear-gradient(160deg,#191714,#10100f);
-  border:1px solid var(--line);
-  transition:transform .25s,border-color .25s;
-}
-
-.product:hover{
-  transform:translateY(-3px);
-  border-color:#806b48;
-}
-
-.productbody{
-  padding:21px;
-}
-
-.tag{
-  color:var(--gold);
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:.18em;
-}
-
-.product h3{
-  margin:10px 0 8px;
-  font-size:21px;
-  font-weight:550;
-  letter-spacing:-.025em;
-}
-
-.product p{
-  margin:0 0 15px;
-  color:#b2aca2;
-  font-size:12px;
-  line-height:1.75;
-}
-
-.price{
-  color:var(--gold2);
-  font-size:18px;
-  font-weight:800;
-}
-
-.price small{
-  color:var(--muted);
-  font-size:10px;
-  font-weight:400;
-}
-
-/* PRODUCT OPTIONS */
-
-.options{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin:17px 0;
-}
-
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  min-width:0;
-}
-
-.field label{
-  color:#bcb5a8;
-  font-size:9px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-
-.field input,
-.field select{
-  width:100%;
-  min-width:0;
-  height:43px;
-  padding:10px;
-  border:1px solid #494032;
-  border-radius:2px;
-  background:#0b0b0a;
-  color:white;
-  font-size:12px;
-}
-
-.field input:focus,
-.field select:focus{
-  outline:1px solid var(--gold);
-}
-
-.productactions{
-  display:flex;
-  gap:9px;
-  margin-top:16px;
-}
-
-.productactions>*{
-  flex:1;
-}
-
-.mini-note{
-  margin-top:11px;
-  color:#928a7d;
-  font-size:10px;
-  line-height:1.65;
-}
-
-/* GALLERY SHARED */
-
-.gallerybox{
-  width:100%;
-  background:#080808;
-  overflow:hidden;
-}
-
-.gallery-stage{
-  position:relative;
-  width:100%;
-  aspect-ratio:1/1;
-  overflow:hidden;
-  background:#080808;
-}
-
-.gallery-stage img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  display:none;
-  object-fit:cover;
-  object-position:center;
-  cursor:zoom-in;
-}
-
-.gallery-stage img.active{
-  display:block;
-}
-
-.gallery-controls{
-  min-height:60px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:22px;
-  background:#11100e;
-  border-top:1px solid var(--line);
-}
-
-.gallery-controls span{
-  min-width:45px;
-  text-align:center;
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:.12em;
-  font-variant-numeric:tabular-nums;
-}
-
-.arrow{
-  width:36px;
-  height:36px;
-  min-height:36px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:0;
-  border:1px solid #716044;
-  border-radius:50%;
-  background:#17140f;
-  color:#e6d2ad;
-  font-size:14px;
-}
-
-.arrow:hover{
-  background:var(--gold);
-  color:#17130c;
-}
-
-/* 3D COLLECTION */
-
-.threegrid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-
-.threecard{
-  border:1px solid var(--line);
-  background:var(--panel);
-}
-
-.threecard img{
-  display:block;
-  width:100%;
-  height:220px;
-  object-fit:cover;
-}
-
-.threecard div{
-  padding:17px;
-}
-
-.threecard h3{
-  margin:0 0 8px;
-  font-size:16px;
-}
-
-.threecard p{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
-}
-
-/* CUSTOM BANNER */
-
-.customband{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
-  padding:35px;
-  border:1px solid #51432e;
-  background:linear-gradient(110deg,#211c14,#10100f);
-}
-
-.customband h2{
-  margin:10px 0;
-  font-size:30px;
-  letter-spacing:-.05em;
-}
-
-.customband p{
-  max-width:590px;
-  color:#b2aca2;
-  font-size:13px;
-  line-height:1.8;
-}
-
-/* FOOTER */
-
-footer{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-  padding:30px 0;
-  border-top:1px solid var(--line);
-  color:#999185;
-  font-size:10px;
-}
-
-.footbrand{
-  color:var(--gold2);
-  font-weight:800;
-  letter-spacing:.17em;
-}
-
-/* MOBILE */
+:root{--bg:#090909;--panel:#121212;--panel2:#1b1a18;--line:#34302a;--muted:#a5abb3;--white:#f5f6f7;--accent:#c8a96b;--max:1220px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+.announcement{padding:10px 14px;text-align:center;background:#d8ff3e;color:#10120a;font-size:10px;font-weight:900;letter-spacing:.15em}
+header{position:sticky;top:0;z-index:8;background:#08090beF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo img{display:block;width:92px;height:68px;object-fit:cover;background:#fff}
+.navlinks{display:flex;gap:28px;font-size:11px;letter-spacing:.13em;color:#c7cbd0}
+.navlinks a:hover{color:var(--accent)}
+.bag{background:transparent;border:1px solid #687079;color:#fff;padding:11px 16px;border-radius:2px;font-size:11px;letter-spacing:.08em}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;padding:76px 0 62px}
+.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--accent);font-weight:800}
+.hero h1{font-size:clamp(42px,6.5vw,82px);line-height:.94;letter-spacing:-.065em;margin:20px 0}
+.hero h1 span{color:var(--accent)}
+.hero p{max-width:520px;color:#b4bac1;line-height:1.85;font-size:14px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 20px;background:var(--accent);color:#11140b;border:1px solid var(--accent);font-weight:900;font-size:10px;letter-spacing:.12em}
+.btn.alt{background:transparent;color:#fff;border-color:#59616b}
+.heroimage{height:490px;position:relative;overflow:hidden;background:#101318;border:1px solid #303640}
+.heroimage img{width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:.87}
+.heroimage:after{content:"CRAFTED TO LIGHT UP YOUR SPACE";position:absolute;bottom:18px;left:18px;font-size:9px;letter-spacing:.2em;color:#fff;text-shadow:0 2px 10px #000}
+.section{padding:58px 0}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:20px}
+.section h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.045em;margin:9px 0}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.product{background:var(--panel);border:1px solid var(--line);min-width:0}
+.gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 130px;gap:4px;background:#08090b}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;background:#171b20}
+.gallery img:first-child{grid-column:1/3}
+.productbody{padding:20px}
+.tag{font-size:9px;letter-spacing:.18em;color:var(--accent);font-weight:800}
+.product h3{font-size:20px;margin:9px 0 7px}
+.product p{font-size:12px;color:#aeb4bc;line-height:1.7;margin:0 0 16px}
+.price{font-size:17px;font-weight:800;color:#fff}
+.price small{font-size:10px;color:#aeb4bc;font-weight:500}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:9px;color:#aeb4bc;letter-spacing:.12em;text-transform:uppercase}
+.field select,.field input{width:100%;background:#090b0e;border:1px solid #353b43;color:#fff;padding:11px 10px;border-radius:0;font-size:12px;min-width:0}
+.productactions{display:flex;gap:9px;margin-top:16px}
+.productactions button{flex:1}
+.outlinebtn{padding:13px 12px;background:transparent;border:1px solid #515963;color:white;font-size:10px;font-weight:800;letter-spacing:.08em}
+.mini-note{font-size:10px;color:#89919b;margin-top:10px;line-height:1.6}
+.collectiongrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.collection{min-height:150px;padding:22px;border:1px solid var(--line);background:linear-gradient(145deg,#191e23,#0d1013);display:flex;flex-direction:column;justify-content:space-between}
+.collection b{font-size:16px}
+.collection span{font-size:9px;color:var(--accent);letter-spacing:.16em}
+.threegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.threecard{border:1px solid var(--line);background:var(--panel)}
+.threecard img{width:100%;height:220px;object-fit:cover;display:block}
+.threecard div{padding:16px}
+.threecard h3{font-size:15px;margin:0 0 7px}
+.threecard p{font-size:11px;color:#aeb4bc;line-height:1.65;margin:0 0 14px}
+.customband{padding:35px;border:1px solid var(--line);background:linear-gradient(110deg,#171d22,#0c0e11);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.customband h2{font-size:30px;margin:9px 0}
+.customband p{max-width:590px;color:#aeb4bc;font-size:13px;line-height:1.75}
+footer{border-top:1px solid var(--line);padding:30px 0;color:#89919b;font-size:10px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footbrand{color:#fff;letter-spacing:.13em;font-weight:800}
+.drawer{position:fixed;inset:0;background:#000b;z-index:20;display:none;justify-content:flex-end}
+.drawer.open{display:flex}
+.cartbox{width:min(440px,100%);height:100%;background:#101317;border-left:1px solid #343a42;padding:24px;display:flex;flex-direction:column}
+.carthead{display:flex;justify-content:space-between;align-items:center}
+.carthead h3{margin:0}
+.close{background:none;border:0;color:white;font-size:26px}
+.cartitems{flex:1;overflow:auto;margin:20px 0}
+.cartline{border-bottom:1px solid #333a42;padding:14px 0;display:flex;justify-content:space-between;gap:15px;font-size:12px}
+.cartline button{background:none;border:0;color:#aaa}
+.cartfoot{border-top:1px solid #333a42;padding-top:18px}
+.cartfoot p{font-size:11px;color:#aeb4bc;line-height:1.6}
+.empty{color:#aeb4bc;font-size:13px}
+.mobilehint{display:none}
+
+/* PREMIUM REFINEMENTS */
+body{letter-spacing:.005em;background:radial-gradient(ellipse at 50% -20%,#1b1915 0%,#090909 48%)}
+.announcement{background:#c8a96b;color:#15120c;letter-spacing:.19em}
+header{background:rgba(9,9,9,.94);border-bottom-color:#393329}
+.logo img{background:#f4f0e8;padding:3px}
+.navlinks{letter-spacing:.17em}
+.bag{border-color:#8b7755;color:#e7dcc8}
+.bag:hover,.outlinebtn:hover,.btn.alt:hover{border-color:#c8a96b;color:#c8a96b}
+.btn{background:linear-gradient(135deg,#e2c78e,#b18d50);border-color:#c8a96b;color:#17130c;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hero{padding-top:92px;padding-bottom:78px}
+.hero h1{font-weight:650;letter-spacing:-.075em}
+.hero h1 span{color:#c8a96b}
+.heroimage{border-color:#51432e;box-shadow:0 24px 70px #0009}
+.heroimage:after{color:#e7dcc8;letter-spacing:.24em}
+.eyebrow,.tag{color:#c8a96b}
+.sectionhead{border-bottom:1px solid #302a20;padding-bottom:17px}
+.section h2{font-weight:550;letter-spacing:-.055em}
+.product{background:linear-gradient(160deg,#171614,#101010);border-color:#393329;transition:transform .25s,border-color .25s,box-shadow .25s}
+.product:hover{transform:translateY(-4px);border-color:#806b48;box-shadow:0 20px 55px #0008}
+.gallery{background:#080808}
+.gallery img{filter:saturate(.92);transition:filter .25s}
+.product:hover .gallery img{filter:saturate(1.06)}
+.productbody{padding:23px}
+.product h3{font-weight:550;letter-spacing:-.025em}
+.price{color:#e4c78c}
+.field select,.field input{border-color:#494032;background:#0b0b0a}
+.field select:focus,.field input:focus{outline:1px solid #c8a96b}
+.outlinebtn{border-color:#716044;color:#e9dfcf;transition:.2s}
+.collection{border-color:#3b3328;background:linear-gradient(145deg,#211d17,#0e0e0d);transition:transform .2s,border-color .2s}
+.collection:hover{transform:translateY(-3px);border-color:#a18454}
+.collection span{color:#c8a96b}
+.threecard{background:#141311;border-color:#393329}
+.threecard img{filter:saturate(.88)}
+.customband{border-color:#51432e;background:linear-gradient(110deg,#211c14,#10100f)}
+.customband h2{letter-spacing:-.05em}
+footer{border-color:#393329}
+.footbrand{color:#d9c49b;letter-spacing:.2em}
 
 @media(max-width:800px){
-  .hero{
-    grid-template-columns:1fr;
-    gap:25px;
-    padding:45px 0;
-  }
-
-  .heroimage{
-    height:350px;
-  }
-
-  .navlinks{
-    display:none;
-  }
-
-  .threegrid{
-    grid-template-columns:1fr;
-  }
-
-  .customband{
-    display:block;
-  }
-
-  .customband .btn{
-    margin-top:15px;
-  }
+.hero{grid-template-columns:1fr;padding:48px 0 35px;gap:25px}
+.heroimage{height:350px}
+.navlinks{display:none}
+.products{grid-template-columns:1fr}
+.collectiongrid{grid-template-columns:1fr 1fr}
+.threegrid{grid-template-columns:1fr}
+.threecard{display:grid;grid-template-columns:130px 1fr}
+.threecard img{height:100%;min-height:155px}
+.customband{display:block;padding:25px}
+.customband .btn{margin-top:10px}
+}
+@media(max-width:480px){
+.wrap{width:calc(100% - 28px)}
+.nav{height:68px}
+.logo img{width:80px;height:58px}
+.heroimage{height:300px}
+.gallery{grid-template-rows:190px 105px}
+.options{grid-template-columns:1fr}
+.collectiongrid{grid-template-columns:1fr 1fr}
+.section{padding:40px 0}
+.productbody{padding:16px}
+.productactions{flex-direction:column}
+.announcement{font-size:9px}
+.threecard{grid-template-columns:110px 1fr}
 }
 
+/* MOBILE + CHECKOUT POLISH */
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn,.outlinebtn{min-height:44px}
+.drawer{padding:0}
+.cartbox{overflow:hidden}
+.cartitems{min-height:90px}
+.checkoutgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.checkoutgrid label{display:flex;flex-direction:column;gap:6px;color:#d8d0c2;font-size:11px;letter-spacing:.04em}
+.checkoutgrid input,.checkoutgrid select,.checkoutgrid textarea{width:100%;min-width:0;border:1px solid #494032;border-radius:3px;background:#0b0b0a;color:#fff;padding:11px;font:inherit;font-size:13px}
+.checkoutgrid input,.checkoutgrid select{height:42px}
+.checkoutgrid textarea{resize:vertical}
+.checkoutgrid .wide{grid-column:1/-1}
+.checkouthint{font-size:10px!important;color:#aaa!important;margin:8px 0 12px}
+.cartfoot{max-height:55vh;overflow:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+@media(min-width:801px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+header{position:sticky;top:0;z-index:15}
+.nav{gap:12px}
+.bag{padding:10px 13px}
+.hero{grid-template-columns:1fr}
+.heroimage{height:clamp(230px,58vw,360px)}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.productbody{padding:16px}
+.product h3{font-size:18px}
+.product p{font-size:12px}
+.gallery{grid-template-rows:clamp(145px,28vw,220px) 90px}
+.productactions{flex-wrap:wrap}
+.productactions>*{flex:1 1 100%}
+.customband{gap:14px}
+}
 @media(max-width:560px){
-  .wrap{
-    width:calc(100% - 28px);
-  }
+.wrap{width:calc(100% - 28px)}
+.nav{height:62px}
+.logo img{width:72px;height:52px}
+.bag{font-size:10px;letter-spacing:.08em}
+.hero{padding:34px 0 28px}
+.hero h1{font-size:clamp(42px,12vw,62px);line-height:.98}
+.heroimage{height:260px}
+.products{grid-template-columns:1fr;gap:16px}
+.gallery{grid-template-rows:220px 105px}
+.productbody{padding:18px}
+.productactions{flex-direction:row}
+.productactions>*{flex:1 1 calc(50% - 6px);font-size:10px;padding:12px 8px}
+.options{grid-template-columns:1fr}
+.collectiongrid{grid-template-columns:1fr 1fr;gap:10px}
+.section{padding:34px 0}
+.section h2{font-size:28px}
+.threecard{grid-template-columns:100px 1fr}
+.drawer{align-items:flex-end}
+.cartbox{width:100%;height:min(92dvh,850px);border-left:0;border-top:1px solid #343a42;border-radius:14px 14px 0 0;padding:18px 16px calc(14px + env(safe-area-inset-bottom))}
+.cartfoot{max-height:60vh}
+.checkoutgrid{grid-template-columns:1fr}
+.checkoutgrid .wide{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-  .nav{
-    height:65px;
-  }
+.deposit-policy{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #8b7046;background:#211b12;color:#f0d9aa;border-radius:4px}
+.deposit-policy strong{font-size:12px;letter-spacing:.12em}
+.deposit-policy span{font-size:11px;line-height:1.55;color:#e1d3ba}
+.checkoutgrid input[type=file]{height:auto;padding:10px;font-size:11px}
+.checkoutgrid small{color:#aaa;font-size:10px;line-height:1.5}
+.proofname{font-size:11px;color:#d8c49d;overflow-wrap:anywhere}
 
-  .logo img{
-    width:76px;
-    height:55px;
-  }
+/* M POWER GALLERY */
+.mpower-gallery{display:flex;flex-direction:column;gap:0;background:#080808}
+.mpower-stage{position:relative;width:100%;height:clamp(280px,34vw,410px);overflow:hidden;background:#080808}
+.mpower-stage .mpower-slide{position:absolute;inset:0;width:100%;height:100%;display:none;object-fit:cover;object-position:center;grid-column:auto;filter:saturate(.96)}
+.mpower-controls{width:100%;min-height:62px;display:flex;justify-content:center;align-items:center;gap:22px;padding:10px 14px;box-sizing:border-box;background:linear-gradient(180deg,#11100e,#0b0b0a);border-top:1px solid #393329}
+.mpower-controls span{min-width:42px;text-align:center;color:#c8a96b;font-size:11px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.mpower-arrow{width:36px;min-height:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #716044;border-radius:50%;background:#17140f;color:#e6d2ad;font-size:13px}
+.mpower-arrow:hover{background:#c8a96b;border-color:#c8a96b;color:#15120c}
+@media(max-width:560px){.mpower-stage{height:clamp(250px,78vw,360px)}.mpower-controls{min-height:56px;gap:20px}}
 
-  .hero h1{
-    font-size:clamp(42px,12vw,62px);
-  }
+/* ILLUMINATED GALLERY */
+.illuminated-gallery{display:flex;flex-direction:column;width:100%;min-width:0;overflow:hidden;background:#080808}
+.illuminated-stage{position:relative;width:100%;aspect-ratio:1/1;height:auto;overflow:hidden;background:#080808}
+.illuminated-stage .illuminated-slide{position:absolute;inset:0;width:100%;height:100%;display:none;object-fit:cover;object-position:center;max-width:100%}
+.illuminated-controls{min-height:62px;display:flex;justify-content:center;align-items:center;gap:22px;padding:10px 14px;background:linear-gradient(180deg,#11100e,#0b0b0a);border-top:1px solid #393329}
+.illuminated-controls span{min-width:42px;text-align:center;color:#c8a96b;font-size:11px;letter-spacing:.12em}
+.illuminated-arrow{width:36px;height:36px;min-height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #716044;border-radius:50%;background:#17140f;color:#e6d2ad;font-size:13px}
+.illuminated-arrow:hover{background:#c8a96b;color:#15120c}
+@media(max-width:560px){.illuminated-stage{aspect-ratio:1/1;height:auto}}
+.products{align-items:start}
+.products>.product{align-self:start;height:fit-content}
+.products>.product:nth-child(2) .illuminated-stage{width:100%;height:410px;aspect-ratio:auto;overflow:hidden}
+.products>.product:nth-child(2) .illuminated-slide{width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:560px){.products>.product:nth-child(2) .illuminated-stage{height:350px}}
 
-  .heroimage{
-    height:270px;
-  }
+/* WOOD GALLERY */
+.wood-gallery{display:flex;flex-direction:column;width:100%;background:#080808}
+.wood-stage{position:relative;width:100%;height:410px;overflow:hidden;background:#080808}
+.wood-stage .wood-slide{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;cursor:zoom-in}
+.wood-stage .wood-slide:first-child{display:block}
+.wood-controls{min-height:62px;display:flex;justify-content:center;align-items:center;gap:22px;padding:10px 14px;background:linear-gradient(180deg,#11100e,#0b0b0a);border-top:1px solid #393329}
+.wood-controls span{min-width:42px;text-align:center;color:#c8a96b;font-size:11px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.wood-controls button{width:36px;height:36px;min-height:36px;padding:0;border:1px solid #716044;border-radius:50%;background:#17140f;color:#e6d2ad;font-size:13px}
+.wood-controls button:hover{background:#c8a96b;color:#15120c}
+@media(max-width:560px){.wood-stage{height:clamp(250px,78vw,360px)}}
 
-  .products{
-    grid-template-columns:1fr;
-    gap:16px;
-  }
+/* TABLEAU GALLERY */
+.tableau-gallery{display:flex;flex-direction:column;width:100%;background:#080808}
+.tableau-stage{position:relative;width:100%;height:410px;overflow:hidden;background:#080808}
+.tableau-stage .tableau-slide{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.tableau-controls{min-height:62px;display:flex;justify-content:center;align-items:center;gap:22px;padding:10px 14px;background:linear-gradient(180deg,#11100e,#0b0b0a);border-top:1px solid #393329}
+.tableau-controls span{min-width:42px;text-align:center;color:#c8a96b;font-size:11px;letter-spacing:.12em}
+.tableau-controls button{width:36px;height:36px;min-height:36px;padding:0;border:1px solid #716044;border-radius:50%;background:#17140f;color:#e6d2ad;font-size:13px}
+.tableau-controls button:hover{background:#c8a96b;color:#15120c}
 
-  .productbody{
-    padding:17px;
-  }
+/* MINIATURE GARAGE GALLERY */
+.miniature-gallery{display:flex;flex-direction:column;width:100%;background:#080808}
+.miniature-stage{position:relative;width:100%;height:410px;overflow:hidden;background:#080808}
+.miniature-stage .miniature-slide{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.miniature-controls{min-height:62px;display:flex;justify-content:center;align-items:center;gap:22px;padding:10px 14px;background:linear-gradient(180deg,#11100e,#0b0b0a);border-top:1px solid #393329}
+.miniature-controls span{min-width:42px;text-align:center;color:#c8a96b;font-size:11px;letter-spacing:.12em}
+.miniature-controls button{width:36px;height:36px;min-height:36px;padding:0;border:1px solid #716044;border-radius:50%;background:#17140f;color:#e6d2ad;font-size:13px}
+.miniature-controls button:hover{background:#c8a96b;color:#15120c}
 
-  .productactions{
-    flex-wrap:wrap;
-  }
+/* CUSTOM NEON GALLERY */
+.custom-neon-gallery{display:flex;flex-direction:column;width:100%;background:#080808}
+.custom-neon-stage{position:relative;width:100%;height:410px;overflow:hidden;background:#080808}
+.custom-neon-stage .custom-neon-slide{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.custom-neon-controls{min-height:62px;display:flex;justify-content:center;align-items:center;gap:22px;padding:10px 14px;background:linear-gradient(180deg,#11100e,#0b0b0a);border-top:1px solid #393329}
+.custom-neon-controls span{min-width:42px;text-align:center;color:#c8a96b;font-size:11px;letter-spacing:.12em}
+.custom-neon-controls button{width:36px;height:36px;min-height:36px;padding:0;border:1px solid #716044;border-radius:50%;background:#17140f;color:#e6d2ad;font-size:13px}
+.custom-neon-controls button:hover{background:#c8a96b;color:#15120c}
 
-  .productactions>*{
-    flex:1 1 100%;
-  }
+.site-lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:28px;background:rgba(0,0,0,.94);backdrop-filter:blur(8px)}
+.site-lightbox.open{display:flex}
+.site-lightbox img{display:block;max-width:min(1100px,94vw);max-height:86vh;width:auto;height:auto;object-fit:contain;border:1px solid #6f5a39;box-shadow:0 24px 90px #000}
+.site-lightbox-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:1px solid #8a754f;border-radius:50%;background:#17140f;color:#f1dfbd;font-size:26px;line-height:1}
+body.lightbox-open{overflow:hidden}
+.product .gallery img,.mpower-stage .mpower-slide,.heroimage img,.threecard img{cursor:zoom-in}
 
-  .options{
-    grid-template-columns:1fr;
-  }
-
-  .section{
-    padding:38px 0;
-  }
-
-  .customband{
-    padding:23px;
-  }
+@media(max-width:800px){
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .productbody{padding:16px}
+  .product h3{font-size:18px}
+  .product p{font-size:12px}
+  .customband{gap:14px}
+}
+@media(max-width:560px){
+  .products{grid-template-columns:1fr;gap:16px}
+  .wood-stage,.tableau-stage,.miniature-stage,.custom-neon-stage{height:clamp(250px,78vw,360px)}
+  .site-lightbox{padding:14px}
+  .site-lightbox img{max-width:96vw;max-height:82vh}
+  .site-lightbox-close{top:10px;right:10px}
+  .drawer{align-items:flex-end}
+  .cartbox{width:100%;height:min(92dvh,850px);border-left:0;border-top:1px solid #343a42;border-radius:14px 14px 0 0;padding:18px 16px calc(14px + env(safe-area-inset-bottom))}
+  .cartfoot{max-height:60vh}
+  .checkoutgrid{grid-template-columns:1fr}
+  .checkoutgrid .wide{grid-column:auto}
 }
 </style>
 </head>
@@ -601,1809 +312,1376 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
 </div>
 
 <header>
-<div class="wrap nav">
-
-<a class="logo" href="#home">
-<img src="assets/logo.png" alt="CRAFTSS_EG">
-</a>
-
-<nav class="navlinks">
-<a href="#shop">SHOP</a>
-<a href="#collections">COLLECTIONS</a>
-<a href="#custom">CUSTOM ORDERS</a>
-</nav>
-
-<button class="bag" onclick="toggleCart(true)">
-BAG (<span id="count">0</span>)
-</button>
-
-</div>
+  <div class="wrap nav">
+    <a class="logo" href="#home">
+      <img src="assets/logo.png" alt="CRAFTSS_EG logo">
+    </a>
+    <nav class="navlinks">
+      <a href="#shop">SHOP</a>
+      <a href="#collections">COLLECTIONS</a>
+      <a href="#custom">CUSTOM ORDERS</a>
+    </nav>
+    <button class="bag" onclick="toggleCart(true)">
+      BAG (<span id="count">0</span>)
+    </button>
+  </div>
 </header>
 
 <main id="home">
 
 <section class="wrap hero">
-
-<div>
-<div class="eyebrow">AUTOMOTIVE ART · CUSTOM CREATIONS</div>
-
-<h1>
-YOUR PASSION.<br>
-<span>ON YOUR WALL.</span>
-</h1>
-
-<p>
-Turn your love for cars and design into a statement piece.
-Discover illuminated automotive wall art, wooden silhouettes,
-Tableau displays and custom 3D creations — crafted by CRAFTSS_EG.
-</p>
-
-<div class="actions">
-<a class="btn" href="#shop">EXPLORE THE COLLECTION</a>
-<a class="btn alt" href="#custom">CUSTOM ORDERS</a>
-</div>
-</div>
-
-<div class="heroimage">
-<img src="assets/craftss-hero-experience.webp.jpg" alt="CRAFTSS_EG automotive art">
-</div>
-
+  <div>
+    <div class="eyebrow">AUTOMOTIVE ART · CUSTOM CREATIONS</div>
+    <h1>YOUR PASSION.<br><span>ON YOUR WALL.</span></h1>
+    <p>
+      Turn your love for cars and design into a statement piece.
+      Discover Tableau displays, illuminated automotive wall art,
+      wooden silhouettes and custom 3D creations — crafted by CRAFTSS_EG.
+    </p>
+    <div class="actions">
+      <a class="btn" href="#shop">EXPLORE THE COLLECTION</a>
+      <a class="btn alt" href="#custom">CREATE SOMETHING CUSTOM</a>
+    </div>
+  </div>
+  <div class="heroimage">
+    <img src="assets/craftss-hero-experience.webp.jpg"
+         alt="CRAFTSS_EG automotive experience">
+  </div>
 </section>
 
 <section class="wrap section" id="shop">
-
-<div class="sectionhead">
-<div class="eyebrow">THE ART OF AUTOMOTIVE DESIGN</div>
-<h2>Signature Pieces</h2>
-<div class="muted">Choose your favourite design and customise your order.</div>
-</div>
-
-<div class="products">
-
-<!-- PRODUCT 1: M POWER -->
-
-<article class="product">
-
-<div class="gallerybox" id="mpowerGallery">
-
-<div class="gallery-stage">
-
-<img class="active" src="assets/mpower-1.jpeg" alt="M Power collection image 1">
-
-<img src="assets/mpower-2.jpeg" alt="M Power collection image 2">
-
-<img src="assets/mpower-3.jpeg" alt="M Power collection image 3">
-
-<img src="assets/mpower-4.webp" alt="M Power collection image 4">
-
-<img src="assets/mpower-5.jpeg" alt="M Power collection image 5">
-
-<img src="assets/mpower-6.jpeg" alt="M Power collection image 6">
-
-</div>
-
-<div class="gallery-controls">
-<button class="arrow" onclick="changeGallery('mpowerGallery',-1)">&#10094;</button>
-<span class="gallery-count">1 / 3</span>
-<button class="arrow" onclick="changeGallery('mpowerGallery',1)">&#10095;</button>
-</div>
-
-</div>
-
-<div class="productbody">
-
-<div class="tag">01 · M POWER COLLECTION</div>
-
-<h3>M Power Neon Sign</h3>
-
-<p>
-A bold illuminated M Power statement piece,
-available in two premium material editions.
-</p>
-
-<div class="options">
-
-<div class="field">
-<label for="mpowerMaterial">Material</label>
-
-<select id="mpowerMaterial" onchange="updateMpower()">
-<option value="Wood">Wood · 80 cm</option>
-<option value="Acrylic">Acrylic · 100 cm</option>
-</select>
-</div>
-
-<div class="field">
-<label>Price</label>
-<div class="price" id="mpowerPrice">2,000 EGP</div>
-</div>
-
-</div>
-
-<div class="productactions">
-<button class="btn" onclick="addMpower()">ADD TO BAG</button>
-<button class="outlinebtn" onclick="orderMpower()">ORDER ON WHATSAPP</button>
-</div>
-
-<div class="mini-note">
-Wood edition: 80 cm · Acrylic edition: 100 cm.
-</div>
-
-</div>
-</article>
-
-
-<!-- PRODUCT 2: ILLUMINATED -->
-
-<article class="product">
-
-<div class="gallerybox" id="illuminatedGallery">
-
-<div class="gallery-stage">
-
-<img class="active" src="assets/illuminated-gallery-main.webp.jpg" alt="Illuminated Car Posters main image">
-
-<img src="assets/illuminated-1.webp.png" alt="Illuminated car poster 1">
-
-<img src="assets/illuminated-2.webp.jpg" alt="Illuminated car poster 2">
-
-<img src="assets/illuminated-3.webp.jpg" alt="Illuminated car poster 3">
-
-<img src="assets/illuminated-4.webp.jpg" alt="Illuminated car poster 4">
-
-<img src="assets/illuminated-5.webp.jpg" alt="Illuminated car poster 5">
-
-</div>
-
-<div class="gallery-controls">
-<button class="arrow" onclick="changeGallery('illuminatedGallery',-1)">&#10094;</button>
-<span class="gallery-count">1 / 6</span>
-<button class="arrow" onclick="changeGallery('illuminatedGallery',1)">&#10095;</button>
-</div>
-
-</div>
-
-<div class="productbody">
-
-<div class="tag">02 · ILLUMINATED AUTOMOTIVE ART</div>
-
-<h3>Illuminated Car Posters</h3>
-
-<p>
-Automotive wall art with illuminated details.
-Standard size is 100 cm, with custom sizes available.
-</p>
-
-<div class="options">
-
-<div class="field">
-<label for="neonSize">Size</label>
-
-<select id="neonSize" onchange="updateNeon()">
-<option value="Standard 100 cm">Standard · 100 cm</option>
-<option value="Custom size">Custom size</option>
-</select>
-</div>
-
-<div class="field">
-<label>Price</label>
-<div class="price" id="neonPrice">1,600 EGP</div>
-</div>
-
-</div>
-
-<div class="productactions">
-<button class="btn" onclick="addNeon()">ADD TO BAG</button>
-<button class="outlinebtn" onclick="orderNeon()">CUSTOM ORDER</button>
-</div>
-
-<div class="mini-note">
-Custom size pricing depends on the requested dimensions.
-</div>
-
-</div>
-</article>
-
-
-<!-- PRODUCT 3: WOODEN CAR SILHOUETTES -->
-
-<article class="product">
-
-<div class="gallerybox" id="woodGallery">
-
-<div class="gallery-stage">
-
-<img class="active" src="assets/wood-silhouette-1.jpeg" alt="Wooden car silhouette 1">
-
-<img src="assets/wood-silhouette-2.jpeg" alt="Wooden car silhouette 2">
-
-<img src="assets/wood-silhouette-3.webp" alt="Wooden car silhouette 3">
-
-<img src="assets/wood-silhouette-4.jpeg" alt="Wooden car silhouette 4">
-
-</div>
-
-<div class="gallery-controls">
-<button class="arrow" onclick="changeGallery('woodGallery',-1)">&#10094;</button>
-<span class="gallery-count">1 / 4</span>
-<button class="arrow" onclick="changeGallery('woodGallery',1)">&#10095;</button>
-</div>
-
-</div>
-
-<div class="productbody">
-
-<div class="tag">03 · WOODEN COLLECTION</div>
-
-<h3>Wooden Car Silhouettes</h3>
-
-<p>
-Custom car outlines made to celebrate your favourite model.
-Any car can be requested.
-</p>
-
-<div class="options">
-
-<div class="field">
-<label for="woodStyle">Design style</label>
-
-<select id="woodStyle" onchange="updateWood()">
-<option value="Front + Side View">Front + Side View</option>
-<option value="Side View Only">Side View Only</option>
-</select>
-</div>
-
-<div class="field">
-<label>Price</label>
-<div class="price" id="woodPrice">900 EGP</div>
-</div>
-
-</div>
-
-<div class="productactions">
-<button class="btn" onclick="addWood()">ADD TO BAG</button>
-<button class="outlinebtn" onclick="orderWood()">CHOOSE YOUR CAR</button>
-</div>
-
-<div class="mini-note">
-Standard size: 100 cm · Available for any car model.
-</div>
-
-</div>
-</article>
-<!-- PRODUCT 4: TABLEAU -->
-
-<article class="product">
-
-<div class="gallerybox" id="tableauGallery">
-
-<div class="gallery-stage">
-
-<img class="active" src="assets/tableau-1.webp" alt="Tableau main image">
-
-<img src="assets/tableau-2.webp" alt="Tableau image 2">
-
-<img src="assets/tableau-3.webp" alt="Tableau image 3">
-
-</div>
-
-<div class="gallery-controls">
-<button class="arrow" onclick="changeGallery('tableauGallery',-1)">&#10094;</button>
-<span class="gallery-count">1 / 3</span>
-<button class="arrow" onclick="changeGallery('tableauGallery',1)">&#10095;</button>
-</div>
-
-</div>
-
-<div class="productbody">
-
-<div class="tag">04 · TABLEAU</div>
-
-<h3>Tableau</h3>
-
-<p>
-A premium framed automotive wall display featuring illuminated
-details inspired by your favourite car.
-</p>
-
-<div class="options">
-
-<div class="field">
-<label for="tableauCar">Car model</label>
-<input id="tableauCar" type="text" placeholder="e.g. BMW E46">
-</div>
-
-<div class="field">
-<label for="tableauNotes">Design details</label>
-<input id="tableauNotes" type="text" placeholder="Your preferences">
-</div>
-
-</div>
-
-<div class="price">Custom quote</div>
-
-<div class="productactions">
-<button class="btn" onclick="orderTableau()">CUSTOMISE / ORDER</button>
-<button class="outlinebtn" onclick="addTableau()">ADD TO BAG</button>
-</div>
-
-<div class="mini-note">
-Custom designs and sizes available.
-</div>
-
-</div>
-</article>
-
-
-<!-- PRODUCT 5: MINIATURE GARAGE -->
-
-<article class="product" id="miniatureGarageProduct">
-
-<div class="gallerybox" id="miniatureGallery">
-
-<div class="gallery-stage">
-
-<img
-class="active"
-id="miniatureImage1"
-src="assets/miniature-garage-main.webp.jpg"
-alt="Miniature Garage Collection main image">
-
-<img
-id="miniatureImage2"
-src=""
-alt="Miniature Garage alternate image">
-
-</div>
-
-<div class="gallery-controls">
-
-<button class="arrow" onclick="changeMiniatureSlide(-1)">&#10094;</button>
-
-<span id="miniatureCount">1 / 1</span>
-
-<button class="arrow" onclick="changeMiniatureSlide(1)">&#10095;</button>
-
-</div>
-
-</div>
-
-<div class="productbody">
-
-<div class="tag">05 · MINIATURE GARAGE COLLECTION</div>
-
-<h3>Miniature Garage Collection</h3>
-
-<p>
-A premium illuminated display for your favourite miniature car.
-Choose your car model and stand colour.
-</p>
-
-<div class="options">
-
-<div class="field">
-
-<label for="miniatureCar">Choose your car</label>
-
-<select id="miniatureCar">
-
-<option value="">Select car model</option>
-<option>BMW M3 E30</option>
-<option>BMW M3 E46</option>
-<option>BMW M5</option>
-<option>Mercedes-AMG GT</option>
-<option>Toyota Supra</option>
-<option>Porsche 911 GT3</option>
-<option>Audi RS</option>
-<option>Other / Custom Model</option>
-
-</select>
-
-</div>
-
-<div class="field">
-
-<label for="miniatureStand">Stand colour</label>
-
-<select id="miniatureStand" onchange="updateMiniatureGallery()">
-
-<option value="">Choose stand colour</option>
-<option value="black">Black Stand</option>
-<option value="white">White Stand</option>
-
-</select>
-
-</div>
-
-</div>
-
-<div class="price">Custom quote</div>
-
-<div class="productactions">
-
-<button class="btn" onclick="addMiniature()">ADD TO BAG</button>
-
-<button class="outlinebtn" onclick="orderMiniature()">ORDER ON WHATSAPP</button>
-
-</div>
-
-<div class="mini-note">
-Choose your car model without changing the pictures.
-The stand selection changes the displayed images.
-</div>
-
-</div>
-</article>
-
-
-<!-- PRODUCT 6: CUSTOM NEON -->
-
-<article class="product">
-
-<div class="gallerybox" id="customNeonGallery">
-
-<div class="gallery-stage">
-
-<img class="active" src="assets/custom-neon-main.webp.png" alt="Custom Neon main image">
-
-<img src="assets/custom-neon-2.webp.jpg" alt="Custom Neon image 2">
-
-<img src="assets/custom-neon-3.webp.webp" alt="Custom Neon image 3">
-
-<img src="assets/custom-neon-4.webp.webp" alt="Custom Neon image 4">
-
-</div>
-
-<div class="gallery-controls">
-<button class="arrow" onclick="changeGallery('customNeonGallery',-1)">&#10094;</button>
-<span class="gallery-count">1 / 4</span>
-<button class="arrow" onclick="changeGallery('customNeonGallery',1)">&#10095;</button>
-</div>
-
-</div>
-
-<div class="productbody">
-
-<div class="tag">06 · MADE TO ORDER</div>
-
-<h3>Custom Acrylic Neon Signs</h3>
-
-<p>
-Your idea, your colours and your shape.
-Create a completely personalised neon sign.
-</p>
-
-<div class="price">Custom quote</div>
-
-<div class="productactions">
-
-<button class="btn" onclick="customNeon()">CREATE YOUR DESIGN</button>
-
-<button class="outlinebtn" onclick="customNeon()">GET A QUOTE</button>
-
-</div>
-
-<div class="mini-note">
-Pricing depends on size and design.
-</div>
-
-</div>
-</article>
-
-</div>
+  <div class="sectionhead">
+    <div>
+      <div class="eyebrow">THE ART OF AUTOMOTIVE DESIGN</div>
+      <h2>Signature pieces</h2>
+      <div class="muted">
+        Choose a design, select your options and order directly through WhatsApp.
+      </div>
+    </div>
+  </div>
+
+  <div class="products">
+
+    <!-- 01 M POWER -->
+    <article class="product">
+      <div class="mpower-gallery" id="mpowerGallery">
+        <div class="mpower-stage">
+          <img class="mpower-slide" data-material="Wood"
+               src="assets/mpower-6.jpeg"
+               alt="M Power Wood edition" style="display:block">
+          <img class="mpower-slide" data-material="Wood"
+               src="assets/mpower-3.jpeg"
+               alt="M Power Wood edition" style="display:none">
+          <img class="mpower-slide" data-material="Wood"
+               src="assets/mpower-5.jpeg"
+               alt="M Power Wood edition" style="display:none">
+          <img class="mpower-slide" data-material="Acrylic"
+               src="assets/mpower-2.jpeg"
+               alt="M Power Acrylic edition" style="display:none">
+          <img class="mpower-slide" data-material="Acrylic"
+               src="assets/mpower-1.jpeg"
+               alt="M Power Acrylic edition" style="display:none">
+        </div>
+        <div class="mpower-controls">
+          <button type="button" class="mpower-arrow"
+                  aria-label="Previous image"
+                  onclick="changeMpowerSlide(-1)">&#10094;</button>
+          <span id="mpowerSlideCount">1 / 3</span>
+          <button type="button" class="mpower-arrow"
+                  aria-label="Next image"
+                  onclick="changeMpowerSlide(1)">&#10095;</button>
+        </div>
+      </div>
+
+      <div class="productbody">
+        <div class="tag">01 · M POWER COLLECTION</div>
+        <h3>M Power Neon Sign</h3>
+        <p>
+          A bold illuminated M Power statement piece,
+          available in two material editions.
+        </p>
+        <div class="options">
+          <div class="field">
+            <label for="mpowerMaterial">Material</label>
+            <select id="mpowerMaterial" onchange="updateMpower()">
+              <option value="Wood">Wood · 80 cm</option>
+              <option value="Acrylic">Acrylic · 100 cm</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Price</label>
+            <div class="price" id="mpowerPrice">2,000 EGP</div>
+          </div>
+        </div>
+        <div class="productactions">
+          <button class="btn" onclick="addMpower()">ADD TO BAG</button>
+          <button class="outlinebtn" onclick="orderMpower()">ORDER ON WHATSAPP</button>
+        </div>
+        <div class="mini-note">
+          Fixed sizes: Wood 80 cm wide · Acrylic 100 cm wide.
+        </div>
+      </div>
+    </article>
+
+
+    <!-- 02 ILLUMINATED CAR POSTERS -->
+    <article class="product">
+      <div class="illuminated-gallery" id="illuminatedGallery">
+        <div class="illuminated-stage">
+          <img class="illuminated-slide"
+               src="assets/illuminated-1.webp.png"
+               alt="BMW illuminated car poster" style="display:block">
+          <img class="illuminated-slide"
+               src="assets/illuminated-2.webp.jpg"
+               alt="BMW illuminated wall art" style="display:none">
+          <img class="illuminated-slide"
+               src="assets/illuminated-3.webp.jpg"
+               alt="BMW white illuminated wall art" style="display:none">
+          <img class="illuminated-slide"
+               src="assets/illuminated-4.webp.jpg"
+               alt="Rear view illuminated car poster" style="display:none">
+          <img class="illuminated-slide"
+               src="assets/illuminated-5.webp.jpg"
+               alt="Porsche GT3 illuminated wall art" style="display:none">
+        </div>
+        <div class="illuminated-controls">
+          <button type="button" class="illuminated-arrow"
+                  onclick="changeIlluminatedSlide(-1)">&#10094;</button>
+          <span id="illuminatedSlideCount">1 / 5</span>
+          <button type="button" class="illuminated-arrow"
+                  onclick="changeIlluminatedSlide(1)">&#10095;</button>
+        </div>
+      </div>
+
+      <div class="productbody">
+        <div class="tag">02 · ILLUMINATED AUTOMOTIVE ART</div>
+        <h3>Illuminated Car Posters</h3>
+        <p>
+          Automotive wall art with illuminated details.
+          Standard size is 100 cm; custom sizes are available.
+        </p>
+        <div class="options">
+          <div class="field">
+            <label for="neonSize">Size</label>
+            <select id="neonSize" onchange="updateNeon()">
+              <option value="Standard · 100 cm">Standard · 100 cm</option>
+              <option value="Custom size">Custom size</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Price</label>
+            <div class="price" id="neonPrice">1,600 EGP</div>
+          </div>
+        </div>
+        <div class="productactions">
+          <button class="btn" onclick="addNeon()">ADD TO BAG</button>
+          <button class="outlinebtn" onclick="orderNeon()">CUSTOM SIZE / ORDER</button>
+        </div>
+        <div class="mini-note">
+          Custom-size pricing is quoted according to the requested dimensions.
+        </div>
+      </div>
+    </article>
+
+
+    <!-- 03 WOODEN CAR SILHOUETTES -->
+    <article class="product">
+      <div class="wood-gallery" id="woodGallery">
+        <div class="wood-stage">
+          <img class="wood-slide"
+               src="assets/wood-main.webp.jpg"
+               alt="Wooden Car Silhouettes Collection"
+               style="display:block">
+          <img class="wood-slide"
+               src="assets/wood-2.webp.jpg"
+               alt="Wooden Car Silhouettes" style="display:none">
+          <img class="wood-slide"
+               src="assets/wood-3.webp.jpg"
+               alt="Wooden Car Silhouettes" style="display:none">
+          <img class="wood-slide"
+               src="assets/wood-4.webp.jpg"
+               alt="Wooden Car Silhouettes" style="display:none">
+        </div>
+        <div class="wood-controls">
+          <button type="button" onclick="changeWoodSlide(-1)">&#10094;</button>
+          <span id="woodSlideCount">1 / 4</span>
+          <button type="button" onclick="changeWoodSlide(1)">&#10095;</button>
+        </div>
+      </div>
+
+      <div class="productbody">
+        <div class="tag">03 · WOODEN COLLECTION</div>
+        <h3>Wooden Car Silhouettes</h3>
+        <p>
+          Custom car outlines made to celebrate your favourite model.
+          Any car can be requested.
+        </p>
+        <div class="options">
+          <div class="field">
+            <label for="woodStyle">Design style · 100 cm</label>
+            <select id="woodStyle" onchange="updateWood()">
+              <option value="Front + Side View">Front + Side View</option>
+              <option value="Side View Only">Side View Only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Price</label>
+            <div class="price" id="woodPrice">900 EGP</div>
+          </div>
+        </div>
+        <div class="productactions">
+          <button class="btn" onclick="addWood()">ADD TO BAG</button>
+          <button class="outlinebtn" onclick="orderWood()">CHOOSE YOUR CAR</button>
+        </div>
+        <div class="mini-note">
+          Standard size: 100 cm. Available for any car model in either style.
+        </div>
+      </div>
+    </article>
+
+
+    <!-- 04 TABLEAU -->
+    <article class="product">
+      <div class="tableau-gallery" id="tableauGallery">
+        <div class="tableau-stage">
+          <img class="tableau-slide"
+               src="assets/Neon M Lounge in a Modern Living Room (1).png"
+               alt="Tableau collection main image"
+               style="display:block">
+          <img class="tableau-slide"
+               src="assets/tableau-1.webp"
+               alt="Tableau image 2" style="display:none">
+          <img class="tableau-slide"
+               src="assets/tableau-2.webp"
+               alt="Tableau image 3" style="display:none">
+          <img class="tableau-slide"
+               src="assets/tableau-3.webp"
+               alt="Tableau image 4" style="display:none">
+        </div>
+        <div class="tableau-controls">
+          <button type="button" class="tableau-arrow"
+                  onclick="changeTableauSlide(-1)">&#10094;</button>
+          <span id="tableauSlideCount">1 / 4</span>
+          <button type="button" class="tableau-arrow"
+                  onclick="changeTableauSlide(1)">&#10095;</button>
+        </div>
+      </div>
+
+      <div class="productbody">
+        <div class="tag">04 · TABLEAU</div>
+        <h3>Tableau</h3>
+        <p>
+          A premium framed automotive wall tableau featuring illuminated
+          details inspired by your favourite car. Choose the car model
+          and share the look you want — made to order by CRAFTSS_EG.
+        </p>
+        <div class="options">
+          <div class="field">
+            <label for="tableauCar">Car model</label>
+            <input id="tableauCar" type="text" placeholder="e.g. BMW E46">
+          </div>
+          <div class="field">
+            <label for="tableauNotes">Design notes</label>
+            <input id="tableauNotes" type="text"
+                   placeholder="Lighting colour, style or other details">
+          </div>
+        </div>
+        <div class="price">
+          Custom quote <small>· based on model, size &amp; design</small>
+        </div>
+        <div class="productactions">
+          <button class="btn" onclick="orderTableau()">CUSTOMISE / ORDER</button>
+          <button class="outlinebtn" onclick="addTableau()">ADD TO BAG</button>
+        </div>
+        <div class="mini-note">
+          Illuminated framed wall art · Custom car designs ·
+          Final price depends on size and design.
+        </div>
+      </div>
+    </article>
+
+
+    <!-- 05 MINIATURE GARAGE -->
+    <article class="product" id="miniatureGarageProduct">
+      <div class="miniature-gallery" id="miniatureGallery">
+        <div class="miniature-stage">
+          <img class="miniature-slide" id="miniatureSlideOne"
+               src="assets/- miniature-garage-black-1.webp.jpg"
+               alt="Miniature Garage Black Stand — view 1"
+               style="display:block">
+          <img class="miniature-slide" id="miniatureSlideTwo"
+               src="assets/- miniature-garage-black-2.webp.jpg"
+               alt="Miniature Garage Black Stand — view 2"
+               style="display:none">
+        </div>
+        <div class="miniature-controls">
+          <button type="button" class="miniature-arrow"
+                  aria-label="Previous image"
+                  onclick="changeMiniatureSlide(-1)">&#10094;</button>
+          <span id="miniatureSlideCount">1 / 2</span>
+          <button type="button" class="miniature-arrow"
+                  aria-label="Next image"
+                  onclick="changeMiniatureSlide(1)">&#10095;</button>
+        </div>
+      </div>
+
+      <div class="productbody">
+        <div class="tag">05 · MINIATURE GARAGE COLLECTION</div>
+        <h3>Miniature Garage Collection</h3>
+        <p>
+          A premium illuminated display for your favourite miniature car.
+          Choose your car model and your preferred stand colour.
+        </p>
+        <div class="options">
+          <div class="field">
+            <label for="miniatureCar">Choose your car</label>
+            <select id="miniatureCar">
+              <option value="">Select car model</option>
+              <option>BMW M3 E30</option>
+              <option>BMW M3 E46</option>
+              <option>Mercedes-AMG GT</option>
+              <option>Toyota Supra</option>
+              <option>Porsche 911 GT3</option>
+              <option>Other / Custom Model</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="miniatureStand">Stand colour</label>
+            <select id="miniatureStand" onchange="updateMiniatureGallery()">
+              <option value="black" selected>Black Stand</option>
+              <option value="white">White Stand</option>
+            </select>
+          </div>
+        </div>
+        <div class="price">
+          Custom quote <small>· based on model &amp; configuration</small>
+        </div>
+        <div class="productactions">
+          <button class="btn" onclick="addMiniature()">ADD TO BAG</button>
+          <button class="outlinebtn" onclick="orderMiniature()">ORDER ON WHATSAPP</button>
+        </div>
+        <div class="mini-note">
+          Choose a car model without changing the photos.
+          Select Black or White Stand to view the matching images.
+        </div>
+      </div>
+    </article>
+
+
+    <!-- 06 CUSTOM ACRYLIC NEON -->
+    <article class="product">
+      <div class="custom-neon-gallery" id="customNeonGallery">
+        <div class="custom-neon-stage">
+          <img class="custom-neon-slide"
+               src="assets/custom-neon-main.webp.png"
+               alt="Custom Neon Main" style="display:block">
+          <img class="custom-neon-slide"
+               src="assets/custom-neon-2.webp.jpg"
+               alt="Custom Neon Sign" style="display:none">
+          <img class="custom-neon-slide"
+               src="assets/custom-neon-3.webp.webp"
+               alt="Custom Neon Sign" style="display:none">
+          <img class="custom-neon-slide"
+               src="assets/custom-neon-4.webp.webp"
+               alt="Custom Neon Sign" style="display:none">
+        </div>
+        <div class="custom-neon-controls">
+          <button type="button"
+                  onclick="changeCustomNeonSlide(-1)">&#10094;</button>
+          <span id="customNeonSlideCount">1 / 4</span>
+          <button type="button"
+                  onclick="changeCustomNeonSlide(1)">&#10095;</button>
+        </div>
+      </div>
+
+      <div class="productbody">
+        <div class="tag">06 · MADE-TO-ORDER</div>
+        <h3>Custom Acrylic Neon Signs</h3>
+        <p>
+          Your idea, your colours, your shape. Request a custom neon
+          sign in the design and size you want.
+        </p>
+        <div class="price">
+          Custom quote <small>· based on size &amp; design</small>
+        </div>
+        <div class="productactions">
+          <button class="btn" onclick="customNeon()">CREATE YOUR DESIGN</button>
+          <button class="outlinebtn" onclick="customNeon()">GET A QUOTE</button>
+        </div>
+        <div class="mini-note">
+          Choose your preferred colour, shape, design and dimensions with our team.
+        </div>
+      </div>
+    </article>
+
+  </div>
 </section>
-<!-- 3D ATELIER -->
-
 <section class="wrap section" id="collections">
+  <div class="sectionhead">
+    <div>
+      <div class="eyebrow">BEYOND THE ORDINARY</div>
+      <h2>The 3D Atelier</h2>
+      <div class="muted">
+        Separate categories, made to order. Pricing depends on size and design.
+      </div>
+    </div>
+  </div>
 
-<div class="sectionhead">
-<div class="eyebrow">BEYOND THE ORDINARY</div>
-<h2>The 3D Atelier</h2>
-<div class="muted">Separate categories, made to order.</div>
-</div>
+  <div class="threegrid">
+    <article class="threecard">
+      <img src="assets/3d-car-1.jpeg"
+           alt="Custom 3D printed miniature car model">
+      <div>
+        <h3>3D Car Models</h3>
+        <p>Miniature cars and automotive models. Price depends on size and design.</p>
+        <button class="outlinebtn" onclick="order3d('3D Car Models')">
+          REQUEST A MODEL
+        </button>
+      </div>
+    </article>
 
-<div class="threegrid">
+    <article class="threecard">
+      <img src="assets/3d-figure-1.webp"
+           alt="3D printed collectible figure">
+      <div>
+        <h3>3D Figures &amp; Models</h3>
+        <p>Figures, collectibles and decorative models made to order.</p>
+        <button class="outlinebtn" onclick="order3d('3D Figures & Models')">
+          REQUEST A MODEL
+        </button>
+      </div>
+    </article>
 
-<article class="threecard">
-<img src="assets/3d-car-1.jpeg" alt="3D car model">
-<div>
-<h3>3D Car Models</h3>
-<p>Miniature cars and automotive models. Pricing depends on size and design.</p>
-<button class="outlinebtn" onclick="order3d('3D Car Models')">REQUEST A MODEL</button>
-</div>
-</article>
-
-<article class="threecard">
-<img src="assets/3d-figure-1.webp" alt="3D figures">
-<div>
-<h3>3D Figures & Models</h3>
-<p>Figures, collectibles and decorative models made to order.</p>
-<button class="outlinebtn" onclick="order3d('3D Figures & Models')">REQUEST A MODEL</button>
-</div>
-</article>
-
-<article class="threecard">
-<img src="assets/3d-custom-1.jpeg" alt="Custom 3D printing">
-<div>
-<h3>Custom 3D Printing</h3>
-<p>Have an idea? We can design and produce your custom project.</p>
-<button class="outlinebtn" onclick="order3d('Custom 3D Printing')">START A REQUEST</button>
-</div>
-</article>
-
-</div>
+    <article class="threecard">
+      <img src="assets/3d-custom-1.jpeg"
+           alt="Custom 3D printed item">
+      <div>
+        <h3>Custom 3D Printing</h3>
+        <p>Have an idea? We can design and produce a custom 3D project for you.</p>
+        <button class="outlinebtn" onclick="order3d('Custom 3D Printing')">
+          START A CUSTOM REQUEST
+        </button>
+      </div>
+    </article>
+  </div>
 </section>
-
-
-<!-- CUSTOM ORDERS -->
 
 <section class="wrap section" id="custom">
-
-<div class="customband">
-
-<div>
-<div class="eyebrow">PERSONALIZED · MADE TO ORDER</div>
-<h2>Designed around you.</h2>
-
-<p>
-From a specific car model to a completely original neon
-or 3D design, tell us what you have in mind.
-Delivery is available to all governorates in Egypt.
-</p>
-</div>
-
-<a class="btn" href="#" onclick="generalCustom();return false">
-START A CUSTOM ORDER
-</a>
-
-</div>
+  <div class="customband">
+    <div>
+      <div class="eyebrow">PERSONALIZED · MADE TO ORDER</div>
+      <h2>Designed around you.</h2>
+      <p>
+        From a specific car model to a completely original neon or 3D design,
+        tell us what you have in mind. We can design and produce custom requests.
+        Delivery is available to all governorates in Egypt.
+      </p>
+    </div>
+    <a class="btn" href="#"
+       onclick="generalCustom();return false">
+      START A CUSTOM ORDER
+    </a>
+  </div>
 </section>
 
 </main>
 
-
-<!-- FOOTER -->
-
 <footer class="wrap">
-
-<span class="footbrand">CRAFTSS_EG</span>
-
-<span>CRAFTING DELIGHT IN EVERY DETAIL</span>
-
-<span>DELIVERY ACROSS EGYPT</span>
-
-<span>© 2026 CRAFTSS_EG</span>
-
+  <span class="footbrand">CRAFTSS_EG</span>
+  <span>CRAFTING DELIGHT IN EVERY DETAIL</span>
+  <span>DELIVERY ACROSS EGYPT</span>
+  <span>© 2026 CRAFTSS_EG</span>
 </footer>
 
 
-<!-- SHOPPING BAG -->
+<!-- CART DRAWER -->
+<div class="drawer" id="drawer"
+     onclick="if(event.target===this)toggleCart(false)">
 
-<div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart(false)">
+  <div class="cartbox">
 
-<div class="cartbox">
+    <div class="carthead">
+      <h3>Your bag</h3>
+      <button class="close" onclick="toggleCart(false)">×</button>
+    </div>
 
-<div class="carthead">
-<h3>Your bag</h3>
-<button class="close" onclick="toggleCart(false)">×</button>
-</div>
+    <div class="cartitems" id="cartitems">
+      <p class="empty">Your bag is empty.</p>
+    </div>
 
-<div class="cartitems" id="cartitems">
-<p class="empty">Your bag is empty.</p>
-</div>
+    <div class="cartfoot">
+      <p>Delivery details</p>
 
-<div class="cartfoot">
+      <div class="checkoutgrid">
 
-<p>Delivery details</p>
+        <label>
+          Full name
+          <input id="buyerName" type="text"
+                 autocomplete="name" placeholder="Your name" required>
+        </label>
 
-<div class="checkoutgrid">
+        <label>
+          Phone number
+          <input id="buyerPhone" type="tel"
+                 inputmode="tel" autocomplete="tel"
+                 placeholder="01xxxxxxxxx" required>
+        </label>
 
-<label>
-Full name
-<input id="buyerName" type="text" autocomplete="name" placeholder="Your name" required>
-</label>
+        <label>
+          Governorate
+          <select id="buyerGovernorate" required>
+            <option value="">Choose governorate</option>
+            <option>Cairo</option>
+            <option>Giza</option>
+            <option>Alexandria</option>
+            <option>Qalyubia</option>
+            <option>Gharbia</option>
+            <option>Monufia</option>
+            <option>Dakahlia</option>
+            <option>Sharqia</option>
+            <option>Beheira</option>
+            <option>Kafr El Sheikh</option>
+            <option>Damietta</option>
+            <option>Port Said</option>
+            <option>Ismailia</option>
+            <option>Suez</option>
+            <option>Fayoum</option>
+            <option>Beni Suef</option>
+            <option>Minya</option>
+            <option>Asyut</option>
+            <option>Sohag</option>
+            <option>Qena</option>
+            <option>Luxor</option>
+            <option>Aswan</option>
+            <option>Red Sea</option>
+            <option>New Valley</option>
+            <option>Matrouh</option>
+            <option>North Sinai</option>
+            <option>South Sinai</option>
+          </select>
+        </label>
 
-<label>
-Phone number
-<input id="buyerPhone" type="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
-</label>
+        <label>
+          Full address
+          <input id="buyerAddress" type="text"
+                 autocomplete="street-address"
+                 placeholder="Street, building, area" required>
+        </label>
 
-<label>
-Governorate
+        <div class="wide deposit-policy">
+          <strong>50% DEPOSIT REQUIRED</strong>
+          <span>
+            Orders are confirmed only after receiving a 50% deposit
+            of the agreed total (product price + delivery, if applicable).
+          </span>
+        </div>
 
-<select id="buyerGovernorate" required>
-<option value="">Choose governorate</option>
-<option>Cairo</option>
-<option>Giza</option>
-<option>Alexandria</option>
-<option>Qalyubia</option>
-<option>Gharbia</option>
-<option>Monufia</option>
-<option>Dakahlia</option>
-<option>Sharqia</option>
-<option>Beheira</option>
-<option>Kafr El Sheikh</option>
-<option>Damietta</option>
-<option>Port Said</option>
-<option>Ismailia</option>
-<option>Suez</option>
-<option>Fayoum</option>
-<option>Beni Suef</option>
-<option>Minya</option>
-<option>Asyut</option>
-<option>Sohag</option>
-<option>Qena</option>
-<option>Luxor</option>
-<option>Aswan</option>
-<option>Red Sea</option>
-<option>New Valley</option>
-<option>Matrouh</option>
-<option>North Sinai</option>
-<option>South Sinai</option>
-</select>
-</label>
+        <label class="wide">
+          Payment method
+          <select id="buyerPayment" required>
+            <option value="InstaPay">InstaPay</option>
+          </select>
+        </label>
 
-<label>
-Full address
-<input id="buyerAddress" type="text" autocomplete="street-address" placeholder="Street, building, area" required>
-</label>
+        <label class="wide">
+          Transfer screenshot
+          <input id="paymentProof" type="file" accept="image/*,.pdf">
+          <small>
+            Optional at first order request. After the 50% deposit is
+            transferred, choose the screenshot and attach it in WhatsApp.
+          </small>
+          <span id="proofName" class="proofname">No file selected</span>
+        </label>
 
-<div class="wide deposit-policy">
-<strong>50% DEPOSIT REQUIRED</strong>
-<span>
-Orders are confirmed only after receiving a 50% deposit
-of the agreed total.
-</span>
-</div>
+        <label class="wide">
+          Order notes (optional)
+          <textarea id="buyerNotes" rows="2"
+                    placeholder="Preferred delivery time or extra details"></textarea>
+        </label>
 
-<label class="wide">
-Payment method
-<select id="buyerPayment">
-<option value="InstaPay">InstaPay</option>
-</select>
-</label>
+      </div>
 
-<label class="wide">
-Transfer screenshot
-<input id="paymentProof" type="file" accept="image/*,.pdf">
-<small>
-After transferring the deposit, attach your transfer screenshot
-in the WhatsApp chat.
-</small>
-<span id="proofName" class="proofname">No file selected</span>
-</label>
+      <p class="checkouthint">
+        Send the order request first. CRAFTSS_EG will confirm the final
+        total and exact 50% deposit. After transferring via InstaPay,
+        send the screenshot in the same WhatsApp chat. The website cannot
+        attach files to WhatsApp automatically, so attach it manually.
+      </p>
 
-<label class="wide">
-Order notes (optional)
-<textarea id="buyerNotes" rows="2" placeholder="Additional details"></textarea>
-</label>
-
-</div>
-
-<p class="checkouthint">
-Our team will confirm the final total and deposit amount.
-After transferring through InstaPay, send your payment screenshot
-in the same WhatsApp chat.
-</p>
-
-<button class="btn checkout-button" onclick="checkout()">
-SEND ORDER ON WHATSAPP
-</button>
-
-</div>
-</div>
+      <button class="btn" style="width:100%" onclick="checkout()">
+        SEND ORDER ON WHATSAPP
+      </button>
+    </div>
+  </div>
 </div>
 
 
 <!-- IMAGE LIGHTBOX -->
+<div class="site-lightbox" id="siteLightbox"
+     aria-hidden="true" role="dialog"
+     aria-label="Expanded product image">
 
-<div class="site-lightbox" id="siteLightbox" aria-hidden="true">
+  <button class="site-lightbox-close"
+          type="button"
+          aria-label="Close image"
+          onclick="closeImageLightbox()">×</button>
 
-<button class="site-lightbox-close" onclick="closeImageLightbox()">×</button>
-
-<img id="siteLightboxImage" src="" alt="Product image">
-
+  <img id="siteLightboxImage" src="" alt="">
 </div>
-<style>
 
-/* SHOPPING BAG */
-
-.drawer{
-position:fixed;
-inset:0;
-z-index:100;
-display:none;
-justify-content:flex-end;
-background:rgba(0,0,0,.8);
-}
-
-.drawer.open{
-display:flex;
-}
-
-.cartbox{
-width:min(460px,100%);
-height:100%;
-overflow:auto;
-display:flex;
-flex-direction:column;
-padding:23px;
-background:#11100e;
-border-left:1px solid var(--line);
-}
-
-.carthead{
-display:flex;
-align-items:center;
-justify-content:space-between;
-}
-
-.carthead h3{
-font-size:21px;
-margin:0;
-}
-
-.close{
-border:0;
-background:transparent;
-color:white;
-font-size:27px;
-}
-
-.cartitems{
-flex:1;
-min-height:100px;
-overflow:auto;
-margin:20px 0;
-}
-
-.empty{
-color:var(--muted);
-font-size:13px;
-}
-
-.cartline{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
-padding:14px 0;
-border-bottom:1px solid var(--line);
-font-size:12px;
-}
-
-.cartline button{
-border:0;
-background:none;
-color:var(--gold);
-font-size:10px;
-}
-
-/* CHECKOUT */
-
-.cartfoot{
-border-top:1px solid var(--line);
-padding-top:15px;
-}
-
-.cartfoot>p{
-color:#bdb5a7;
-font-size:12px;
-}
-
-.checkoutgrid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:11px;
-margin:15px 0;
-}
-
-.checkoutgrid label{
-display:flex;
-flex-direction:column;
-gap:6px;
-color:#d8d0c2;
-font-size:11px;
-}
-
-.checkoutgrid .wide{
-grid-column:1/-1;
-}
-
-.checkoutgrid input,
-.checkoutgrid select,
-.checkoutgrid textarea{
-width:100%;
-min-width:0;
-padding:11px;
-border:1px solid #494032;
-border-radius:2px;
-background:#090909;
-color:white;
-font-size:12px;
-}
-
-.checkoutgrid input,
-.checkoutgrid select{
-min-height:42px;
-}
-
-.checkoutgrid textarea{
-resize:vertical;
-}
-
-.checkoutgrid small{
-color:#aaa;
-font-size:10px;
-line-height:1.5;
-}
-
-.proofname{
-color:var(--gold2);
-font-size:10px;
-overflow-wrap:anywhere;
-}
-
-.deposit-policy{
-display:flex;
-flex-direction:column;
-gap:6px;
-padding:13px;
-border:1px solid #8b7046;
-background:#211b12;
-}
-
-.deposit-policy strong{
-color:var(--gold2);
-font-size:12px;
-letter-spacing:.12em;
-}
-
-.deposit-policy span{
-color:#e1d3ba;
-font-size:11px;
-line-height:1.6;
-}
-
-.checkouthint{
-color:#aaa;
-font-size:10px;
-line-height:1.7;
-}
-
-.checkout-button{
-width:100%;
-margin-top:8px;
-}
-
-/* IMAGE LIGHTBOX */
-
-.site-lightbox{
-position:fixed;
-inset:0;
-z-index:200;
-display:none;
-align-items:center;
-justify-content:center;
-padding:25px;
-background:rgba(0,0,0,.95);
-}
-
-.site-lightbox.open{
-display:flex;
-}
-
-.site-lightbox img{
-max-width:95vw;
-max-height:88vh;
-width:auto;
-height:auto;
-object-fit:contain;
-}
-
-.site-lightbox-close{
-position:absolute;
-top:15px;
-right:20px;
-width:45px;
-height:45px;
-border:1px solid var(--gold);
-border-radius:50%;
-background:#17140f;
-color:white;
-font-size:27px;
-}
-
-/* MINIATURE GARAGE */
-
-#miniatureGallery .gallery-stage img{
-object-fit:contain;
-background:#080808;
-}
-
-/* RESPONSIVE CHECKOUT */
-
-@media(max-width:560px){
-
-.drawer{
-align-items:flex-end;
-}
-
-.cartbox{
-width:100%;
-height:92dvh;
-border-left:0;
-border-top:1px solid var(--line);
-border-radius:14px 14px 0 0;
-padding:18px 15px;
-}
-
-.checkoutgrid{
-grid-template-columns:1fr;
-}
-
-.checkoutgrid .wide{
-grid-column:auto;
-}
-
-.cartfoot{
-padding-bottom:15px;
-}
-
-.site-lightbox{
-padding:12px;
-}
-
-}
-
-</style>
 
 <script>
-  /* =====================================
-   CRAFTSS_EG WEBSITE
-   MAIN JAVASCRIPT
-===================================== */
+  /* =========================
+   IMAGE LIGHTBOX
+========================= */
 
-/* WHATSAPP & GOOGLE SHEETS */
+function openImageLightbox(img) {
+  const lightbox = document.getElementById('siteLightbox');
+  const largeImage = document.getElementById('siteLightboxImage');
 
-const WHATSAPP_NUMBER='201007573479';
+  largeImage.src = img.currentSrc || img.src;
+  largeImage.alt = img.alt || 'Expanded product image';
 
-const GOOGLE_SHEETS_WEB_APP_URL=
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('lightbox-open');
+}
+
+function closeImageLightbox() {
+  const lightbox = document.getElementById('siteLightbox');
+
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('lightbox-open');
+
+  document.getElementById('siteLightboxImage').src = '';
+}
+
+document.addEventListener('click', function(event) {
+  const img = event.target.closest(
+    '.gallery img, .mpower-stage img, .illuminated-stage img, ' +
+    '.wood-stage img, .tableau-stage img, .custom-neon-stage img, ' +
+    '.miniature-stage img, .heroimage img, .threecard img'
+  );
+
+  if (img && getComputedStyle(img).display !== 'none') {
+    openImageLightbox(img);
+    return;
+  }
+
+  if (event.target.id === 'siteLightbox') {
+    closeImageLightbox();
+  }
+});
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') closeImageLightbox();
+});
+
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+const WHATSAPP_NUMBER = '201007573479';
+
+const GOOGLE_SHEETS_WEB_APP_URL =
 'https://script.google.com/macros/s/AKfycbzy-Hqbn7uQVEgZgxIo8VXbY7oJZ9aizJHpOGyg6nHruIAjh7LAsz5xjG04vC9f59Ic/exec';
 
+let bag = [];
 
-/* IMAGE GALLERIES */
 
-const galleryIndexes={};
+/* =========================
+   ORDER ID + GOOGLE SHEETS
+========================= */
 
-function changeGallery(galleryId,direction){
-
-const gallery=document.getElementById(galleryId);
-
-if(!gallery) return;
-
-const images=gallery.querySelectorAll('.gallery-stage img');
-
-if(!images.length) return;
-
-let index=galleryIndexes[galleryId]||0;
-
-index=(index+direction+images.length)%images.length;
-
-galleryIndexes[galleryId]=index;
-
-images.forEach((img,i)=>{
-img.classList.toggle('active',i===index);
-});
-
-const counter=gallery.querySelector('.gallery-count');
-
-if(counter){
-counter.textContent=(index+1)+' / '+images.length;
+function makeOrderId() {
+  return 'CR-' +
+    new Date().toISOString()
+      .replace(/[-:TZ.]/g, '')
+      .slice(0, 14) +
+    '-' +
+    Math.random().toString(36).slice(2, 6).toUpperCase();
 }
 
-}
-
-
-/* INITIAL GALLERY SETTINGS */
-
-function initializeGalleries(){
-
-document.querySelectorAll('.gallerybox').forEach(gallery=>{
-
-const images=gallery.querySelectorAll('.gallery-stage img');
-
-images.forEach((img,i)=>{
-img.classList.toggle('active',i===0);
-});
-
-const counter=gallery.querySelector('.gallery-count');
-
-if(counter){
-counter.textContent='1 / '+images.length;
-}
-
-});
-
-}
-
-initializeGalleries();
-
-
-/* IMAGE LIGHTBOX */
-
-function openImageLightbox(img){
-
-const lightbox=document.getElementById('siteLightbox');
-
-const largeImage=document.getElementById('siteLightboxImage');
-
-largeImage.src=img.currentSrc||img.src;
-
-largeImage.alt=img.alt||'Product image';
-
-lightbox.classList.add('open');
-
-lightbox.setAttribute('aria-hidden','false');
-
-document.body.classList.add('lightbox-open');
-
-}
-
-function closeImageLightbox(){
-
-const lightbox=document.getElementById('siteLightbox');
-
-lightbox.classList.remove('open');
-
-lightbox.setAttribute('aria-hidden','true');
-
-document.body.classList.remove('lightbox-open');
-
-document.getElementById('siteLightboxImage').src='';
-
-}
-
-document.addEventListener('click',function(event){
-
-const img=event.target.closest(
-'.gallery-stage img,.heroimage img,.threecard img'
-);
-
-if(img && img.classList.contains('active')){
-
-openImageLightbox(img);
-
-return;
-
-}
-
-if(event.target.id==='siteLightbox'){
-
-closeImageLightbox();
-
-}
-
-});
-
-document.addEventListener('keydown',function(event){
-
-if(event.key==='Escape'){
-
-closeImageLightbox();
-
-}
-
-});
-
-
-/* M POWER */
-
-function updateMpower(){
-
-const material=document.getElementById('mpowerMaterial').value;
-
-const gallery=document.getElementById('mpowerGallery');
-
-const images=gallery.querySelectorAll('.gallery-stage img');
-
-const price=document.getElementById('mpowerPrice');
-
-const counter=gallery.querySelector('.gallery-count');
-
-let start=0;
-let count=3;
-
-if(material==='Wood'){
-
-start=0;
-count=3;
-price.textContent='2,000 EGP';
-
-}else{
-
-start=3;
-count=3;
-price.textContent='3,000 EGP';
-
-}
-
-galleryIndexes.mpowerGallery=0;
-
-images.forEach((img,i)=>{
-
-img.classList.toggle(
-'active',
-i===start
-);
-
-});
-
-/* Store the visible range for the slider */
-
-gallery.dataset.start=start;
-
-gallery.dataset.count=count;
-
-counter.textContent='1 / '+count;
-
+function saveOrderToGoogleSheets(order) {
+  if (!GOOGLE_SHEETS_WEB_APP_URL.startsWith(
+    'https://script.google.com/macros/s/'
+  )) {
+    return false;
+  }
+
+  const body = new URLSearchParams({
+    payload: JSON.stringify(order)
+  });
+
+  fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: body
+  }).catch(function(error) {
+    console.error('Google Sheets submission failed', error);
+  });
+
+  return true;
 }
 
 
-/* M POWER SLIDER */
-
-const originalChangeGallery=changeGallery;
-
-changeGallery=function(galleryId,direction){
-
-if(galleryId!=='mpowerGallery'){
-
-originalChangeGallery(galleryId,direction);
-
-return;
-
-}
-
-const gallery=document.getElementById(galleryId);
-
-const images=gallery.querySelectorAll('.gallery-stage img');
-
-const start=Number(gallery.dataset.start||0);
-
-const count=Number(gallery.dataset.count||3);
-
-let index=galleryIndexes[galleryId]||0;
-
-index=(index+direction+count)%count;
-
-galleryIndexes[galleryId]=index;
-
-images.forEach((img,i)=>{
-
-img.classList.toggle(
-'active',
-i===start+index
-);
-
-});
-
-gallery.querySelector('.gallery-count').textContent=
-(index+1)+' / '+count;
-
-};
-
-
-/* M POWER ADD TO BAG */
-
-function addMpower(){
-
-const material=document.getElementById('mpowerMaterial').value;
-
-const size=material==='Wood'?'80 cm':'100 cm';
-
-const price=material==='Wood'?'2,000':'3,000';
-
-addItem(
-'M Power Neon Sign — '+material+
-' — '+size+' — '+price+' EGP'
-);
-
-}
-
-
-/* M POWER WHATSAPP */
-
-function orderMpower(){
-
-const material=document.getElementById('mpowerMaterial').value;
-
-const size=material==='Wood'?'80 cm':'100 cm';
-
-const price=material==='Wood'?'2,000':'3,000';
-
-sendWhatsApp(
-'Hello CRAFTSS_EG! I would like to order the M Power Neon Sign.'+
-'\nMaterial: '+material+
-'\nSize: '+size+
-'\nPrice: '+price+' EGP'
-);
-
-}
-
-
-/* ILLUMINATED POSTERS */
-
-function updateNeon(){
-
-const size=document.getElementById('neonSize').value;
-
-document.getElementById('neonPrice').textContent=
-size==='Custom size'?'Custom quote':'1,600 EGP';
-
-}
-
-function addNeon(){
-
-const size=document.getElementById('neonSize').value;
-
-if(size==='Custom size'){
-
-orderNeon();
-
-return;
-
-}
-
-addItem(
-'Illuminated Car Poster — '+size+' — 1,600 EGP'
-);
-
-}
-
-function orderNeon(){
-
-const size=document.getElementById('neonSize').value;
-
-sendWhatsApp(
-'Hello CRAFTSS_EG! I am interested in an Illuminated Car Poster.'+
-'\nSize: '+size+
-'\nPlease share available designs and ordering details.'
-);
-
-}
-
-
-/* WOODEN CAR SILHOUETTES */
-
-function updateWood(){
-
-const style=document.getElementById('woodStyle').value;
-
-document.getElementById('woodPrice').textContent=
-style==='Side View Only'?'600 EGP':'900 EGP';
-
-}
-
-function addWood(){
-
-const style=document.getElementById('woodStyle').value;
-
-const price=style==='Side View Only'?'600':'900';
-
-addItem(
-'Wooden Car Silhouette — '+style+
-' — 100 cm — '+price+' EGP'
-);
-
-}
-
-function orderWood(){
-
-const style=document.getElementById('woodStyle').value;
-
-sendWhatsApp(
-'Hello CRAFTSS_EG! I would like a Wooden Car Silhouette.'+
-'\nDesign: '+style+
-'\nStandard size: 100 cm'+
-'\nPlease help me choose my car model.'
-);
-
-}
-  /* =====================================
-   TABLEAU
-===================================== */
-
-function addTableau(){
-
-const car=document.getElementById('tableauCar').value.trim()||'Not specified';
-
-const notes=document.getElementById('tableauNotes').value.trim()||'No additional details';
-
-addItem(
-'Tableau — Car: '+car+
-' — Design: '+notes+
-' — Custom quote'
-);
-
-}
-
-function orderTableau(){
-
-const car=document.getElementById('tableauCar').value.trim()||'Not specified';
-
-const notes=document.getElementById('tableauNotes').value.trim()||'No additional details';
-
-sendWhatsApp(
-'Hello CRAFTSS_EG! I am interested in Tableau.'+
-'\nCar model: '+car+
-'\nDesign details: '+notes+
-'\nPlease share available options and pricing.'
-);
-
-}
-
-
-/* =====================================
-   MINIATURE GARAGE
-===================================== */
-
-let miniatureIndex=0;
-
-let miniatureImages=[];
-
-function updateMiniatureGallery(){
-
-const stand=document.getElementById('miniatureStand').value;
-
-const image1=document.getElementById('miniatureImage1');
-
-const image2=document.getElementById('miniatureImage2');
-
-const counter=document.getElementById('miniatureCount');
-
-miniatureIndex=0;
-
-if(stand==='black'){
-
-miniatureImages=[
-'assets/- miniature-garage-black-1.webp.jpg',
-'assets/- miniature-garage-black-2.webp.jpg'
-];
-
-}else if(stand==='white'){
-
-miniatureImages=[
-'assets/- miniature-garage-white-1.webp.jpg',
-'assets/- miniature-garage-white-2.webp.jpg'
-];
-
-}else{
-
-miniatureImages=[
-'assets/miniature-garage-main.webp.jpg'
-];
-
-}
-
-image1.src=miniatureImages[0];
-
-image1.classList.add('active');
-
-image2.classList.remove('active');
-
-if(miniatureImages.length>1){
-
-image2.src=miniatureImages[1];
-
-}else{
-
-image2.removeAttribute('src');
-
-}
-
-counter.textContent='1 / '+miniatureImages.length;
-
-}
-
-
-/* MINIATURE ARROWS */
-
-function changeMiniatureSlide(direction){
-
-if(miniatureImages.length<2){
-
-return;
-
-}
-
-miniatureIndex=
-(miniatureIndex+direction+miniatureImages.length)%
-miniatureImages.length;
-
-const image1=document.getElementById('miniatureImage1');
-
-const image2=document.getElementById('miniatureImage2');
-
-image1.classList.toggle('active',miniatureIndex===0);
-
-image2.classList.toggle('active',miniatureIndex===1);
-
-document.getElementById('miniatureCount').textContent=
-(miniatureIndex+1)+' / '+miniatureImages.length;
-
-}
-
-
-/* MINIATURE DETAILS */
-
-function miniatureDetails(){
-
-return{
-
-car:document.getElementById('miniatureCar').value,
-
-stand:document.getElementById('miniatureStand').value
-
-};
-
-}
-
-function addMiniature(){
-
-const details=miniatureDetails();
-
-if(!details.car||!details.stand){
-
-alert('Please select your car model and stand colour.');
-
-return;
-
-}
-
-addItem(
-'Miniature Garage Collection'+
-' — Car: '+details.car+
-' — Stand: '+details.stand.toUpperCase()+
-' — Custom quote'
-);
-
-}
-
-function orderMiniature(){
-
-const details=miniatureDetails();
-
-if(!details.car||!details.stand){
-
-alert('Please select your car model and stand colour.');
-
-return;
-
-}
-
-sendWhatsApp(
-'Hello CRAFTSS_EG! I would like to order the Miniature Garage Collection.'+
-'\nCar model: '+details.car+
-'\nStand colour: '+details.stand.toUpperCase()+
-'\nPlease share pricing and ordering details.'
-);
-
-}
-
-
-/* =====================================
-   CUSTOM NEON
-===================================== */
-
-function customNeon(){
-
-sendWhatsApp(
-'Hello CRAFTSS_EG! I would like a custom acrylic neon sign.'+
-'\nI want to discuss the design, colour, shape and size.'
-);
-
-}
-
-
-/* =====================================
-   3D ATELIER
-===================================== */
-
-function order3d(category){
-
-sendWhatsApp(
-'Hello CRAFTSS_EG! I am interested in '+category+
-'. Please share available options and pricing.'
-);
-
-}
-
-function generalCustom(){
-
-sendWhatsApp(
-'Hello CRAFTSS_EG! I have a custom product idea.'+
-' I would like to discuss the design, size and price.'
-);
-
-}
-
-
-/* =====================================
-   SHOPPING BAG
-===================================== */
-
-let bag=[];
-
-function toggleCart(open){
-
-document.getElementById('drawer').classList.toggle('open',open);
-
-}
-
-function escapeHtml(value){
-
-return String(value).replace(/[&<>"']/g,function(char){
-
-return{
-
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-
-}[char];
-
-});
-
-}
-
-function render(){
-
-const items=document.getElementById('cartitems');
-
-document.getElementById('count').textContent=bag.length;
-
-if(!bag.length){
-
-items.innerHTML='<p class="empty">Your bag is empty.</p>';
-
-return;
-
-}
-
-items.innerHTML=bag.map(function(item,index){
-
-return `
-<div class="cartline">
-<span>${escapeHtml(item)}</span>
-<button onclick="removeItem(${index})">REMOVE ×</button>
-</div>
-`;
-
-}).join('');
-
-}
-
-function addItem(item){
-
-bag.push(item);
-
-render();
-
-toggleCart(true);
-
-}
-
-function removeItem(index){
-
-bag.splice(index,1);
-
-render();
-
-}
-
-
-/* =====================================
-   ORDER ID
-===================================== */
-
-function makeOrderId(){
-
-return 'CR-'+
-Date.now()+
-'-'+
-Math.random().toString(36).slice(2,6).toUpperCase();
-
-}
-
-
-/* =====================================
-   GOOGLE SHEETS
-===================================== */
-
-function saveOrderToGoogleSheets(order){
-
-if(!GOOGLE_SHEETS_WEB_APP_URL.startsWith('https://script.google.com/macros/s/')){
-
-return false;
-
-}
-
-const body=new URLSearchParams({
-
-payload:JSON.stringify(order)
-
-});
-
-fetch(GOOGLE_SHEETS_WEB_APP_URL,{
-
-method:'POST',
-
-mode:'no-cors',
-
-body:body
-
-}).catch(function(error){
-
-console.error('Google Sheets error:',error);
-
-});
-
-return true;
-
-}
-
-
-/* =====================================
+/* =========================
    WHATSAPP
-===================================== */
+========================= */
 
-function sendWhatsApp(message){
-
-const url='https://wa.me/'+WHATSAPP_NUMBER+
-'?text='+encodeURIComponent(message);
-
-window.open(url,'_blank','noopener');
-
+function sendWhatsApp(message) {
+  window.open(
+    'https://wa.me/' + WHATSAPP_NUMBER +
+    '?text=' + encodeURIComponent(message),
+    '_blank',
+    'noopener'
+  );
 }
 
 
-/* =====================================
+/* =========================
+   CART
+========================= */
+
+function toggleCart(open) {
+  document.getElementById('drawer')
+    .classList.toggle('open', open);
+}
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, function(character) {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[character];
+  });
+}
+
+function render() {
+  const container = document.getElementById('cartitems');
+
+  document.getElementById('count').textContent = bag.length;
+
+  if (!bag.length) {
+    container.innerHTML =
+      '<p class="empty">Your bag is empty.</p>';
+    return;
+  }
+
+  container.innerHTML = bag.map(function(item, index) {
+    return `
+      <div class="cartline">
+        <span>${escapeHtml(item)}</span>
+        <button
+          aria-label="Remove item"
+          onclick="removeItem(${index})">
+          REMOVE ×
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+function addItem(item) {
+  bag.push(item);
+  render();
+  toggleCart(true);
+}
+
+function removeItem(index) {
+  bag.splice(index, 1);
+  render();
+}
+
+
+/* =========================
    CHECKOUT
-===================================== */
+========================= */
 
-function checkout(){
+function checkout() {
 
-if(!bag.length){
+  if (!bag.length) {
+    alert('Your bag is empty.');
+    return;
+  }
 
-alert('Your bag is empty.');
+  const name =
+    document.getElementById('buyerName').value.trim();
 
-return;
+  const phone =
+    document.getElementById('buyerPhone').value.trim();
 
-}
+  const governorate =
+    document.getElementById('buyerGovernorate').value;
 
-const name=document.getElementById('buyerName').value.trim();
+  const address =
+    document.getElementById('buyerAddress').value.trim();
 
-const phone=document.getElementById('buyerPhone').value.trim();
+  const notes =
+    document.getElementById('buyerNotes').value.trim();
 
-const governorate=document.getElementById('buyerGovernorate').value;
+  const proof =
+    document.getElementById('paymentProof').files[0];
 
-const address=document.getElementById('buyerAddress').value.trim();
+  if (!name || !phone || !governorate || !address) {
+    alert(
+      'Please complete your name, phone number, governorate and address.'
+    );
+    return;
+  }
 
-const notes=document.getElementById('buyerNotes').value.trim();
+  if (!/^[+0-9\s()-]{8,20}$/.test(phone)) {
+    alert('Please enter a valid phone number.');
+    return;
+  }
 
-const proof=document.getElementById('paymentProof').files[0];
+  if (proof && proof.size > 8 * 1024 * 1024) {
+    alert('Please choose a file smaller than 8 MB.');
+    return;
+  }
 
-if(!name||!phone||!governorate||!address){
+  const orderId = makeOrderId();
 
-alert('Please complete your delivery details.');
+  const order = {
+    orderId: orderId,
+    createdAt: new Date().toISOString(),
+    customerName: name,
+    phone: phone,
+    governorate: governorate,
+    address: address,
+    items: bag.slice(),
+    notes: notes,
+    paymentMethod: 'InstaPay',
+    instapayNumber: '01007573479',
+    depositRequired: '50%',
+    depositStatus: 'Pending Deposit',
+    orderStatus: 'Pending Deposit',
+    proofSelected: !!proof,
+    source: 'CRAFTSS_EG Website'
+  };
 
-return;
+  const sheetsQueued = saveOrderToGoogleSheets(order);
 
-}
+  const message =
+    'Hello CRAFTSS_EG! I would like to place an order.\n\n' +
+    'Order ID: ' + orderId +
+    '\n\nItems:\n- ' + bag.join('\n- ') +
+    '\n\nCustomer: ' + name +
+    '\nPhone: ' + phone +
+    '\nGovernorate: ' + governorate +
+    '\nAddress: ' + address +
+    '\nPayment: InstaPay — 01007573479' +
+    '\nDeposit policy: 50% of the agreed total is required to confirm the order.' +
+    '\nTransfer screenshot: ' +
+    (proof
+      ? 'I have selected the screenshot and will attach it to this WhatsApp chat now.'
+      : 'I will send the screenshot in this WhatsApp chat after transferring the deposit.') +
+    (notes ? '\nNotes: ' + notes : '') +
+    '\n\nPlease confirm the final total and deposit amount.';
 
-if(!/^[+0-9\s()-]{8,20}$/.test(phone)){
+  if (!sheetsQueued) {
+    alert(
+      'Google Sheets is not connected yet. ' +
+      'Your WhatsApp order message will still open.'
+    );
+  }
 
-alert('Please enter a valid phone number.');
-
-return;
-
-}
-
-if(proof&&proof.size>8*1024*1024){
-
-alert('Please select a file smaller than 8 MB.');
-
-return;
-
-}
-
-const orderId=makeOrderId();
-
-const order={
-
-orderId:orderId,
-
-createdAt:new Date().toISOString(),
-
-customerName:name,
-
-phone:phone,
-
-governorate:governorate,
-
-address:address,
-
-items:bag.slice(),
-
-notes:notes,
-
-paymentMethod:'InstaPay',
-
-instapayNumber:'01007573479',
-
-depositRequired:'50%',
-
-depositStatus:'Pending Deposit',
-
-orderStatus:'Pending Deposit',
-
-proofSelected:!!proof,
-
-source:'CRAFTSS_EG Website'
-
-};
-
-const sheetsQueued=saveOrderToGoogleSheets(order);
-
-const message=
-'Hello CRAFTSS_EG! I would like to place an order.'+
-'\n\nOrder ID: '+orderId+
-'\n\nItems:\n- '+bag.join('\n- ')+
-'\n\nCustomer: '+name+
-'\nPhone: '+phone+
-'\nGovernorate: '+governorate+
-'\nAddress: '+address+
-'\n\nPayment: InstaPay — 01007573479'+
-'\nDeposit: 50% of the agreed total'+
-'\nTransfer screenshot: '+(proof?
-'I have selected a screenshot and will attach it here.':
-'I will send the transfer screenshot after payment.')+
-(notes?'\nNotes: '+notes:'')+
-'\n\nPlease confirm the final total and deposit amount.';
-
-if(!sheetsQueued){
-
-alert('Google Sheets connection needs to be checked. WhatsApp will still open.');
-
-}
-
-sendWhatsApp(message);
-
+  sendWhatsApp(message);
 }
 
 
-/* =====================================
-   PAYMENT SCREENSHOT NAME
-===================================== */
+/* =========================
+   ILLUMINATED CAR POSTERS
+========================= */
 
-document.getElementById('paymentProof').addEventListener('change',function(){
+let illuminatedSlideIndex = 0;
 
-document.getElementById('proofName').textContent=
-this.files[0]?this.files[0].name:'No file selected';
+function changeIlluminatedSlide(direction) {
 
+  const images = document.querySelectorAll(
+    '#illuminatedGallery .illuminated-slide'
+  );
+
+  const count = images.length;
+
+  if (!count) return;
+
+  illuminatedSlideIndex =
+    (illuminatedSlideIndex + direction + count) % count;
+
+  images.forEach(function(img, index) {
+    img.style.display =
+      index === illuminatedSlideIndex ? 'block' : 'none';
+  });
+
+  document.getElementById('illuminatedSlideCount').textContent =
+    (illuminatedSlideIndex + 1) + ' / ' + count;
+}
+
+
+/* =========================
+   M POWER
+========================= */
+
+let mpowerSlideIndex = 0;
+
+function updateMpower() {
+
+  const material =
+    document.getElementById('mpowerMaterial').value;
+
+  const images = document.querySelectorAll(
+    '#mpowerGallery .mpower-slide'
+  );
+
+  const selectedImages = Array.from(images).filter(function(img) {
+    return img.dataset.material === material;
+  });
+
+  mpowerSlideIndex = 0;
+
+  images.forEach(function(img) {
+    img.style.display = 'none';
+  });
+
+  if (selectedImages.length) {
+    selectedImages[0].style.display = 'block';
+  }
+
+  document.getElementById('mpowerPrice').textContent =
+    material === 'Acrylic' ? '3,000 EGP' : '2,000 EGP';
+
+  document.getElementById('mpowerSlideCount').textContent =
+    '1 / ' + selectedImages.length;
+}
+
+function changeMpowerSlide(direction) {
+
+  const material =
+    document.getElementById('mpowerMaterial').value;
+
+  const images = Array.from(
+    document.querySelectorAll('#mpowerGallery .mpower-slide')
+  ).filter(function(img) {
+    return img.dataset.material === material;
+  });
+
+  const count = images.length;
+
+  if (!count) return;
+
+  mpowerSlideIndex =
+    (mpowerSlideIndex + direction + count) % count;
+
+  document.querySelectorAll(
+    '#mpowerGallery .mpower-slide'
+  ).forEach(function(img) {
+    img.style.display = 'none';
+  });
+
+  images[mpowerSlideIndex].style.display = 'block';
+
+  document.getElementById('mpowerSlideCount').textContent =
+    (mpowerSlideIndex + 1) + ' / ' + count;
+}
+
+function addMpower() {
+  const material =
+    document.getElementById('mpowerMaterial').value;
+
+  addItem(
+    'M Power Neon Sign — ' +
+    material + ' (' +
+    (material === 'Wood' ? '80 cm' : '100 cm') +
+    ') — ' +
+    (material === 'Wood' ? '2,000' : '3,000') +
+    ' EGP'
+  );
+}
+
+function orderMpower() {
+  const material =
+    document.getElementById('mpowerMaterial').value;
+
+  sendWhatsApp(
+    'Hello CRAFTSS_EG! I would like to order the M Power Neon Sign: ' +
+    material + ', ' +
+    (material === 'Wood' ? '80 cm' : '100 cm') +
+    ', ' +
+    (material === 'Wood' ? '2,000' : '3,000') +
+    ' EGP.'
+  );
+}
+
+
+/* =========================
+   ILLUMINATED POSTER OPTIONS
+========================= */
+
+function updateNeon() {
+
+  const custom =
+    document.getElementById('neonSize').value === 'Custom size';
+
+  document.getElementById('neonPrice').textContent =
+    custom ? 'Custom quote' : '1,600 EGP';
+}
+
+function addNeon() {
+
+  const size = document.getElementById('neonSize').value;
+
+  if (size === 'Custom size') {
+    orderNeon();
+    return;
+  }
+
+  addItem(
+    'Illuminated Car Poster — Standard 100 cm — 1,600 EGP'
+  );
+}
+
+function orderNeon() {
+
+  const size = document.getElementById('neonSize').value;
+
+  sendWhatsApp(
+    'Hello CRAFTSS_EG! I am interested in an Illuminated Car Poster. ' +
+    'Size: ' + size +
+    '. Please share the price and available designs.'
+  );
+}
+
+
+/* =========================
+   WOODEN CAR SILHOUETTES
+========================= */
+
+let woodSlideIndex = 0;
+
+function changeWoodSlide(direction) {
+
+  const slides = document.querySelectorAll(
+    '#woodGallery .wood-slide'
+  );
+
+  if (!slides.length) return;
+
+  woodSlideIndex =
+    (woodSlideIndex + direction + slides.length) % slides.length;
+
+  slides.forEach(function(slide, index) {
+    slide.style.display =
+      index === woodSlideIndex ? 'block' : 'none';
+  });
+
+  document.getElementById('woodSlideCount').textContent =
+    (woodSlideIndex + 1) + ' / ' + slides.length;
+}
+
+function updateWood() {
+
+  const side =
+    document.getElementById('woodStyle').value === 'Side View Only';
+
+  document.getElementById('woodPrice').textContent =
+    side ? '600 EGP' : '900 EGP';
+}
+
+function addWood() {
+
+  const style = document.getElementById('woodStyle').value;
+
+  addItem(
+    'Wooden Car Silhouette — ' +
+    style +
+    ' — 100 cm — ' +
+    (style === 'Side View Only' ? '600' : '900') +
+    ' EGP'
+  );
+}
+
+function orderWood() {
+
+  const style = document.getElementById('woodStyle').value;
+
+  sendWhatsApp(
+    'Hello CRAFTSS_EG! I would like a Wooden Car Silhouette. ' +
+    'Design: ' + style +
+    '. Standard size: 100 cm. Please help me choose a car model.'
+  );
+}
+
+
+/* =========================
+   TABLEAU
+========================= */
+
+let tableauSlideIndex = 0;
+
+function changeTableauSlide(direction) {
+
+  const slides = document.querySelectorAll(
+    '#tableauGallery .tableau-slide'
+  );
+
+  if (!slides.length) return;
+
+  tableauSlideIndex =
+    (tableauSlideIndex + direction + slides.length) % slides.length;
+
+  slides.forEach(function(slide, index) {
+    slide.style.display =
+      index === tableauSlideIndex ? 'block' : 'none';
+  });
+
+  document.getElementById('tableauSlideCount').textContent =
+    (tableauSlideIndex + 1) + ' / ' + slides.length;
+}
+
+function tableauDetails() {
+
+  const car =
+    document.getElementById('tableauCar').value.trim() ||
+    'Not specified';
+
+  const name =
+    document.getElementById('tableauNotes').value.trim() ||
+    'No additional details';
+
+  return { car: car, name: name };
+}
+
+function addTableau() {
+
+  const details = tableauDetails();
+
+  addItem(
+    'Tableau illuminated car wall art — Car: ' +
+    details.car +
+    ' — Design notes: ' +
+    details.name +
+    ' — Custom quote'
+  );
+}
+
+function orderTableau() {
+
+  const details = tableauDetails();
+
+  sendWhatsApp(
+    'Hello CRAFTSS_EG! I am interested in the TABLEAU illuminated car wall art. ' +
+    'Car model: ' + details.car +
+    '. Design notes: ' + details.name +
+    '. Please share available sizes, design options and a quote.'
+  );
+}
+
+
+/* =========================
+   CUSTOM NEON SIGNS
+========================= */
+
+let customNeonSlideIndex = 0;
+
+function changeCustomNeonSlide(direction) {
+
+  const slides = document.querySelectorAll(
+    '#customNeonGallery .custom-neon-slide'
+  );
+
+  if (!slides.length) return;
+
+  customNeonSlideIndex =
+    (customNeonSlideIndex + direction + slides.length) % slides.length;
+
+  slides.forEach(function(slide, index) {
+    slide.style.display =
+      index === customNeonSlideIndex ? 'block' : 'none';
+  });
+
+  document.getElementById('customNeonSlideCount').textContent =
+    (customNeonSlideIndex + 1) + ' / ' + slides.length;
+}
+
+function customNeon() {
+  sendWhatsApp(
+    'Hello CRAFTSS_EG! I would like a custom acrylic neon sign. ' +
+    'I want to choose the design, shape, colour and size. ' +
+    'Please help me with a quote.'
+  );
+}
+
+
+/* =========================
+   MINIATURE GARAGE
+========================= */
+
+let miniatureSlideIndex = 0;
+
+let miniatureActiveImages = [
+  'assets/- miniature-garage-black-1.webp.jpg',
+  'assets/- miniature-garage-black-2.webp.jpg'
+];
+
+function updateMiniatureGallery() {
+
+  const stand =
+    document.getElementById('miniatureStand').value;
+
+  const first =
+    document.getElementById('miniatureSlideOne');
+
+  const second =
+    document.getElementById('miniatureSlideTwo');
+
+  miniatureSlideIndex = 0;
+
+  if (stand === 'white') {
+    miniatureActiveImages = [
+      'assets/- miniature-garage-white-1.webp.jpg',
+      'assets/- miniature-garage-white-2.webp.jpg'
+    ];
+  } else {
+    miniatureActiveImages = [
+      'assets/- miniature-garage-black-1.webp.jpg',
+      'assets/- miniature-garage-black-2.webp.jpg'
+    ];
+  }
+
+  first.src = miniatureActiveImages[0];
+  first.style.display = 'block';
+
+  second.src = miniatureActiveImages[1];
+  second.style.display = 'none';
+
+  document.getElementById('miniatureSlideCount').textContent =
+    '1 / 2';
+}
+
+function changeMiniatureSlide(direction) {
+
+  if (miniatureActiveImages.length < 2) return;
+
+  miniatureSlideIndex =
+    (miniatureSlideIndex + direction + miniatureActiveImages.length) %
+    miniatureActiveImages.length;
+
+  document.getElementById('miniatureSlideOne').style.display =
+    miniatureSlideIndex === 0 ? 'block' : 'none';
+
+  document.getElementById('miniatureSlideTwo').style.display =
+    miniatureSlideIndex === 1 ? 'block' : 'none';
+
+  document.getElementById('miniatureSlideCount').textContent =
+    (miniatureSlideIndex + 1) + ' / ' +
+    miniatureActiveImages.length;
+}
+
+function miniatureDetails() {
+
+  return {
+    car: document.getElementById('miniatureCar').value,
+    stand: document.getElementById('miniatureStand').value
+  };
+}
+
+function addMiniature() {
+
+  const details = miniatureDetails();
+
+  if (!details.car || !details.stand) {
+    alert('Please choose both the car model and stand colour.');
+    return;
+  }
+
+  addItem(
+    'Miniature Garage Collection — Car: ' +
+    details.car +
+    ' — Stand: ' +
+    details.stand.toUpperCase() +
+    ' — Custom quote'
+  );
+}
+
+function orderMiniature() {
+
+  const details = miniatureDetails();
+
+  if (!details.car || !details.stand) {
+    alert('Please choose both the car model and stand colour.');
+    return;
+  }
+
+  sendWhatsApp(
+    'Hello CRAFTSS_EG! I would like to order the Miniature Garage Collection.' +
+    '\nCar model: ' + details.car +
+    '\nStand colour: ' + details.stand.toUpperCase() +
+    '\nPlease share the price and ordering details.'
+  );
+}
+
+
+/* =========================
+   3D ATELIER + CUSTOM ORDER
+========================= */
+
+function order3d(category) {
+
+  sendWhatsApp(
+    'Hello CRAFTSS_EG! I am interested in: ' +
+    category +
+    '. I would like to discuss a custom size/design and receive a quote.'
+  );
+}
+
+function generalCustom() {
+
+  sendWhatsApp(
+    'Hello CRAFTSS_EG! I have a custom product idea. ' +
+    'Please contact me to discuss the design, size and price.'
+  );
+}
+
+
+/* =========================
+   PAYMENT SCREENSHOT
+========================= */
+
+document.getElementById('paymentProof')
+  .addEventListener('change', function() {
+
+    document.getElementById('proofName').textContent =
+      this.files[0] ? this.files[0].name : 'No file selected';
+  });
+
+
+/* =========================
+   INITIALIZE WEBSITE
+========================= */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+  updateMpower();
+
+  changeIlluminatedSlide(0);
+  changeWoodSlide(0);
+  changeTableauSlide(0);
+  changeCustomNeonSlide(0);
+
+  updateMiniatureGallery();
+
+  updateNeon();
+  updateWood();
+
+  render();
 });
-
-
-/* =====================================
-   INITIALIZATION
-===================================== */
-
-render();
-
-updateMpower();
 
 </script>
-
 </body>
 </html>
