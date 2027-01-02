@@ -213,6 +213,13 @@ header{position:sticky;top:0;z-index:15}
 .checkoutgrid input[type=file]{height:auto;padding:10px;font-size:11px}
 .checkoutgrid small{color:#aaa;font-size:10px;line-height:1.5}
 .proofname{font-size:11px;color:#d8c49d;overflow-wrap:anywhere}
+.cart-summary{margin:14px 0 18px;padding:15px;border:1px solid #51432e;background:linear-gradient(145deg,#191711,#10100e);display:flex;flex-direction:column;gap:10px}
+.cart-summary>div{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#c8c0b2}
+.cart-summary strong{color:#f1e3c8;font-variant-numeric:tabular-nums}
+.cart-summary .cart-summary-total{padding-top:10px;border-top:1px solid #51432e;font-size:14px;color:#fff}
+.cart-summary .cart-summary-total strong{font-size:18px;color:#e4c78c}
+.cart-summary .cart-summary-deposit{font-size:13px;color:#d9c49b}
+.cart-summary small{font-size:10px;line-height:1.5;color:#9b958a}
 
 /* M POWER GALLERY */
 .mpower-gallery{display:flex;flex-direction:column;gap:0;background:#080808}
@@ -944,6 +951,14 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
       <p class="empty">Your bag is empty.</p>
     </div>
 
+    <div class="cart-summary" id="cartSummary" aria-live="polite">
+      <div><span>Subtotal</span><strong id="cartSubtotal">0 EGP</strong></div>
+      <div id="cartGiftRow" hidden><span>Gift packaging</span><strong id="cartGiftFee">150 EGP</strong></div>
+      <div class="cart-summary-total"><span>Order total</span><strong id="cartTotal">0 EGP</strong></div>
+      <div class="cart-summary-deposit"><span>50% deposit</span><strong id="cartDeposit">0 EGP</strong></div>
+      <small>Delivery fees, if applicable, are calculated separately and are not included above.</small>
+    </div>
+
     <div class="cartfoot">
       <p>Delivery details</p>
 
@@ -1223,6 +1238,34 @@ function escapeHtml(text) {
   });
 }
 
+function getCartTotals() {
+  const subtotal = bag.reduce(function(total, item) {
+    const matches = [...String(item).matchAll(/([\\d,]+)\\s*EGP/gi)];
+    if (!matches.length) return total;
+    return total + Number(matches[matches.length - 1][1].replace(/,/g, ''));
+  }, 0);
+  const isGift = document.getElementById('giftMode')?.checked || false;
+  const giftFee = isGift ? 150 : 0;
+  const total = subtotal + giftFee;
+  return { subtotal, giftFee, total, deposit: total * 0.5 };
+}
+
+function formatEGP(amount) {
+  return Math.round(amount).toLocaleString('en-US') + ' EGP';
+}
+
+function updateCartTotals() {
+  const totals = getCartTotals();
+  const subtotalEl = document.getElementById('cartSubtotal');
+  if (!subtotalEl) return totals;
+  subtotalEl.textContent = formatEGP(totals.subtotal);
+  document.getElementById('cartGiftRow').hidden = !totals.giftFee;
+  document.getElementById('cartGiftFee').textContent = formatEGP(totals.giftFee);
+  document.getElementById('cartTotal').textContent = formatEGP(totals.total);
+  document.getElementById('cartDeposit').textContent = formatEGP(totals.deposit);
+  return totals;
+}
+
 function render() {
   const container = document.getElementById('cartitems');
 
@@ -1231,6 +1274,7 @@ function render() {
   if (!bag.length) {
     container.innerHTML =
       '<p class="empty">Your bag is empty.</p>';
+    updateCartTotals();
     return;
   }
 
@@ -1246,6 +1290,7 @@ function render() {
       </div>
     `;
   }).join('');
+  updateCartTotals();
 }
 
 function addItem(item) {
@@ -1273,6 +1318,7 @@ function toggleGiftMode() {
       if (field) field.value = '';
     });
   }
+  updateCartTotals();
 }
 
 /* =========================
@@ -1338,6 +1384,7 @@ function checkout() {
     return;
   }
 
+  const totals = getCartTotals();
   const orderId = makeOrderId();
 
   const order = {
@@ -1348,13 +1395,16 @@ function checkout() {
     governorate: governorate,
     address: address,
     items: bag.slice(),
+    merchandiseSubtotal: totals.subtotal,
+    giftPackagingFee: totals.giftFee,
+    orderTotalBeforeDelivery: totals.total,
+    depositAmountBeforeDelivery: totals.deposit,
     notes: notes,
     isGift: isGift,
     giftRecipient: isGift ? giftRecipient : '',
     giftPhone: isGift ? giftPhone : '',
     giftMessage: isGift ? giftMessage : '',
     giftPackaging: isGift ? 'Premium gift packaging + printed CRAFTSS_EG branded gift card' : '',
-    giftPackagingFee: isGift ? 150 : 0,
     paymentMethod: 'InstaPay',
     instapayNumber: '01007573479',
     depositRequired: '50%',
@@ -1384,15 +1434,20 @@ function checkout() {
         '\nGift packaging fee: 150 EGP' +
         (giftMessage ? '\nMessage to print on the gift card: ' + giftMessage : '\nGift card: Include a CRAFTSS_EG branded card without a personal message.')
       : '') +
+    '\nMerchandise subtotal: ' + formatEGP(totals.subtotal) +
+    '\nGift packaging: ' + formatEGP(totals.giftFee) +
+    '\nOrder total before delivery: ' + formatEGP(totals.total) +
+    '\n50% deposit before delivery: ' + formatEGP(totals.deposit) +
+    '\nDelivery: calculated separately, if applicable.' +
     '\nPayment: InstaPay — 01007573479' +
-    '\nDeposit policy: 50% of the agreed total is required to confirm the order.' +
+    '\nDeposit policy: 50% of the displayed order total; delivery is calculated separately.' +
     '\nTransfer screenshot: ' +
     (proof
       ? 'I have selected the screenshot and will attach it to this WhatsApp chat now.'
       : 'I will send the screenshot in this WhatsApp chat after transferring the deposit.') +
     (notes ? '\nNotes: ' + notes : '') +
     '\nGift packaging fee: ' + (isGift ? '150 EGP' : '0 EGP') +
-    '\n\nPlease confirm the final total, including gift packaging, and the exact 50% deposit amount.';
+    '\n\nPlease confirm delivery fees, if applicable.';
 
   if (!sheetsQueued) {
     alert(
