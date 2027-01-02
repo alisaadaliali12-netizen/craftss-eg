@@ -220,6 +220,9 @@ header{position:sticky;top:0;z-index:15}
 .cart-summary .cart-summary-total strong{font-size:18px;color:#e4c78c}
 .cart-summary .cart-summary-deposit{font-size:13px;color:#d9c49b}
 .cart-summary small{font-size:10px;line-height:1.5;color:#9b958a}
+.delivery-fee-note{display:flex;align-items:flex-start;gap:9px;margin-top:4px;padding:11px 12px;border:1px solid #54718a;border-left:3px solid #9fd8ff;background:rgba(70,133,177,.12);color:#d9edfc;font-size:10px;line-height:1.55}
+.delivery-fee-note>span:first-child{font-size:15px;line-height:1.2;color:#9fd8ff;flex:0 0 auto}
+.delivery-fee-note strong{color:#bfe6ff;font-size:11px;letter-spacing:.02em}
 
 /* M POWER GALLERY */
 .mpower-gallery{display:flex;flex-direction:column;gap:0;background:#080808}
@@ -1074,7 +1077,7 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
       <div id="cartGiftRow" hidden><span>Gift packaging</span><strong id="cartGiftFee">150 EGP</strong></div>
       <div class="cart-summary-total"><span>Order total</span><strong id="cartTotal">0 EGP</strong></div>
       <div class="cart-summary-deposit"><span>50% deposit</span><strong id="cartDeposit">0 EGP</strong></div>
-      <small>Delivery fees, if applicable, are calculated separately and are not included above.</small>
+      <div class="delivery-fee-note"><span aria-hidden="true">ⓘ</span><span><strong>Delivery fee is not included</strong><br>Shipping cost will be calculated separately based on your delivery location and confirmed with you before order confirmation.</span></div>
     </div>
 
       <p class="checkouthint">
