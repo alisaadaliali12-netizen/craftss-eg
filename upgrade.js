@@ -38,3 +38,17 @@ $('#mgo').onclick=()=>sendWhatsApp('Hello CRAFTSS_EG! Custom neon request:\nText
 $('.customband>a').remove();
 document.addEventListener('DOMContentLoaded',()=>{render();route()});
 })();
+
+/* mobile polish */
+document.head.insertAdjacentHTML('beforeend','<style>'+
+'.logo img{filter:invert(1);mix-blend-mode:screen;background:#fff;padding:0;object-fit:contain}'+
+'@media(max-width:800px){'+
+'.announcement,.hero .eyebrow{display:none}'+
+'.nav{padding:4px 0 0;gap:0}.bag{min-height:36px;padding:6px 12px}'+
+'.navlinks{justify-content:space-between;gap:10px;font-size:10px;letter-spacing:.06em;padding:8px 0 10px}'+
+'.hero.wrap{min-height:80svh;padding-bottom:28px}'+
+'.hero .heroimage:after{background:linear-gradient(transparent 30%,rgba(9,9,9,.82) 60%,#090909 92%)}'+
+'.hero h1{margin:0 0 12px}.hero p{font-size:14px;line-height:1.6;margin:0}'+
+'.actions{flex-direction:column;margin-top:18px;gap:10px}'+
+'}</style>');
+document.querySelector('.hero p').textContent='Illuminated car art, wooden silhouettes and custom pieces, made in Egypt.';
