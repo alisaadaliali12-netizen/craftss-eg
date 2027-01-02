@@ -943,3 +943,22 @@ detail.onchange=color.onchange=draw;
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindCraftssNavigation,{once:true});
  else bindCraftssNavigation();
 })();
+
+
+/* HEADER LOGO REFINEMENT */
+(function(){
+ const style=document.createElement('style');
+ style.textContent=`
+  header .logo{display:flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:0}
+  header .logo img{
+   width:112px;height:74px;display:block;object-fit:contain;
+   padding:0!important;background:transparent!important;
+   filter:invert(1)!important;mix-blend-mode:screen!important;
+   transform:scale(1.04);transform-origin:center;
+   transition:filter .25s,transform .25s;
+  }
+  header .logo:hover img{transform:scale(1.09);filter:invert(1) drop-shadow(0 0 8px rgba(105,201,255,.38))!important}
+  @media(max-width:800px){header .logo img{width:82px;height:58px}}
+ `;
+ document.head.appendChild(style);
+})();
