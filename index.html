@@ -726,9 +726,7 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
             </select>
           </div>
         </div>
-        <div class="price">
-          Custom quote <small>· based on model &amp; configuration</small>
-        </div>
+        <div class="price">3,300 EGP</div>
         <div class="productactions">
           <button class="btn" onclick="addMiniature()">ADD TO BAG</button>
           <button class="outlinebtn" onclick="orderMiniature()">ORDER ON WHATSAPP</button>
@@ -1676,11 +1674,10 @@ function addMiniature() {
   }
 
   addItem(
-    'Miniature Garage Collection — Car: ' +
+    'Miniature Garage Collection — Price: 3,300 EGP — Car: ' +
     details.car +
     ' — Stand: ' +
-    details.stand.toUpperCase() +
-    ' — Custom quote'
+    details.stand.toUpperCase()
   );
 }
 
@@ -1697,7 +1694,7 @@ function orderMiniature() {
     'Hello CRAFTSS_EG! I would like to order the Miniature Garage Collection.' +
     '\nCar model: ' + details.car +
     '\nStand colour: ' + details.stand.toUpperCase() +
-    '\nPlease share the price and ordering details.'
+    '\nPrice: 3,300 EGP.'
   );
 }
 
