@@ -196,3 +196,20 @@ detail.onchange=color.onchange=draw;
  });
  hero.after(section);
 })();
+
+
+/* Phase 01 refinement: reveal injected collection section and add clear brand journey */
+(function(){
+ const section=document.getElementById('signature-discover');
+ if(section){section.classList.add('is-visible');section.style.opacity='1';section.style.transform='none'}
+ const hero=document.querySelector('.hero');
+ if(hero&&!document.getElementById('craftss-journey')){
+  const journey=document.createElement('section');
+  journey.id='craftss-journey';journey.className='wrap section premium-reveal is-visible';
+  journey.innerHTML='<div class="sectionhead"><div><div class="eyebrow">THE CRAFTSS PROCESS</div><h2>From passion to piece.</h2><div class="muted">A simple journey. A personal result.</div></div></div><div class="journey-grid"><article><span>01</span><h3>Choose your piece</h3><p>Explore the signature collections and find the design that speaks to you.</p></article><article><span>02</span><h3>Make it yours</h3><p>Select available options or tell us about the custom details you have in mind.</p></article><article><span>03</span><h3>Made with care</h3><p>Confirm your order and deposit, then follow up with our team as your piece is prepared.</p></article></div>';
+  const shop=document.getElementById('shop');if(shop)shop.before(journey);
+  const style=document.createElement('style');style.textContent='.journey-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.journey-grid article{padding:24px;border:1px solid #29465b;background:linear-gradient(145deg,#112338,#080f17);min-height:170px}.journey-grid article>span{color:#91d8ff;font-size:11px;letter-spacing:.2em}.journey-grid h3{margin:20px 0 8px;font-size:18px;color:#f1f8ff}.journey-grid p{margin:0;color:#a9bac7;font-size:12px;line-height:1.7}@media(max-width:650px){.journey-grid{grid-template-columns:1fr}.journey-grid article{min-height:0;padding:18px}.journey-grid h3{margin:10px 0 6px}}';document.head.appendChild(style);
+ }
+ const nav=document.querySelector('.navlinks');
+ if(nav){nav.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='COLLECTIONS')a.textContent='3D ATELIER';});}
+})();
