@@ -855,3 +855,37 @@ detail.onchange=color.onchange=draw;
  style.textContent='.museum-tour-hud{display:none!important;visibility:hidden!important;pointer-events:none!important}';
  document.head.appendChild(style);
 })();
+
+/* HERO CTA REFINEMENT — clear primary and secondary actions */
+(function(){
+ const css=document.createElement('style');
+ css.textContent=`
+  .hero .actions{
+   display:flex!important;align-items:center!important;justify-content:flex-start!important;
+   flex-wrap:wrap!important;gap:12px!important;margin-top:30px!important;
+  }
+  .hero .actions a{
+   display:inline-flex!important;align-items:center!important;justify-content:center!important;
+   min-height:48px!important;padding:0 22px!important;box-sizing:border-box!important;
+   border:1px solid #8fd8ff!important;border-radius:2px!important;
+   font-size:10px!important;font-weight:850!important;letter-spacing:.11em!important;
+   line-height:1.2!important;text-decoration:none!important;white-space:nowrap!important;
+   transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease!important;
+  }
+  .hero .actions a:first-child{
+   color:#06121b!important;background:linear-gradient(110deg,#c5edff,#77cefa)!important;
+   box-shadow:0 8px 26px #55bfff22!important;
+  }
+  .hero .actions a:last-child{
+   color:#e7f6ff!important;background:rgba(7,16,25,.55)!important;border-color:#668ba5!important;
+  }
+  .hero .actions a:hover{transform:translateY(-2px)!important;border-color:#c4edff!important;box-shadow:0 10px 28px #55bfff30!important}
+  .hero .actions a:first-child:hover{background:#dcf5ff!important}
+  .hero .actions a:last-child:hover{background:#142635!important;color:#fff!important}
+  @media(max-width:600px){
+   .hero .actions{gap:10px!important}
+   .hero .actions a{min-height:46px!important;padding:0 16px!important;font-size:9px!important;letter-spacing:.07em!important}
+  }
+ `;
+ document.head.appendChild(css);
+})();
