@@ -1457,34 +1457,34 @@ function checkout() {
   const sheetsQueued = saveOrderToGoogleSheets(order);
 
   const message =
-    'Hello CRAFTSS_EG! I would like to place an order.\n\n' +
+    'NEW ORDER REQUEST — CRAFTSS_EG\\n' +
     'Order ID: ' + orderId +
-    '\n\nItems:\n- ' + bag.join('\n- ') +
-    '\n\nCustomer: ' + name +
-    '\nPhone: ' + phone +
-    '\nGovernorate: ' + governorate +
-    '\nAddress: ' + address +
+    '\\n\\nORDER DETAILS' +
+    '\\n' + bag.map(function(item, index) { return (index + 1) + '. ' + item; }).join('\\n') +
+    '\\n\\nCUSTOMER DETAILS' +
+    '\\nName: ' + name +
+    '\\nPhone: ' + phone +
+    '\\nGovernorate: ' + governorate +
+    '\\nAddress: ' + address +
     (isGift
-      ? '\n\n✧ GIFT ORDER' +
-        '\nRecipient: ' + giftRecipient +
-        (giftPhone ? '\nRecipient phone: ' + giftPhone : '') +
-        '\nGift packaging: Premium gift packaging (+150 EGP).' +
-        '\nPrinted CRAFTSS_EG branded gift card: Included.' +
-        '\nPlease do not include prices in the package.' +
-        '\nGift packaging fee: 150 EGP' +
-        (giftMessage ? '\nMessage to print on the gift card: ' + giftMessage : '\nGift card: Include a CRAFTSS_EG branded card without a personal message.')
+      ? '\\n\\nGIFT PACKAGING' +
+        '\\nRecipient: ' + giftRecipient +
+        (giftPhone ? '\\nRecipient phone: ' + giftPhone : '') +
+        '\\nGift wrap + printed CRAFTSS_EG card: Included' +
+        '\\nGift message: ' + (giftMessage || 'No personal message') +
+        '\\nPlease do not include prices or invoice in the gift package.'
       : '') +
-    '\nMerchandise subtotal: ' + formatEGP(totals.subtotal) +
-    '\nGift packaging: ' + formatEGP(totals.giftFee) +
-    '\nOrder total before delivery: ' + formatEGP(totals.total) +
-    '\n50% deposit before delivery: ' + formatEGP(totals.deposit) +
-    '\nDelivery: calculated separately, if applicable.' +
-    '\nPayment: InstaPay — 01007573479' +
-    '\nDeposit policy: 50% of the displayed order total; delivery is calculated separately.' +
-    '\nPayment confirmation: I will send the transfer screenshot in this WhatsApp chat after the order is reserved and the confirmed 50% deposit is transferred.' +
-    (notes ? '\nNotes: ' + notes : '') +
-    '\nGift packaging fee: ' + (isGift ? '150 EGP' : '0 EGP') +
-    '\n\nPlease confirm delivery fees, if applicable.';
+    '\\n\\nPAYMENT SUMMARY' +
+    '\\nProducts subtotal: ' + formatEGP(totals.subtotal) +
+    (isGift ? '\\nGift packaging: ' + formatEGP(totals.giftFee) : '') +
+    '\\nOrder total: ' + formatEGP(totals.total) +
+    '\\n50% deposit to confirm: ' + formatEGP(totals.deposit) +
+    '\\nDelivery fee: To be confirmed separately' +
+    '\\nPayment method: InstaPay' +
+    '\\nInstaPay number: 01007573479' +
+    '\\n\\nNEXT STEP' +
+    '\\nPlease confirm the delivery fee and final deposit with the customer. The order is confirmed only after the customer transfers the 50% deposit and sends the transfer screenshot in this WhatsApp chat, quoting the Order ID.' +
+    (notes ? '\\n\\nCustomer notes: ' + notes : '');
 
   if (!sheetsQueued) {
     alert(
