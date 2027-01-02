@@ -45,23 +45,26 @@ arts.forEach((a,i)=>{const box=document.createElement('div');box.className='extr
 box.innerHTML='<button class="outlinebtn" type="button" data-f></button>'+(i==1||i==3?'<button class="outlinebtn" type="button" data-w>SEE IT ON YOUR WALL</button>':'');
 a.querySelector('.productbody').append(box);
 const f=box.querySelector('[data-f]');
-f.onclick=()=>{const alreadySaved=fav.includes(i);fav=alreadySaved?fav.filter(x=>x!==i):[...fav,i];set('crFav',fav);syncSaveButtons();if(!alreadySaved){location.hash='#wishlist';route()}else if(location.hash==='#saved-to-wishlist'){route()}};
+f.onclick=()=>{const alreadySaved=fav.includes(i);fav=alreadySaved?fav.filter(x=>x!==i):[...fav,i];set('crFav',fav);syncSaveButtons();if(!alreadySaved){location.hash='#saved-to-wishlist';route()}else if(location.hash==='#saved-to-wishlist'||location.hash==='#wishlist'){route()}};
 const w=box.querySelector('[data-w]');if(w)w.onclick=()=>{const img=[...a.querySelectorAll('img')].find(m=>m.style.display!=='none');if(img)room(img.src)};
 const g=a.firstElementChild;let x=0;g.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
 g.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)g.querySelectorAll('button')[d<0?1:0].click()})});
 function route(){
  const h=location.hash,m=h.match(/^#p-([0-5])$/),g=h==='#saved-to-wishlist'||h==='#wishlist'||h==='#garage';
- all('main>section').forEach(section=>section.hidden=!!(m||g)&&section.id!==(g?'saved-wishlist':'shop'));
+ // Always restore the storefront when leaving the wishlist route.
+ wishlist.hidden=!g;
+ all('main>section').forEach(section=>{if(section!==wishlist)section.hidden=!!m&&section.id!=='shop'});
  if(g){
   arts.forEach((item,i)=>{item.hidden=!fav.includes(i);wishlistGrid.appendChild(item)});
   $('#saved-wishlist-empty').hidden=fav.length!==0;
   wishlistGrid.hidden=fav.length===0;
  }else{
   arts.forEach((item,i)=>{item.hidden=m?i!==Number(m[1]):false;productsGrid.appendChild(item)});
+  wishlistGrid.hidden=false;
  }
  if(m){title.textContent=arts[Number(m[1])].querySelector('h3').textContent;scrollTo(0,0)}
  else if(g){scrollTo(0,0)}
- else if(h.length>1){const target=document.getElementById(h.slice(1));target&&target.scrollIntoView()}
+ else if(h.length>1){const target=document.getElementById(h.slice(1));if(target)target.scrollIntoView({block:'start'})}
  syncSaveButtons();
 }
 syncSaveButtons();
