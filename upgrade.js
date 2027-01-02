@@ -841,3 +841,17 @@ detail.onchange=color.onchange=draw;
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
+
+/* FINAL CLEANUP: permanently remove the old exhibition walkthrough badge */
+(function(){
+ const removeWalkthrough=()=>{
+  document.querySelectorAll('.museum-tour-hud').forEach(el=>el.remove());
+ };
+ removeWalkthrough();
+ const observer=new MutationObserver(removeWalkthrough);
+ const start=()=>observer.observe(document.body,{childList:true,subtree:true});
+ if(document.body)start();else document.addEventListener('DOMContentLoaded',start,{once:true});
+ const style=document.createElement('style');
+ style.textContent='.museum-tour-hud{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+ document.head.appendChild(style);
+})();
