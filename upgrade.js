@@ -403,3 +403,66 @@ detail.onchange=color.onchange=draw;
   hideTimer=setTimeout(()=>toast.classList.remove('show'),2600);
  };
 })();
+
+
+/* Simplified storefront: one clear path, fewer repeated panels and calls to action */
+(function(){
+ const run=()=>{
+  ['signature-discover','craftss-journey'].forEach(id=>document.getElementById(id)?.remove());
+  document.querySelectorAll('.premium-strip').forEach(el=>el.remove());
+  const suite=document.getElementById('craftss-experience-suite');
+  if(suite){
+   const faq=suite.querySelector('#cx-help');
+   if(faq){
+    faq.classList.add('cx-faq-compact');
+    faq.querySelector('.cx-head .cx-muted')?.remove();
+    const custom=document.getElementById('custom');
+    if(custom)custom.after(faq);else suite.after(faq);
+   }
+   suite.remove();
+  }
+  document.querySelectorAll('.product-detail-trigger').forEach(el=>el.remove());
+  document.querySelectorAll('.product .productbody > .cx-btn').forEach(el=>el.remove());
+  document.getElementById('craftss-product-detail')?.remove();
+  document.querySelectorAll('.navlinks a').forEach(a=>{
+   const href=a.getAttribute('href');
+   if(href==='#garage'||href==='#showroom')a.remove();
+  });
+  const nav=document.querySelector('.navlinks');
+  if(nav){
+   const allowed=['#shop','#collections','#custom'];
+   [...nav.querySelectorAll('a')].forEach(a=>{if(!allowed.includes(a.getAttribute('href')))a.remove()});
+   const labels=['SHOP','3D ATELIER','CUSTOM'];
+   [...nav.querySelectorAll('a')].forEach((a,i)=>{if(labels[i])a.textContent=labels[i]});
+  }
+  const hero=document.querySelector('.hero');
+  if(hero){
+   const p=hero.querySelector('p');
+   if(p)p.textContent='Discover automotive wall art, illuminated designs and custom creations — made to bring your passion into your space.';
+   const actions=hero.querySelector('.actions');
+   if(actions){
+    const links=[...actions.querySelectorAll('a')];
+    if(links[0]){links[0].textContent='EXPLORE THE COLLECTION';links[0].setAttribute('href','#shop')}
+    if(links[1]){links[1].textContent='CUSTOM ORDER';links[1].setAttribute('href','#custom')}
+   }
+  }
+  const shop=document.getElementById('shop');
+  if(shop){
+   const desc=shop.querySelector('.sectionhead .muted');
+   if(desc)desc.textContent='Choose your piece, select the available options and add it to your bag.';
+  }
+  const faq=document.querySelector('.cx-faq-compact');
+  if(faq){
+   faq.style.margin='34px auto 60px';
+   faq.style.maxWidth='1220px';
+   faq.classList.add('wrap','section');
+   const heading=faq.querySelector('h2');if(heading)heading.textContent='A few things to know';
+  }
+  const custom=document.getElementById('custom');
+  if(custom){
+   const p=custom.querySelector('p');
+   if(p)p.textContent='Have a specific car model or a custom idea in mind? Tell us what you want and we will help you create it.';
+  }
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+})();
