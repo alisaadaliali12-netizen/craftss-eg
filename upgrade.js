@@ -889,3 +889,37 @@ detail.onchange=color.onchange=draw;
  `;
  document.head.appendChild(css);
 })();
+
+/* CART DRAWER FIX: always restore page scrolling when the bag closes */
+(function(){
+ const original=window.toggleCart;
+ window.toggleCart=function(open){
+  const drawer=document.getElementById('drawer');
+  if(!drawer){if(typeof original==='function')return original(open);return;}
+  const shouldOpen=!!open;
+  drawer.classList.toggle('open',shouldOpen);
+  document.body.style.overflow=shouldOpen?'hidden':'';
+  document.documentElement.style.overflow=shouldOpen?'hidden':'';
+  if(!shouldOpen){
+   document.body.classList.remove('cart-open');
+   document.documentElement.classList.remove('cart-open');
+  }else{
+   document.body.classList.add('cart-open');
+   document.documentElement.classList.add('cart-open');
+  }
+ };
+ const closeIfBackdrop=event=>{
+  const drawer=document.getElementById('drawer');
+  if(drawer&&event.target===drawer)window.toggleCart(false);
+ };
+ document.addEventListener('click',closeIfBackdrop);
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+   const drawer=document.getElementById('drawer');
+   if(drawer&&drawer.classList.contains('open'))window.toggleCart(false);
+  }
+ });
+ const style=document.createElement('style');
+ style.textContent='.cart-open{overscroll-behavior:none}.drawer{touch-action:pan-y}.cartbox{overscroll-behavior:contain}';
+ document.head.appendChild(style);
+})();
