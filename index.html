@@ -785,6 +785,59 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
       </div>
     </article>
 
+
+    <!-- 07 ILLUMINATED MOTORCYCLE POSTER -->
+    <article class="product">
+      <div class="illuminated-gallery" id="motorcycleGallery">
+        <div class="illuminated-stage">
+          <img class="illuminated-slide motorcycle-slide"
+               src="assets/illuminated-motorcycle-1.webp"
+               alt="Illuminated Motorcycle Poster — amber lighting"
+               style="display:block">
+          <img class="illuminated-slide motorcycle-slide"
+               src="assets/illuminated-motorcycle-2.webp"
+               alt="Illuminated Motorcycle Poster — ice blue lighting"
+               style="display:none">
+        </div>
+        <div class="illuminated-controls">
+          <button type="button" class="illuminated-arrow"
+                  aria-label="Previous image"
+                  onclick="changeMotorcycleSlide(-1)">&#10094;</button>
+          <span id="motorcycleSlideCount">1 / 2</span>
+          <button type="button" class="illuminated-arrow"
+                  aria-label="Next image"
+                  onclick="changeMotorcycleSlide(1)">&#10095;</button>
+        </div>
+      </div>
+      <div class="productbody">
+        <div class="tag">07 · ILLUMINATED AUTOMOTIVE ART</div>
+        <h3>Illuminated Motorcycle Posters</h3>
+        <p>
+          Motorcycle-inspired illuminated wall art, crafted to bring
+          your passion for two wheels to life.
+        </p>
+        <div class="options">
+          <div class="field">
+            <label for="motorcycleSize">Size</label>
+            <select id="motorcycleSize" onchange="updateMotorcyclePrice()">
+              <option value="Standard · 100 cm" selected>Standard · 100 cm</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Price</label>
+            <div class="price" id="motorcyclePrice">1,600 EGP</div>
+          </div>
+        </div>
+        <div class="productactions">
+          <button class="btn" onclick="addMotorcycle()">ADD TO BAG</button>
+          <button class="outlinebtn" onclick="orderMotorcycle()">ORDER ON WHATSAPP</button>
+        </div>
+        <div class="mini-note">
+          Standard size: 100 cm · Custom designs available on request.
+        </div>
+      </div>
+    </article>
+
   </div>
 </section>
 <section class="wrap section" id="collections">
@@ -1429,6 +1482,37 @@ function orderNeon() {
 }
 
 
+
+/* =========================
+   ILLUMINATED MOTORCYCLE POSTER
+========================= */
+let motorcycleSlideIndex = 0;
+
+function changeMotorcycleSlide(direction) {
+  const slides = document.querySelectorAll('#motorcycleGallery .motorcycle-slide');
+  if (!slides.length) return;
+  motorcycleSlideIndex = (motorcycleSlideIndex + direction + slides.length) % slides.length;
+  slides.forEach((img, index) => { img.style.display = index === motorcycleSlideIndex ? 'block' : 'none'; });
+  document.getElementById('motorcycleSlideCount').textContent =
+    (motorcycleSlideIndex + 1) + ' / ' + slides.length;
+}
+
+function updateMotorcyclePrice() {
+  const price = document.getElementById('motorcyclePrice');
+  if (price) price.textContent = '1,600 EGP';
+}
+
+function addMotorcycle() {
+  addItem('Illuminated Motorcycle Poster — Standard 100 cm — 1,600 EGP');
+}
+
+function orderMotorcycle() {
+  sendWhatsApp(
+    'Hello CRAFTSS_EG! I would like to order an Illuminated Motorcycle Poster. ' +
+    'Size: Standard 100 cm — Price: 1,600 EGP. Please share the available designs.'
+  );
+}
+
 /* =========================
    WOODEN CAR SILHOUETTES
 ========================= */
@@ -1742,6 +1826,7 @@ document.addEventListener('DOMContentLoaded', function() {
   updateMpower();
 
   changeIlluminatedSlide(0);
+  changeMotorcycleSlide(0);
   changeWoodSlide(0);
   changeTableauSlide(0);
   changeCustomNeonSlide(0);
