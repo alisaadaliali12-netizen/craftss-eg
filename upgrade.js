@@ -5,9 +5,31 @@ document.querySelectorAll('footer span').forEach(s=>s.textContent=s.textContent.
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const base=render;
-render=function(){base();set('crBag',bag);if(!bag.length)return;let t=0,q=0;bag.forEach(i=>{const m=i.match(/([\d,]+) EGP$/);m?t+=+m[1].replace(/,/g,''):q++});
-$('#cartitems').insertAdjacentHTML('beforeend','<p><b>Priced items: '+t.toLocaleString('en')+' EGP</b><br>50% deposit on these: '+(t/2).toLocaleString('en')+' EGP, before delivery'+(q?'<br>+ '+q+' item(s) awaiting a quote':'')+'</p>')};
-bag.push(...get('crBag'));
+const savedBag=get('crBag');
+bag.push(...(Array.isArray(savedBag)?savedBag.map(v=>String(v??'')):[]).filter(Boolean));
+render=function(){
+  base();
+  set('crBag',bag);
+  const box=$('#cartitems');
+  if(!box||!bag.length)return;
+  let total=0,quoteCount=0;
+  bag.forEach(item=>{
+    const match=String(item??'').match(/([\\d,]+) EGP$/);
+    if(match)total+=Number(match[1].replace(/,/g,''));
+    else quoteCount++;
+  });
+  const summary=document.createElement('p');
+  summary.className='cart-summary';
+  summary.style.cssText='padding:12px 0;margin:8px 0 0;border-top:1px solid #29475c;color:#e8f6ff;font-size:12px;line-height:1.8';
+  summary.textContent='Priced items: '+total.toLocaleString('en')+' EGP · 50% deposit: '+(total/2).toLocaleString('en')+' EGP'+(quoteCount?' · '+quoteCount+' item(s) awaiting a quote':'');
+  box.appendChild(summary);
+};
+window.removeItem=function(index){
+  const n=Number(index);
+  if(!Number.isInteger(n)||n<0||n>=bag.length)return;
+  bag.splice(n,1);
+  render();
+};
 let fav=get('crFav');const arts=all('.products>article'),title=$('#shop h2');
 $('.navlinks').insertAdjacentHTML('beforeend','<a href="#garage">MY GARAGE</a>');
 arts.forEach((a,i)=>{const box=document.createElement('div');box.className='extra';
