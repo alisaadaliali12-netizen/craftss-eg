@@ -1016,8 +1016,8 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
             <input id="giftMode" type="checkbox" onchange="toggleGiftMode()">
             <span class="gift-icon">✧</span>
             <span class="gift-copy">
-              <strong>MAKE IT A GIFT</strong>
-              <small>Send your CRAFTSS piece to someone special.</small>
+              <strong>MAKE IT A GIFT · +150 EGP</strong>
+              <small>Premium gift packaging with a personal message. An additional 150 EGP will be added to your order.</small>
             </span>
           </label>
           <div id="giftFields" class="gift-fields" hidden>
@@ -1353,7 +1353,8 @@ function checkout() {
     giftRecipient: isGift ? giftRecipient : '',
     giftPhone: isGift ? giftPhone : '',
     giftMessage: isGift ? giftMessage : '',
-    giftPackaging: isGift ? 'Gift order — please do not include prices in the package' : '',
+    giftPackaging: isGift ? 'Premium gift packaging' : '',
+    giftPackagingFee: isGift ? 150 : 0,
     paymentMethod: 'InstaPay',
     instapayNumber: '01007573479',
     depositRequired: '50%',
@@ -1377,7 +1378,9 @@ function checkout() {
       ? '\n\n✧ GIFT ORDER' +
         '\nRecipient: ' + giftRecipient +
         (giftPhone ? '\nRecipient phone: ' + giftPhone : '') +
-        '\nGift packaging: Please do not include prices in the package.' +
+        '\nGift packaging: Premium gift packaging (+150 EGP).' +
+        '\nPlease do not include prices in the package.' +
+        '\nGift packaging fee: 150 EGP' +
         (giftMessage ? '\nGift message: ' + giftMessage : '\nGift message: No message provided.')
       : '') +
     '\nPayment: InstaPay — 01007573479' +
@@ -1387,7 +1390,8 @@ function checkout() {
       ? 'I have selected the screenshot and will attach it to this WhatsApp chat now.'
       : 'I will send the screenshot in this WhatsApp chat after transferring the deposit.') +
     (notes ? '\nNotes: ' + notes : '') +
-    '\n\nPlease confirm the final total and deposit amount.';
+    '\nGift packaging fee: ' + (isGift ? '150 EGP' : '0 EGP') +
+    '\n\nPlease confirm the final total, including gift packaging, and the exact 50% deposit amount.';
 
   if (!sheetsQueued) {
     alert(
