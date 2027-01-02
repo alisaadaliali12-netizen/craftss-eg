@@ -719,3 +719,68 @@ detail.onchange=color.onchange=draw;
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
+
+/* CRAFTSS_EG bilingual storefront: English / Arabic with RTL */
+(function(){
+ if(window.__craftssLanguageReady)return;
+ window.__craftssLanguageReady=true;
+ const T={
+ "DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIASTS":"التوصيل متاح لجميع محافظات مصر · لعشاق السيارات",
+ "SHOP":"تسوّق","COLLECTIONS":"المجموعات","CUSTOM ORDERS":"طلبات خاصة","BAG (":"الحقيبة (",
+ "AUTOMOTIVE ART · CUSTOM CREATIONS":"فن السيارات · تصميمات مخصصة","MADE FOR":"صُنع من أجل","YOUR PASSION.":"شغفك.","ON YOUR WALL.":"على حائطك.",
+ "EXPLORE THE COLLECTION":"اكتشف المجموعة","CREATE SOMETHING CUSTOM":"صمّم قطعتك الخاصة","THE ART OF AUTOMOTIVE DESIGN":"فن تصميم السيارات","Signature pieces":"قطع مميزة",
+ "Choose a design, select your options and order directly through WhatsApp.":"اختار التصميم والمواصفات واطلب مباشرة من خلال واتساب.",
+ "M Power Neon Sign":"لوحة M Power المضيئة","Material":"الخامة","Wood · 80 cm":"خشب · 80 سم","Acrylic · 100 cm":"أكريليك · 100 سم","Price":"السعر","ADD TO BAG":"أضف إلى الحقيبة","ORDER ON WHATSAPP":"اطلب عبر واتساب","Fixed sizes: Wood 80 cm wide · Acrylic 100 cm.":"المقاسات الثابتة: الخشب بعرض 80 سم · الأكريليك بعرض 100 سم.",
+ "Illuminated Car Posters":"لوحات سيارات مضيئة","Size":"المقاس","Standard · 100 cm":"قياسي · 100 سم","Custom size":"مقاس مخصص","CUSTOM SIZE / ORDER":"مقاس مخصص / اطلب الآن","Custom-size pricing is quoted according to the requested dimensions.":"يتم تحديد سعر المقاس المخصص حسب الأبعاد المطلوبة.",
+ "Wooden Car Silhouettes":"مجسمات سيارات خشبية","Design style · 100 cm":"التصميم · 100 سم","Front + Side View":"أمامي + جانبي","Side View Only":"جانبي فقط","CHOOSE YOUR CAR":"اختار عربيتك","Standard size: 100 cm. Available for any car model in either style.":"المقاس القياسي 100 سم. متاح لأي موديل سيارة بالتصميمين.",
+ "Tableau":"تابلوه","Car model":"موديل السيارة","Design notes":"ملاحظات التصميم","Custom quote":"السعر حسب الطلب","· based on model, size & design":"· حسب الموديل والمقاس والتصميم","CUSTOMISE / ORDER":"خصص واطلب",
+ "Miniature Garage Collection":"مجموعة Miniature Garage","Choose your car":"اختار عربيتك","Select car model":"اختار موديل السيارة","Other...":"موديل آخر...","Stand colour":"لون القاعدة","Black Stand":"قاعدة سوداء","White Stand":"قاعدة بيضاء","· based on model & configuration":"· حسب الموديل والتجهيزات",
+ "Custom Acrylic Neon Signs":"لافتات نيون أكريليك مخصصة","· based on size & design":"· حسب المقاس والتصميم","CREATE YOUR DESIGN":"صمّم قطعتك","GET A QUOTE":"اطلب عرض سعر","Choose your preferred colour, shape, design and dimensions with our team.":"اختار اللون والشكل والتصميم والمقاس المناسب بالتواصل مع فريقنا.",
+ "BEYOND THE ORDINARY":"خارج حدود المعتاد","The 3D Atelier":"استوديو الطباعة ثلاثية الأبعاد","Separate categories, made to order. Pricing depends on size and design.":"أقسام متنوعة تُنفذ حسب الطلب. السعر حسب المقاس والتصميم.",
+ "3D Car Models":"موديلات سيارات 3D","Miniature cars and automotive models. Price depends on size and design.":"مجسمات سيارات بمقاسات مختلفة. السعر حسب المقاس والتصميم.","REQUEST A MODEL":"اطلب موديل",
+ "3D Figures & Models":"مجسمات وشخصيات 3D","Figures, collectibles and decorative models made to order.":"شخصيات ومجسمات وقطع ديكورية تُنفذ حسب الطلب.",
+ "Custom 3D Printing":"طباعة ثلاثية الأبعاد مخصصة","Have an idea? We can design and produce a custom 3D project for you.":"عندك فكرة؟ نقدر نصمم وننفذ مشروعك بتقنية الطباعة ثلاثية الأبعاد.","START A CUSTOM REQUEST":"ابدأ طلبك الخاص",
+ "PERSONALIZED · MADE TO ORDER":"تصميم خاص · يُنفذ حسب الطلب","Designed around you.":"مصمم على ذوقك.","START A CUSTOM ORDER":"ابدأ طلبًا مخصصًا",
+ "CRAFTING DELIGHT IN EVERY DETAIL":"إبداع في كل تفصيلة","DELIVERY ACROSS EGYPT":"توصيل لجميع أنحاء مصر","© 2026 CRAFTSS_EG":"© 2027 CRAFTSS_EG",
+ "Your bag":"حقيبتك","Your bag is empty.":"حقيبتك فارغة.","Delivery details":"بيانات التوصيل","Full name":"الاسم بالكامل","Phone number":"رقم الهاتف","Governorate":"المحافظة","Choose governorate":"اختار المحافظة",
+ "Cairo":"القاهرة","Giza":"الجيزة","Alexandria":"الإسكندرية","Qalyubia":"القليوبية","Gharbia":"الغربية","Monufia":"المنوفية","Dakahlia":"الدقهلية","Sharqia":"الشرقية","Beheira":"البحيرة","Kafr El Sheikh":"كفر الشيخ","Damietta":"دمياط","Port Said":"بورسعيد","Ismailia":"الإسماعيلية","Suez":"السويس","Fayoum":"الفيوم","Beni Suef":"بني سويف","Minya":"المنيا","Asyut":"أسيوط","Sohag":"سوهاج","Qena":"قنا","Luxor":"الأقصر","Aswan":"أسوان","Red Sea":"البحر الأحمر","New Valley":"الوادي الجديد","Matrouh":"مطروح","North Sinai":"شمال سيناء","South Sinai":"جنوب سيناء",
+ "Full address":"العنوان بالتفصيل","50% DEPOSIT REQUIRED":"مطلوب مقدم 50% لتأكيد الطلب","Payment method":"طريقة الدفع","InstaPay":"إنستاباي","Transfer screenshot":"صورة التحويل","No file selected":"لم يتم اختيار ملف","Order notes (optional)":"ملاحظات الطلب (اختياري)","SEND ORDER ON WHATSAPP":"إرسال الطلب عبر واتساب","REMOVE ×":"حذف ×",
+ "VIEW PIECE":"عرض القطعة","♡ SAVE":"♡ حفظ","♥ SAVED":"♥ محفوظ","SEE IT ON YOUR WALL":"جرّبها على حائطك",
+ "Digital showroom":"المعرض الرقمي","Swipe to spin. Tap a piece to open it.":"اسحب لتدوير المعرض. اضغط على قطعة لعرضها.",
+ "Your car, in neon":"عربيتك بإضاءة النيون","Upload a photo of your car and watch it turn into light. A side view against a plain background works best.":"ارفع صورة لعربيتك وشوفها بتتحول لتصميم نيون. الأفضل صورة جانبية بخلفية بسيطة.",
+ "UPLOAD YOUR CAR":"ارفع صورة عربيتك","Ice blue":"أزرق ثلجي","Red":"أحمر","Amber":"كهرماني","White":"أبيض","Detail":"مستوى التفاصيل","SAVE IMAGE":"احفظ الصورة","ORDER THIS ON WHATSAPP":"اطلب التصميم عبر واتساب",
+ "EXHIBITION MODE":"وضع المعرض","↑ ENTRANCE":"↑ المدخل","THE EXHIBITION":"المعرض","COMMISSION":"طلبات خاصة","MUSEUM · 001":"المتحف · 001","THE PERMANENT COLLECTION":"المجموعة الدائمة","EXHIBITION HALL · 001—006":"قاعة العرض · 001—006","Explore the exhibits.":"اكتشف المعروضات.","Six pieces. Six interpretations of automotive passion. Select an exhibit to explore its details and make it yours.":"ست قطع، وست طرق مختلفة للتعبير عن شغف السيارات. اختار القطعة واكتشف تفاصيلها وخليها ملكك.","CONTINUE EXPLORING":"كمّل الاستكشاف","CRAFTSS DIGITAL ARCHIVE":"أرشيف CRAFTSS الرقمي",
+ "ENTER THE WORLD OF CRAFTSS":"ادخل عالم CRAFTSS","MADE FOR YOUR PASSION":"صُنع لشغفك","Please choose both the car model and stand colour.":"من فضلك اختار موديل السيارة ولون القاعدة.",
+ "Your sign text":"النص على اللافتة","Colour":"اللون","SEND THIS DESIGN ON WHATSAPP":"ابعت التصميم ده على واتساب",
+ "PHOTO OF YOUR WALL":"صورة الحائط","LIGHTS OFF":"إطفاء الإضاءة","LIGHTS ON":"تشغيل الإضاءة","CLOSE":"إغلاق","Tilt":"الميل","Upload a photo of your wall, then drag the piece. Preview only, not to scale. Your photo stays on your device.":"ارفع صورة الحائط واسحب القطعة للمكان المناسب. المعاينة تقريبية وليست بالمقياس الحقيقي. الصورة تظل على جهازك.",
+ "Your words":"كلامك هنا","Priced items:":"المنتجات المسعّرة:","50% deposit:":"مقدم 50%:"
+ };
+ const original=new WeakMap(),last=new WeakMap();let lang=localStorage.getItem('craftss-lang')==='ar'?'ar':'en';
+ const tr=s=>{if(lang!=='ar')return s;if(T[s])return T[s];let v=s;Object.keys(T).sort((a,b)=>b.length-a.length).forEach(k=>{if(k.length>3&&v.includes(k))v=v.split(k).join(T[k])});return v};
+ function scan(n){
+  if(n.nodeType===Node.TEXT_NODE){if(!original.has(n)||(last.has(n)&&n.nodeValue!==last.get(n)))original.set(n,n.nodeValue);const v=lang==='ar'?tr(original.get(n)):original.get(n);if(n.nodeValue!==v)n.nodeValue=v;last.set(n,v);return}
+  if(n.nodeType!==Node.ELEMENT_NODE&&n!==document)return;
+  if(n.nodeType===Node.ELEMENT_NODE)['placeholder','aria-label','title'].forEach(a=>{if(n.hasAttribute(a)){const k='data-craftss-original-'+a;if(!n.hasAttribute(k))n.setAttribute(k,n.getAttribute(a));n.setAttribute(a,lang==='ar'?tr(n.getAttribute(k)):n.getAttribute(k))}});
+  if(n.childNodes)[...n.childNodes].forEach(scan);
+ }
+ function apply(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('craftss-ar',lang==='ar');scan(document.body);
+  document.querySelectorAll('select option').forEach(o=>{if(!o.dataset.craftssOriginal)o.dataset.craftssOriginal=o.textContent;o.textContent=lang==='ar'?tr(o.dataset.craftssOriginal):o.dataset.craftssOriginal});
+  document.querySelectorAll('[data-craftss-language]').forEach(b=>{b.textContent=lang==='ar'?'EN':'عربي';b.setAttribute('aria-label',lang==='ar'?'Switch to English':'التبديل إلى العربية')});
+  document.title=lang==='ar'?'CRAFTSS_EG — فن السيارات والتصميمات المخصصة':'CRAFTSS_EG — Automotive Art & Custom Creations';
+ }
+ function toggle(){lang=lang==='en'?'ar':'en';localStorage.setItem('craftss-lang',lang);apply()}
+ function add(parent){if(!parent||parent.querySelector('[data-craftss-language]'))return;const b=document.createElement('button');b.type='button';b.className='craftss-language-toggle';b.dataset.craftssLanguage='1';b.addEventListener('click',toggle);parent.appendChild(b)}
+ const css=document.createElement('style');css.textContent=
+ '.craftss-language-toggle{position:relative;z-index:120;border:1px solid #9fd8ff;background:#0b141d;color:#d9f1ff;border-radius:2px;padding:9px 14px;min-height:40px;font-size:12px;font-weight:800;cursor:pointer}'+
+ '.craftss-language-toggle:hover{background:#9fd8ff;color:#07111a}#ign .craftss-language-toggle{position:absolute;top:20px;right:20px}'+
+ '.nav .craftss-language-toggle{margin-inline-start:auto}html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}'+
+ 'html[dir="rtl"] .hero,html[dir="rtl"] .sectionhead,html[dir="rtl"] .customband,html[dir="rtl"] footer,html[dir="rtl"] .productbody{text-align:right}'+
+ 'html[dir="rtl"] .hero h1{letter-spacing:0;line-height:1.2}html[dir="rtl"] .eyebrow,html[dir="rtl"] .tag,html[dir="rtl"] .navlinks{letter-spacing:0}'+
+ 'html[dir="rtl"] .navlinks{direction:rtl}html[dir="rtl"] .cartbox{border-left:0;border-right:1px solid #343a42}'+
+ 'html[dir="rtl"] .cartline,html[dir="rtl"] .checkoutgrid label,html[dir="rtl"] .museum-tour-hud{direction:rtl;text-align:right}'+
+ '@media(max-width:800px){.nav .craftss-language-toggle{padding:7px 11px;min-height:38px}}';
+ document.head.appendChild(css);
+ function boot(){add(document.querySelector('.nav'));add(document.getElementById('ign'));const mo=new MutationObserver(rs=>rs.forEach(r=>{if(r.type==='childList')r.addedNodes.forEach(scan);else scan(r.target)}));mo.observe(document.body,{subtree:true,childList:true,characterData:true});apply()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
