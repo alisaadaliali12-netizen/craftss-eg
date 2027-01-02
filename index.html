@@ -238,6 +238,17 @@ header{position:sticky;top:0;z-index:15}
 .instapay-steps li{padding-left:3px}
 @media(max-width:420px){.instapay-number-row{align-items:flex-start;flex-direction:column}.instapay-number-row .outlinebtn{width:100%}}
 
+/* SMART BAG CHECKOUT BRIDGE */
+.cartline-structured{align-items:flex-start;justify-content:flex-start}
+.cartline-image{width:76px;height:76px;object-fit:cover;flex:0 0 76px;border:1px solid #34475a;background:#0a1016}
+.cartline-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:7px}
+.cartline-main strong{font-size:12px;line-height:1.5;color:#eef7fc;font-weight:650}
+.cartline-price{font-size:10px;color:#9fd8ff;line-height:1.5}
+.cartline-quantity{display:flex;align-items:center;gap:10px}
+.cartline-quantity button{width:28px;height:28px;min-height:28px;padding:0;border:1px solid #49677d;background:#101b25;color:#dff4ff}
+.cartline-quantity span{min-width:14px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums}
+.cartline-structured>button{margin-left:auto;white-space:nowrap;font-size:9px}
+
 /* M POWER GALLERY */
 .mpower-gallery{display:flex;flex-direction:column;gap:0;background:#080808}
 .mpower-stage{position:relative;width:100%;height:clamp(280px,34vw,410px);overflow:hidden;background:#080808}
@@ -1284,12 +1295,34 @@ function escapeHtml(text) {
   });
 }
 
+function getCartItemPrice(item) {
+  if (item && typeof item === 'object') {
+    const value = Number(item.unitPrice ?? item.price ?? 0);
+    return Number.isFinite(value) ? value : 0;
+  }
+  const matches = [...String(item ?? '').matchAll(/([\\d,]+)\\s*EGP/gi)];
+  return matches.length ? Number(matches[matches.length - 1][1].replace(/,/g, '')) : 0;
+}
+
+function getCartItemQuantity(item) {
+  return item && typeof item === 'object' ? Math.max(1, Number(item.quantity) || 1) : 1;
+}
+
+function getCartItemLabel(item) {
+  if (!item || typeof item !== 'object') return String(item ?? '');
+  const options = item.selectedOptions && typeof item.selectedOptions === 'object'
+    ? Object.entries(item.selectedOptions).map(([key, value]) => key + ': ' + value).join(' · ')
+    : '';
+  const custom = item.customization ? ' · Custom: ' + item.customization : '';
+  return [item.name || 'CRAFTSS_EG item', options, custom].filter(Boolean).join(' — ');
+}
+
+function getCartItemLineTotal(item) {
+  return getCartItemPrice(item) * getCartItemQuantity(item);
+}
+
 function getCartTotals() {
-  const subtotal = bag.reduce(function(total, item) {
-    const matches = [...String(item).matchAll(/([\d,]+)\s*EGP/gi)];
-    if (!matches.length) return total;
-    return total + Number(matches[matches.length - 1][1].replace(/,/g, ''));
-  }, 0);
+  const subtotal = bag.reduce((total, item) => total + getCartItemLineTotal(item), 0);
   const isGift = document.getElementById('giftMode')?.checked || false;
   const giftFee = isGift ? 150 : 0;
   const total = subtotal + giftFee;
@@ -1314,25 +1347,33 @@ function updateCartTotals() {
 
 function render() {
   const container = document.getElementById('cartitems');
-
-  document.getElementById('count').textContent = bag.length;
+  document.getElementById('count').textContent = bag.reduce((count, item) => count + getCartItemQuantity(item), 0);
 
   if (!bag.length) {
-    container.innerHTML =
-      '<p class="empty">Your bag is empty.</p>';
+    container.innerHTML = '<p class="empty">Your bag is empty.</p>';
     updateCartTotals();
     return;
   }
 
   container.innerHTML = bag.map(function(item, index) {
+    const structured = item && typeof item === 'object';
+    const quantity = getCartItemQuantity(item);
+    const image = structured && item.image
+      ? '<img class="cartline-image" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.name || 'Product') + '">'
+      : '';
+    const quantityControl = structured
+      ? '<div class="cartline-quantity"><button type="button" aria-label="Decrease quantity" onclick="changeCartQuantity(' + index + ',-1)">−</button><span>' + quantity + '</span><button type="button" aria-label="Increase quantity" onclick="changeCartQuantity(' + index + ',1)">+</button></div>'
+      : '';
+    const price = getCartItemPrice(item);
     return `
-      <div class="cartline">
-        <span>${escapeHtml(item)}</span>
-        <button
-          aria-label="Remove item"
-          onclick="removeItem(${index})">
-          REMOVE ×
-        </button>
+      <div class="cartline ${structured ? 'cartline-structured' : ''}">
+        ${image}
+        <div class="cartline-main">
+          <strong>${escapeHtml(getCartItemLabel(item))}</strong>
+          ${structured ? '<span class="cartline-price">' + formatEGP(price) + ' each · ' + formatEGP(price * quantity) + ' total</span>' : ''}
+          ${quantityControl}
+        </div>
+        <button type="button" aria-label="Remove item" onclick="removeItem(${index})">REMOVE ×</button>
       </div>
     `;
   }).join('');
@@ -1340,16 +1381,34 @@ function render() {
 }
 
 function addItem(item) {
-  bag.push(item);
+  if (item && typeof item === 'object') {
+    bag.push({
+      productId: String(item.productId || item.id || 'custom-item'),
+      name: String(item.name || 'CRAFTSS_EG item'),
+      image: item.image ? String(item.image) : '',
+      selectedOptions: item.selectedOptions && typeof item.selectedOptions === 'object' ? item.selectedOptions : {},
+      unitPrice: Math.max(0, Number(item.unitPrice ?? item.price ?? 0) || 0),
+      quantity: Math.max(1, Math.floor(Number(item.quantity) || 1)),
+      customization: String(item.customization || '')
+    });
+  } else {
+    bag.push(String(item ?? ''));
+  }
   render();
   toggleCart(true);
+}
+
+function changeCartQuantity(index, delta) {
+  const item = bag[index];
+  if (!item || typeof item !== 'object') return;
+  item.quantity = Math.max(1, Math.min(99, getCartItemQuantity(item) + Number(delta || 0)));
+  render();
 }
 
 function removeItem(index) {
   bag.splice(index, 1);
   render();
 }
-
 
 
 function toggleGiftMode() {
@@ -1432,7 +1491,21 @@ function checkout() {
     phone: phone,
     governorate: governorate,
     address: address,
-    items: bag.slice(),
+    items: bag.map(function(item) {
+      if (item && typeof item === 'object') {
+        return {
+          productId: item.productId || '',
+          name: item.name || 'CRAFTSS_EG item',
+          image: item.image || '',
+          selectedOptions: item.selectedOptions || {},
+          unitPrice: getCartItemPrice(item),
+          quantity: getCartItemQuantity(item),
+          lineTotal: getCartItemLineTotal(item),
+          customization: item.customization || ''
+        };
+      }
+      return { name: String(item), unitPrice: getCartItemPrice(item), quantity: 1, lineTotal: getCartItemLineTotal(item) };
+    }),
     merchandiseSubtotal: totals.subtotal,
     giftPackagingFee: totals.giftFee,
     orderTotalBeforeDelivery: totals.total,
@@ -1458,7 +1531,17 @@ function checkout() {
     'NEW ORDER REQUEST — CRAFTSS_EG\n' +
     'Order ID: ' + orderId +
     '\n\nORDER DETAILS' +
-    '\n' + bag.map(function(item, index) { return (index + 1) + '. ' + item; }).join('\n') +
+    '\n' + bag.map(function(item, index) {
+      const qty = getCartItemQuantity(item);
+      return (index + 1) + '. ' + getCartItemLabel(item) +
+        (item && typeof item === 'object'
+          ? '\n   Qty: ' + qty + ' · Unit: ' + formatEGP(getCartItemPrice(item)) + ' · Line: ' + formatEGP(getCartItemLineTotal(item))
+          : '');
+    }).join('\n') +
+    '\n\nSubtotal: ' + formatEGP(totals.subtotal) +
+    (totals.giftFee ? '\nGift packaging: ' + formatEGP(totals.giftFee) : '') +
+    '\nOrder total (before delivery): ' + formatEGP(totals.total) +
+    '\n50% deposit (before delivery): ' + formatEGP(totals.deposit) +
     '\n\nCUSTOMER DETAILS' +
     '\nName: ' + name +
     '\nPhone: ' + phone +
