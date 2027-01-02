@@ -79,9 +79,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 const arts=[...document.querySelectorAll('.products>article')];
 document.querySelectorAll('[data-w]').forEach(b=>b.remove());
-let seen;try{seen=sessionStorage.getItem('ign')}catch(e){}
-if(!seen&&!location.hash){const s=document.createElement('div');s.id='ign';s.innerHTML='<img src="assets/logo.png" alt="CRAFTSS_EG"><h2>MADE FOR<br>YOUR PASSION</h2><button class="btn">ENTER THE WORLD OF CRAFTSS</button>';document.body.append(s);
-s.querySelector('button').onclick=()=>{try{sessionStorage.setItem('ign',1)}catch(e){}s.className='on';setTimeout(()=>s.remove(),1000)}}
+/* Skip the blocking intro overlay so the storefront appears immediately. */
+document.getElementById('ign')?.remove();
 document.querySelector('#shop').insertAdjacentHTML('beforebegin','<section class="section" id="showroom"><h2>Digital showroom</h2><div id="s3"><div id="ring"></div></div><p class="muted">Swipe to spin. Tap a piece to open it.</p></section>');
 const ring=document.getElementById('ring'),s3=document.getElementById('s3'),step=360/arts.length;
 arts.forEach((a,i)=>{const d=document.createElement('div');d.className='car3d';d.dataset.i=i;d.style.transform=`rotateY(${i*step}deg) translateZ(230px)`;const m=document.createElement('img');m.src=a.querySelector('img').src;m.alt=a.querySelector('h3').textContent;d.append(m);ring.append(d)});
@@ -90,7 +89,12 @@ s3.onpointerdown=e=>{x0=e.clientX;a0=ang;moved=0;hit=e.target.closest('.car3d')}
 addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;moved=Math.max(moved,Math.abs(d));ang=a0+d*.45});
 addEventListener('pointerup',()=>{if(x0===null)return;x0=null;idle=Date.now();if(moved<8&&hit)location.hash='p-'+hit.dataset.i});
 addEventListener('pointercancel',()=>{x0=null;idle=Date.now()});
-(function spin(){if(!still&&x0===null&&Date.now()-idle>2500)ang+=.18;ring.style.transform=`translateZ(-230px) rotateY(${ang}deg)`;requestAnimationFrame(spin)})();
+let showroomVisible=false,spinFrame=0;
+ const paint=()=>{if(!showroomVisible)return;if(!still&&x0===null&&Date.now()-idle>2500)ang+=.18;ring.style.transform=`translateZ(-230px) rotateY(${ang}deg)`;spinFrame=requestAnimationFrame(paint)};
+ if('IntersectionObserver' in window){
+  const spinObserver=new IntersectionObserver(entries=>{showroomVisible=entries.some(entry=>entry.isIntersecting);if(showroomVisible&&!spinFrame)spinFrame=requestAnimationFrame(paint);else if(!showroomVisible&&spinFrame){cancelAnimationFrame(spinFrame);spinFrame=0}},{threshold:.05});
+  spinObserver.observe(s3);
+ }else{showroomVisible=true;spinFrame=requestAnimationFrame(paint)}
 /* cut-outs: assets/cut-1.png to cut-6.png */
 arts.forEach((a,i)=>{const p=new Image();p.onload=()=>{const b=document.createElement('button');b.className='btn';b.textContent='VIEW IN YOUR ROOM';b.onclick=()=>room(p);a.querySelector('.extra').prepend(b)};p.src='assets/cut-'+(i+1)+'.png'});
 function room(p){const v=document.createElement('div');v.id='vr';v.innerHTML='<button class="outlinebtn">CLOSE</button><label class="btn">PHOTO OF YOUR WALL<input type="file" accept="image/*" hidden></label><canvas width="1080" height="1350"></canvas><label>Size <input type="range" min="15" max="100" value="55"></label><label>Tilt <input type="range" min="-20" max="20" value="0"></label><br><button class="outlinebtn">LIGHTS OFF</button><button class="btn">SAVE PREVIEW</button>';document.body.append(v);
