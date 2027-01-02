@@ -174,3 +174,25 @@ detail.onchange=color.onchange=draw;
  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.premium-reveal').forEach(el=>io.observe(el))}
  else document.querySelectorAll('.premium-reveal').forEach(el=>el.classList.add('is-visible'));
 })();
+
+
+/* Signature collection navigator — generated from the six existing product cards */
+(function(){
+ if(document.getElementById('signature-discover'))return;
+ const hero=document.querySelector('.hero'),products=[...document.querySelectorAll('.products>article')];
+ if(!hero||!products.length)return;
+ const section=document.createElement('section');
+ section.id='signature-discover';section.className='wrap section premium-reveal';
+ section.innerHTML='<div class="sectionhead"><div><div class="eyebrow">THE CRAFTSS SIGNATURE</div><h2>Find your piece.</h2><div class="muted">Six ways to bring your automotive passion into your space.</div></div><a class="outlinebtn" href="#shop">EXPLORE ALL PIECES →</a></div><div class="signature-grid"></div>';
+ const grid=section.querySelector('.signature-grid');
+ const cardCss=document.createElement('style');
+ cardCss.textContent='.signature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.signature-tile{display:block;position:relative;min-height:190px;overflow:hidden;border:1px solid #29465b;background:#0b1420;isolation:isolate}.signature-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.68;z-index:-2;transition:transform .65s,opacity .4s}.signature-tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(3,8,14,.96),rgba(3,8,14,.05) 80%)}.signature-tile:hover{border-color:#91d8ff}.signature-tile:hover img{transform:scale(1.07);opacity:.92}.signature-tile span{position:absolute;left:17px;right:17px;bottom:15px}.signature-tile small{display:block;color:#91d8ff;font-size:8px;letter-spacing:.2em;margin-bottom:7px}.signature-tile b{font-size:16px;letter-spacing:-.02em}@media(max-width:700px){.signature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.signature-tile{min-height:145px}.signature-tile span{left:12px;bottom:12px}.signature-tile b{font-size:13px}}';
+ document.head.appendChild(cardCss);
+ products.slice(0,6).forEach((product,i)=>{
+  const img=product.querySelector('img'),name=product.querySelector('h3')?.textContent?.trim()||'Explore piece',tag=product.querySelector('.tag')?.textContent?.trim()||'CRAFTSS COLLECTION';
+  const a=document.createElement('a');a.className='signature-tile';a.href='#p-'+i;
+  if(img){const image=document.createElement('img');image.src=img.getAttribute('src');image.alt=name;a.append(image)}
+  const label=document.createElement('span');label.innerHTML='<small>'+tag.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</small><b>'+name.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' ↗</b>';a.append(label);grid.append(a);
+ });
+ hero.after(section);
+})();
