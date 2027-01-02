@@ -358,6 +358,10 @@ detail.onchange=color.onchange=draw;
  <div class="cx-panel" id="cx-follow"><div class="cx-head"><div><div class="cx-kicker">ORDER SUPPORT</div><h2>Need an update?</h2><div class="cx-muted">Send your order reference to the team to request a status update. This is a WhatsApp-assisted enquiry, not an automated tracking lookup.</div></div></div><label class="cx-muted" for="cx-reference">Your order reference</label><br><input class="cx-input" id="cx-reference" maxlength="60" placeholder="Enter your order number"><div style="margin-top:12px"><button class="cx-btn" id="cx-track" type="button">REQUEST ORDER UPDATE</button></div></div>
  `;
  const custom=document.getElementById('custom');if(custom)custom.before(section);else document.querySelector('main')?.append(section);
+ const faqItems=[...section.querySelectorAll('.cx-faq details')];
+ faqItems.forEach(item=>item.addEventListener('toggle',()=>{
+  if(item.open)faqItems.forEach(other=>{if(other!==item)other.open=false});
+ }));
  const cards=[...document.querySelectorAll('.products > .product')];
  const read=card=>{
   const body=card?.querySelector('.productbody');if(!body)return null;
