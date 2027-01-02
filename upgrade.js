@@ -764,7 +764,7 @@ detail.onchange=color.onchange=draw;
   if(n.childNodes)[...n.childNodes].forEach(scan);
  }
  function apply(){
-  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.classList.toggle('craftss-ar',lang==='ar');scan(document.body);
+  document.documentElement.lang=lang;document.documentElement.dir='ltr';document.body.classList.toggle('craftss-ar',lang==='ar');scan(document.body);
   document.querySelectorAll('select option').forEach(o=>{if(!o.dataset.craftssOriginal)o.dataset.craftssOriginal=o.textContent;o.textContent=lang==='ar'?tr(o.dataset.craftssOriginal):o.dataset.craftssOriginal});
   document.querySelectorAll('[data-craftss-language]').forEach(b=>{b.textContent=lang==='ar'?'EN':'عربي';b.setAttribute('aria-label',lang==='ar'?'Switch to English':'التبديل إلى العربية')});
   document.title=lang==='ar'?'CRAFTSS_EG — فن السيارات والتصميمات المخصصة':'CRAFTSS_EG — Automotive Art & Custom Creations';
@@ -772,14 +772,22 @@ detail.onchange=color.onchange=draw;
  function toggle(){lang=lang==='en'?'ar':'en';localStorage.setItem('craftss-lang',lang);apply()}
  function add(parent){if(!parent||parent.querySelector('[data-craftss-language]'))return;const b=document.createElement('button');b.type='button';b.className='craftss-language-toggle';b.dataset.craftssLanguage='1';b.addEventListener('click',toggle);parent.appendChild(b)}
  const css=document.createElement('style');css.textContent=
- '.craftss-language-toggle{position:relative;z-index:120;border:1px solid #9fd8ff;background:#0b141d;color:#d9f1ff;border-radius:2px;padding:9px 14px;min-height:40px;font-size:12px;font-weight:800;cursor:pointer}'+
- '.craftss-language-toggle:hover{background:#9fd8ff;color:#07111a}#ign .craftss-language-toggle{position:absolute;top:20px;right:20px}'+
- '.nav .craftss-language-toggle{margin-inline-start:auto}html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}'+
- 'html[dir="rtl"] .hero,html[dir="rtl"] .sectionhead,html[dir="rtl"] .customband,html[dir="rtl"] footer,html[dir="rtl"] .productbody{text-align:right}'+
- 'html[dir="rtl"] .hero h1{letter-spacing:0;line-height:1.2}html[dir="rtl"] .eyebrow,html[dir="rtl"] .tag,html[dir="rtl"] .navlinks{letter-spacing:0}'+
- 'html[dir="rtl"] .navlinks{direction:rtl}html[dir="rtl"] .cartbox{border-left:0;border-right:1px solid #343a42}'+
- 'html[dir="rtl"] .cartline,html[dir="rtl"] .checkoutgrid label,html[dir="rtl"] .museum-tour-hud{direction:rtl;text-align:right}'+
- '@media(max-width:800px){.nav .craftss-language-toggle{padding:7px 11px;min-height:38px}}';
+ '.craftss-language-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:58px;height:34px;min-height:34px;padding:0 12px;margin-inline-start:14px;border:1px solid #49677d;border-radius:2px;background:rgba(8,15,22,.88);color:#d9f1ff;font-size:11px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:background .2s,border-color .2s}'+
+ '.craftss-language-toggle:hover{background:#9fd8ff;border-color:#9fd8ff;color:#07111a}'+
+ '.nav .craftss-language-toggle{flex:0 0 auto;align-self:center}#ign .craftss-language-toggle{position:absolute;top:22px;right:22px}'+
+ '.craftss-ar{direction:ltr!important}'+
+ '.craftss-ar .hero,.craftss-ar .sectionhead,.craftss-ar .customband,.craftss-ar footer,.craftss-ar .productbody,.craftss-ar .threecard div,.craftss-ar .cartbox,.craftss-ar .carthead,.craftss-ar .cartfoot,.craftss-ar .checkoutgrid label{direction:rtl;text-align:right}'+
+ '.craftss-ar .hero h1{letter-spacing:0;line-height:1.2;font-family:Tahoma,Arial,sans-serif}'+
+ '.craftss-ar .eyebrow,.craftss-ar .tag,.craftss-ar .navlinks,.craftss-ar .museum-navmark{letter-spacing:0}'+
+ '.craftss-ar .navlinks{direction:ltr}.craftss-ar .navlinks a{direction:rtl}'+
+ '.craftss-ar .productactions,.craftss-ar .actions,.craftss-ar .options,.craftss-ar .collectiongrid,.craftss-ar .threegrid{direction:ltr}'+
+ '.craftss-ar .productactions button,.craftss-ar .actions a,.craftss-ar .options .field,.craftss-ar .collection,.craftss-ar .threecard{direction:rtl}'+
+ '.craftss-ar .museum-products>.product:nth-child(even)>div:first-child{order:2}.craftss-ar .museum-products>.product:nth-child(even)>.productbody{order:1}'+
+ '.craftss-ar .museum-exhibit-number,.craftss-ar .museum-caption{text-align:right}'+
+ '.craftss-ar .cartbox{border-left:1px solid #343a42;border-right:0}.craftss-ar .cartline{direction:rtl}'+
+ '.craftss-ar input,.craftss-ar textarea,.craftss-ar select{direction:rtl;text-align:right}'+
+ '.craftss-ar button,.craftss-ar .btn,.craftss-ar .outlinebtn{letter-spacing:0}'+
+ '@media(max-width:800px){.nav .craftss-language-toggle{margin-inline-start:auto;margin-inline-end:0;min-width:52px;height:32px;min-height:32px;padding:0 9px}.craftss-ar .navlinks{direction:ltr}}';
  document.head.appendChild(css);
  function boot(){add(document.querySelector('.nav'));add(document.getElementById('ign'));const mo=new MutationObserver(rs=>rs.forEach(r=>{if(r.type==='childList')r.addedNodes.forEach(scan);else scan(r.target)}));mo.observe(document.body,{subtree:true,childList:true,characterData:true});apply()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
