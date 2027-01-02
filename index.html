@@ -223,6 +223,18 @@ header{position:sticky;top:0;z-index:15}
 .delivery-fee-note{display:flex;align-items:flex-start;gap:9px;margin-top:4px;padding:11px 12px;border:1px solid #54718a;border-left:3px solid #9fd8ff;background:rgba(70,133,177,.12);color:#d9edfc;font-size:10px;line-height:1.55}
 .delivery-fee-note>span:first-child{font-size:15px;line-height:1.2;color:#9fd8ff;flex:0 0 auto}
 .delivery-fee-note strong{color:#bfe6ff;font-size:11px;letter-spacing:.02em}
+.instapay-card{padding:15px;border:1px solid #344f65;background:linear-gradient(145deg,#101d29,#0b121a);color:#dcecf8}
+.instapay-card-head{display:flex;flex-direction:column;gap:5px}
+.instapay-kicker{font-size:9px;letter-spacing:.18em;color:#9fd8ff;font-weight:800}
+.instapay-card-head strong{font-size:15px;color:#f3f8fc}
+.instapay-card>p{font-size:11px;line-height:1.6;color:#b9cbd9;margin:8px 0 12px}
+.instapay-number-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;background:#080f16;border:1px solid #30475a}
+.instapay-number-row>strong{font-size:19px;letter-spacing:.08em;color:#c8edff;font-variant-numeric:tabular-nums}
+.instapay-number-row .outlinebtn{min-height:38px;padding:9px 11px;font-size:9px;white-space:nowrap}
+.instapay-copy-status{display:block;min-height:15px;margin-top:5px;font-size:10px;color:#a9e6c4}
+.instapay-steps{margin:9px 0 0;padding-left:18px;color:#c1cfda;font-size:10px;line-height:1.7}
+.instapay-steps li{padding-left:3px}
+@media(max-width:420px){.instapay-number-row{align-items:flex-start;flex-direction:column}.instapay-number-row .outlinebtn{width:100%}}
 
 /* M POWER GALLERY */
 .mpower-gallery{display:flex;flex-direction:column;gap:0;background:#080808}
@@ -1054,6 +1066,25 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
           </select>
         </label>
 
+        <div class="instapay-card wide">
+          <div class="instapay-card-head">
+            <span class="instapay-kicker">PAYMENT DETAILS</span>
+            <strong>Pay with InstaPay</strong>
+          </div>
+          <p>Use this number to send your deposit after CRAFTSS_EG confirms your final order total and delivery fee.</p>
+          <div class="instapay-number-row">
+            <strong id="instapayNumber">01007573479</strong>
+            <button type="button" class="outlinebtn" onclick="copyInstapayNumber()">COPY NUMBER</button>
+          </div>
+          <span id="instapayCopyStatus" class="instapay-copy-status" role="status" aria-live="polite"></span>
+          <ol class="instapay-steps">
+            <li>Send your order request first.</li>
+            <li>Wait for us to confirm the final total, delivery fee and 50% deposit.</li>
+            <li>Transfer the confirmed deposit to the InstaPay number above.</li>
+            <li>Send your transfer screenshot in the same WhatsApp chat with your Order ID.</li>
+          </ol>
+        </div>
+
         <label class="wide">
           Transfer screenshot
           <input id="paymentProof" type="file" accept="image/*,.pdf">
@@ -1205,6 +1236,33 @@ function saveOrderToGoogleSheets(order) {
   return true;
 }
 
+
+function copyInstapayNumber() {
+  const number = '01007573479';
+  const status = document.getElementById('instapayCopyStatus');
+  const fallbackCopy = function() {
+    const field = document.createElement('textarea');
+    field.value = number;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (error) {}
+    field.remove();
+    return copied;
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(number).then(function() {
+      if (status) status.textContent = 'InstaPay number copied.';
+    }).catch(function() {
+      if (status) status.textContent = fallbackCopy() ? 'InstaPay number copied.' : 'Please copy the number manually.';
+    });
+  } else if (status) {
+    status.textContent = fallbackCopy() ? 'InstaPay number copied.' : 'Please copy the number manually.';
+  }
+}
 
 /* =========================
    WHATSAPP
