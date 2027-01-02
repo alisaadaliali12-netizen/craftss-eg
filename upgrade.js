@@ -466,3 +466,16 @@ detail.onchange=color.onchange=draw;
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
+
+
+/* Remove the non-working neon preview entry point and its unused section */
+(function(){
+ const removeNeonEntry=()=>{
+  document.querySelectorAll('a[href="#neon"]').forEach(a=>{
+   if(a.textContent.trim().toLowerCase().includes('see your car in neon'))a.remove();
+  });
+  document.getElementById('neon')?.remove();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeNeonEntry,{once:true});
+ else removeNeonEntry();
+})();
