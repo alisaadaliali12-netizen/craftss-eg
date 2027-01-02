@@ -21,21 +21,50 @@ window.removeItem=function(index){
   render();
 };
 let fav=get('crFav');const arts=all('.products>article'),title=$('#shop h2');
-$('.navlinks').insertAdjacentHTML('beforeend','<a href="#garage">MY GARAGE</a>');
+const productsGrid=$('.products');
+const wishlist=document.createElement('section');
+wishlist.id='saved-wishlist';
+wishlist.className='wrap section';
+wishlist.hidden=true;
+wishlist.innerHTML='<div class="sectionhead"><div><div class="eyebrow">YOUR PERSONAL COLLECTION</div><h2>Saved Wishlist</h2><div class="muted">Your favourite CRAFTSS_EG pieces, all in one place. Come back whenever you are ready.</div></div><a class="outlinebtn" href="#shop">CONTINUE EXPLORING</a></div><div class="products" id="saved-wishlist-grid"></div><p class="muted" id="saved-wishlist-empty" hidden>You have not saved anything yet. Tap SAVE on a piece to add it here.</p>';
+$('#shop').after(wishlist);
+const wishlistGrid=$('#saved-wishlist-grid');
+const wishlistLink=document.createElement('a');
+wishlistLink.href='#wishlist';
+wishlistLink.id='saved-wishlist-link';
+wishlistLink.innerHTML='SAVED WISHLIST <span id="saved-wishlist-count"></span>';
+$('.navlinks').append(wishlistLink);
+const wishlistStyle=document.createElement('style');
+wishlistStyle.textContent='#saved-wishlist .sectionhead{align-items:flex-end;margin-bottom:30px}#saved-wishlist .sectionhead h2{margin:8px 0;font-size:clamp(30px,4vw,48px)}#saved-wishlist .products{padding-top:0}#saved-wishlist-empty{padding:34px 0;text-align:center;border:1px dashed #34475a;color:#a9bac8}#saved-wishlist-link{color:#ccecff;white-space:nowrap}#saved-wishlist-count{color:#9fd8ff;font-size:10px;margin-left:4px}@media(max-width:800px){#saved-wishlist .sectionhead{align-items:flex-start;gap:16px;flex-direction:column}}';
+document.head.appendChild(wishlistStyle);
+function updateWishlistLink(){const count=$('#saved-wishlist-count');if(count)count.textContent=fav.length?'('+fav.length+')':''}
+function syncSaveButtons(){arts.forEach((a,i)=>{const f=a.querySelector('[data-f]');if(f){f.textContent=fav.includes(i)?'♥ SAVED':'♡ SAVE';f.setAttribute('aria-pressed',fav.includes(i)?'true':'false')}});updateWishlistLink()}
 arts.forEach((a,i)=>{const box=document.createElement('div');box.className='extra';
-box.innerHTML='<button class="outlinebtn" data-f></button>'+(i==1||i==3?'<button class="outlinebtn" data-w>SEE IT ON YOUR WALL</button>':'');
+box.innerHTML='<button class="outlinebtn" type="button" data-f></button>'+(i==1||i==3?'<button class="outlinebtn" type="button" data-w>SEE IT ON YOUR WALL</button>':'');
 a.querySelector('.productbody').append(box);
-const f=box.querySelector('[data-f]'),label=()=>f.textContent=fav.includes(i)?'♥ SAVED':'♡ SAVE';label();
-f.onclick=()=>{fav=fav.includes(i)?fav.filter(x=>x!=i):[...fav,i];set('crFav',fav);label();if(location.hash=='#garage')route()};
-const w=box.querySelector('[data-w]');if(w)w.onclick=()=>room([...a.querySelectorAll('img')].find(m=>m.style.display!='none').src);
+const f=box.querySelector('[data-f]');
+f.onclick=()=>{fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];set('crFav',fav);syncSaveButtons();if(location.hash==='#wishlist')route()};
+const w=box.querySelector('[data-w]');if(w)w.onclick=()=>{const img=[...a.querySelectorAll('img')].find(m=>m.style.display!=='none');if(img)room(img.src)};
 const g=a.firstElementChild;let x=0;g.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
 g.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)g.querySelectorAll('button')[d<0?1:0].click()})});
-function route(){const h=location.hash,m=h.match(/^#p-([0-5])$/),g=h=='#garage';
-all('main>section').forEach(s=>s.hidden=!!(m||g)&&s.id!='shop');
-arts.forEach((a,i)=>a.hidden=m?i!=m[1]:g?!fav.includes(i):false);
-title.textContent=g?(fav.length?'My Garage':'My Garage is empty: tap SAVE on a piece'):m?arts[m[1]].querySelector('h3').textContent:'Signature pieces';
-if(m||g)scrollTo(0,0);else if(h.length>1){const t=document.getElementById(h.slice(1));t&&t.scrollIntoView()}}
+function route(){
+ const h=location.hash,m=h.match(/^#p-([0-5])$/),g=h==='#wishlist'||h==='#garage';
+ all('main>section').forEach(section=>section.hidden=!!(m||g)&&section.id!==(g?'saved-wishlist':'shop'));
+ if(g){
+  arts.forEach((item,i)=>{item.hidden=!fav.includes(i);wishlistGrid.appendChild(item)});
+  $('#saved-wishlist-empty').hidden=fav.length!==0;
+  wishlistGrid.hidden=fav.length===0;
+ }else{
+  arts.forEach((item,i)=>{item.hidden=m?i!==Number(m[1]):false;productsGrid.appendChild(item)});
+ }
+ if(m){title.textContent=arts[Number(m[1])].querySelector('h3').textContent;scrollTo(0,0)}
+ else if(g){scrollTo(0,0)}
+ else if(h.length>1){const target=document.getElementById(h.slice(1));target&&target.scrollIntoView()}
+ syncSaveButtons();
+}
+syncSaveButtons();
 addEventListener('hashchange',route);
+route();
 function room(src){const r=document.createElement('div');r.id='room';
 r.innerHTML='<button class="outlinebtn">CLOSE</button><p>Upload a photo of your wall, then drag the piece. Preview only, not to scale. Your photo stays on your device.</p><input type="file" accept="image/*"> <label>Size <input type="range" min="15" max="90" value="40"></label><div id="wall"><img id="piece" alt="Selected piece"></div>';
 document.body.append(r);const p=r.querySelector('#piece'),w=r.querySelector('#wall'),[f,z]=r.querySelectorAll('input');p.src=src;
