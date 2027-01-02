@@ -79,8 +79,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 const arts=[...document.querySelectorAll('.products>article')];
 document.querySelectorAll('[data-w]').forEach(b=>b.remove());
-/* Skip the blocking intro overlay so the storefront appears immediately. */
-document.getElementById('ign')?.remove();
+let seen;try{seen=sessionStorage.getItem('ign')}catch(e){}
+ if(!seen&&!location.hash){const s=document.createElement('div');s.id='ign';s.innerHTML='<img src="assets/logo.png" alt="CRAFTSS_EG"><h2>MADE FOR<br>YOUR PASSION</h2><button class="btn">ENTER THE WORLD OF CRAFTSS</button>';document.body.append(s);
+ s.querySelector('button').onclick=()=>{try{sessionStorage.setItem('ign',1)}catch(e){}s.className='on';setTimeout(()=>s.remove(),1000)}}
 document.querySelector('#shop').insertAdjacentHTML('beforebegin','<section class="section" id="showroom"><h2>Digital showroom</h2><div id="s3"><div id="ring"></div></div><p class="muted">Swipe to spin. Tap a piece to open it.</p></section>');
 const ring=document.getElementById('ring'),s3=document.getElementById('s3'),step=360/arts.length;
 arts.forEach((a,i)=>{const d=document.createElement('div');d.className='car3d';d.dataset.i=i;d.style.transform=`rotateY(${i*step}deg) translateZ(230px)`;const m=document.createElement('img');m.src=a.querySelector('img').src;m.alt=a.querySelector('h3').textContent;d.append(m);ring.append(d)});
