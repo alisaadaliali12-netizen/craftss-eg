@@ -12,17 +12,7 @@ render=function(){
   set('crBag',bag);
   const box=$('#cartitems');
   if(!box||!bag.length)return;
-  let total=0,quoteCount=0;
-  bag.forEach(item=>{
-    const match=String(item??'').match(/([\\d,]+) EGP$/);
-    if(match)total+=Number(match[1].replace(/,/g,''));
-    else quoteCount++;
-  });
-  const summary=document.createElement('p');
-  summary.className='cart-summary';
-  summary.style.cssText='padding:12px 0;margin:8px 0 0;border-top:1px solid #29475c;color:#e8f6ff;font-size:12px;line-height:1.8';
-  summary.textContent='Priced items: '+total.toLocaleString('en')+' EGP · 50% deposit: '+(total/2).toLocaleString('en')+' EGP'+(quoteCount?' · '+quoteCount+' item(s) awaiting a quote':'');
-  box.appendChild(summary);
+  // The main checkout summary is rendered by index.html.
 };
 window.removeItem=function(index){
   const n=Number(index);
