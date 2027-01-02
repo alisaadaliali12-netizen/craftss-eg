@@ -274,3 +274,103 @@ detail.onchange=color.onchange=draw;
  q('.detail-customize').addEventListener('click',()=>{const target=active;close();target?.scrollIntoView({behavior:'smooth',block:'center'});const control=target?.querySelector('.productbody select,.productbody input');if(control)setTimeout(()=>control.focus({preventScroll:true}),350)});
  document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft'&&images.length>1){index=(index-1+images.length)%images.length;paint()}if(e.key==='ArrowRight'&&images.length>1){index=(index+1)%images.length;paint()}});
 })();
+
+
+/* Phase 03-06: guided customisation, saved builds, service guide and assisted order follow-up */
+(function(){
+ if(document.getElementById('craftss-experience-suite'))return;
+ const style=document.createElement('style');
+ style.textContent=`
+ #craftss-experience-suite{margin:36px auto 70px}
+ .cx-panel{border:1px solid #29465b;background:linear-gradient(145deg,#101f2d,#080e16);padding:clamp(20px,3vw,34px);margin:18px 0}
+ .cx-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+ .cx-kicker{color:#91d8ff;letter-spacing:.2em;font-size:9px;text-transform:uppercase}
+ .cx-head h2{margin:8px 0;font-size:clamp(25px,3vw,38px)}
+ .cx-muted{color:#9db0bf;font-size:12px;line-height:1.7}
+ .cx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .cx-step{padding:17px;border:1px solid #2b465b;background:#0a1420}
+ .cx-step b{display:block;color:#e8f6ff;font-size:13px;margin-bottom:7px}
+ .cx-step span{color:#91a8b9;font-size:11px;line-height:1.65}
+ .cx-summary{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:18px;padding:16px;border:1px solid #3b6784;background:#0b1b29}
+ .cx-summary strong{display:block;color:#eaf7ff;font-size:12px;margin-bottom:5px}
+ .cx-summary p{margin:0;color:#9db4c5;font-size:11px;line-height:1.6}
+ .cx-actions{display:flex;gap:9px;flex-wrap:wrap}
+ .cx-btn{border:1px solid #5b91b2;background:#102a3d;color:#dff4ff;padding:11px 14px;font-size:10px;letter-spacing:.12em;cursor:pointer}
+ .cx-btn:hover{background:#193e56;border-color:#91d8ff}
+ .cx-saved{display:inline-block;color:#91d8ff;font-size:10px;margin-top:9px}
+ .cx-faq{border-top:1px solid #29465b}
+ .cx-faq details{border-bottom:1px solid #29465b;padding:15px 2px}
+ .cx-faq summary{cursor:pointer;color:#e5f3ff;font-size:13px;list-style:none}
+ .cx-faq summary:after{content:'+';float:right;color:#91d8ff}
+ .cx-faq details[open] summary:after{content:'−'}
+ .cx-faq p{color:#9fb3c2;font-size:12px;line-height:1.8;max-width:760px}
+ .cx-input{width:100%;max-width:360px;padding:12px;background:#08131e;color:#eaf6ff;border:1px solid #36546b;margin-top:10px}
+ .cx-pill{display:inline-block;border:1px solid #315571;color:#a9dfff;padding:5px 9px;font-size:9px;letter-spacing:.1em}
+ .cx-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+ .cx-trust div{padding:15px;border:1px solid #243e52;background:#09131e}
+ .cx-trust b{display:block;color:#eaf6ff;font-size:11px;margin-bottom:5px}
+ .cx-trust span{font-size:10px;color:#8fa6b6;line-height:1.5}
+ .cx-float{position:fixed;right:18px;bottom:18px;z-index:9000;border:1px solid #91d8ff;background:#0a1b29;color:#e7f7ff;padding:12px 15px;box-shadow:0 8px 28px #0008;font-size:10px;letter-spacing:.1em;text-decoration:none}
+ @media(max-width:680px){.cx-grid{grid-template-columns:1fr}.cx-trust{grid-template-columns:repeat(2,1fr)}.cx-summary{grid-template-columns:1fr}.cx-float{right:10px;bottom:10px}}
+ `;
+ document.head.appendChild(style);
+ const section=document.createElement('section');section.id='craftss-experience-suite';section.className='wrap section';
+ section.innerHTML=`
+ <div class="cx-panel" id="cx-build">
+  <div class="cx-head"><div><div class="cx-kicker">YOUR PERSONAL BUILD</div><h2>Make it yours.</h2><div class="cx-muted">Choose a product and configure it using the options already available in the collection. Your selections stay on this device until you choose to send them.</div></div><span class="cx-pill">LIVE CONFIGURATION</span></div>
+  <div class="cx-grid">
+   <div class="cx-step"><b>01 · Choose a piece</b><span>Select one of the six signature products below and open its details.</span></div>
+   <div class="cx-step"><b>02 · Set your details</b><span>Choose materials, design style, car model, size or stand colour where available.</span></div>
+   <div class="cx-step"><b>03 · Save or request</b><span>Save a build on this device or send the selected details to CRAFTSS_EG.</span></div>
+  </div>
+  <div class="cx-summary"><div><strong id="cx-title">Your build is waiting</strong><p id="cx-description">Choose a product below to start configuring your piece.</p><span class="cx-saved" id="cx-status" aria-live="polite"></span></div><div class="cx-actions"><button class="cx-btn" id="cx-save" type="button">SAVE BUILD</button><button class="cx-btn" id="cx-send" type="button">SEND BUILD REQUEST</button></div></div>
+ </div>
+ <div class="cx-trust"><div><b>Made to order</b><span>Pieces prepared around your selected design.</span></div><div><b>50% deposit</b><span>Orders are confirmed after the required deposit.</span></div><div><b>Across Egypt</b><span>Delivery available to all Egyptian governorates.</span></div><div><b>Personal support</b><span>Discuss custom details directly with our team.</span></div></div>
+ <div class="cx-panel" id="cx-help"><div class="cx-head"><div><div class="cx-kicker">BEFORE YOU ORDER</div><h2>Good to know.</h2><div class="cx-muted">Clear answers to help you order with confidence.</div></div></div><div class="cx-faq">
+ <details><summary>How do I confirm my order?</summary><p>Orders require a 50% deposit to be confirmed. After transferring through InstaPay, send the transfer screenshot to the CRAFTSS_EG team for confirmation.</p></details>
+ <details><summary>Do you deliver outside Cairo?</summary><p>Yes. Delivery is available to all Egyptian governorates. Delivery timing and cost can be confirmed with the team for your location.</p></details>
+ <details><summary>Can I request a different car model, size or design?</summary><p>Yes. Custom requests are welcome. Final pricing depends on the requested size, materials, car model and design details.</p></details>
+ <details><summary>How can I follow my order?</summary><p>Order progress is currently coordinated directly with the CRAFTSS_EG team through WhatsApp. A live order-status portal requires a connected order database and customer verification, so this page does not display invented tracking statuses.</p></details>
+ <details><summary>Can I change my design after ordering?</summary><p>Contact the team as soon as possible. Changes depend on the production stage and will be confirmed before any adjustment is made.</p></details>
+ </div></div>
+ <div class="cx-panel" id="cx-follow"><div class="cx-head"><div><div class="cx-kicker">ORDER SUPPORT</div><h2>Need an update?</h2><div class="cx-muted">Send your order reference to the team to request a status update. This is a WhatsApp-assisted enquiry, not an automated tracking lookup.</div></div></div><label class="cx-muted" for="cx-reference">Your order reference</label><br><input class="cx-input" id="cx-reference" maxlength="60" placeholder="Enter your order number"><div style="margin-top:12px"><button class="cx-btn" id="cx-track" type="button">REQUEST ORDER UPDATE</button></div></div>
+ `;
+ const custom=document.getElementById('custom');if(custom)custom.before(section);else document.querySelector('main')?.append(section);
+ const cards=[...document.querySelectorAll('.products > .product')];
+ const read=card=>{
+  const body=card?.querySelector('.productbody');if(!body)return null;
+  const title=body.querySelector('h3')?.textContent.trim()||'CRAFTSS piece';
+  const opts=[...body.querySelectorAll('.field')].map(f=>{const l=f.querySelector('label')?.textContent.trim();const el=f.querySelector('select,input');return l&&el&&el.value?l+': '+el.value:null}).filter(Boolean);
+  const notes=[...body.querySelectorAll('input[type=text]')].map(i=>i.value.trim()).filter(Boolean);
+  const price=body.querySelector('.price')?.textContent.trim()||'Custom quote';
+  return {title,details:[...opts,...notes].join(' | ')||'Standard product options',price};
+ };
+ let current=null;
+ function sync(){const d=read(current);if(!d)return;section.querySelector('#cx-title').textContent=d.title;section.querySelector('#cx-description').textContent=d.details+' · '+d.price;section.querySelector('#cx-status').textContent='Configuration ready on this device.'}
+ cards.forEach(card=>{
+  card.addEventListener('change',()=>{current=card;sync()});
+  card.addEventListener('input',()=>{current=card;sync()});
+  const title=card.querySelector('h3')?.textContent||'';
+  const b=document.createElement('button');b.type='button';b.className='cx-btn';b.style.margin='0 0 8px';b.textContent='BUILD THIS PIECE ↗';
+  b.addEventListener('click',()=>{current=card;sync();section.scrollIntoView({behavior:'smooth',block:'center'});const input=card.querySelector('.productbody select,.productbody input');if(input)setTimeout(()=>input.focus({preventScroll:true}),350)});
+  const body=card.querySelector('.productbody');if(body)body.insertBefore(b,body.querySelector('.product-detail-trigger')||body.firstChild);
+ });
+ const storageKey='craftss_saved_builds_v1';
+ const getSaved=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){return []}};
+ section.querySelector('#cx-save').addEventListener('click',()=>{
+  if(!current){section.querySelector('#cx-status').textContent='Choose a product first.';return}
+  const d=read(current),saved=getSaved();saved.unshift({...d,savedAt:new Date().toISOString()});localStorage.setItem(storageKey,JSON.stringify(saved.slice(0,20)));
+  section.querySelector('#cx-status').textContent='Saved on this device. '+saved.length+' build(s) stored locally.';
+ });
+ section.querySelector('#cx-send').addEventListener('click',()=>{
+  if(!current){section.querySelector('#cx-status').textContent='Choose a product first.';return}
+  const d=read(current),msg='Hello CRAFTSS_EG! I would like to discuss this build.\nProduct: '+d.title+'\nOptions: '+d.details+'\nPrice shown: '+d.price+'\nPlease confirm availability and final quote.';
+  if(typeof sendWhatsApp==='function')sendWhatsApp(msg);else section.querySelector('#cx-status').textContent='WhatsApp ordering is unavailable right now. Please use the product order button.';
+ });
+ section.querySelector('#cx-track').addEventListener('click',()=>{
+  const ref=section.querySelector('#cx-reference').value.trim();if(!ref){section.querySelector('#cx-reference').focus();return}
+  if(typeof sendWhatsApp==='function')sendWhatsApp('Hello CRAFTSS_EG! I would like an update on my order. Order reference: '+ref+'.');else section.querySelector('#cx-status').textContent='Please use the WhatsApp contact option on the site.';
+ });
+ const garage=document.querySelector('a[href="#garage"]');
+ if(garage){garage.addEventListener('click',()=>{const saved=getSaved();setTimeout(()=>{const panel=document.getElementById('craftss-experience-suite');if(panel){const status=panel.querySelector('#cx-status');if(status)status.textContent=saved.length+' saved custom build(s) are stored on this device. Saved builds are separate from product favourites.'}},0)})}
+})();
