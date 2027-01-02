@@ -213,3 +213,64 @@ detail.onchange=color.onchange=draw;
  const nav=document.querySelector('.navlinks');
  if(nav){nav.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='COLLECTIONS')a.textContent='3D ATELIER';});}
 })();
+
+
+/* Phase 02: product detail experience, using the existing product data and checkout controls */
+(function(){
+ const cards=[...document.querySelectorAll('.products > .product')];
+ if(!cards.length||document.getElementById('craftss-product-detail'))return;
+ const css=document.createElement('style');
+ css.textContent=`
+ #craftss-product-detail{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(2,7,12,.88);backdrop-filter:blur(14px)}
+ #craftss-product-detail.open{display:flex}
+ #craftss-product-detail .detail-shell{width:min(980px,100%);max-height:min(90vh,850px);overflow:auto;display:grid;grid-template-columns:1.08fr .92fr;background:linear-gradient(145deg,#101e2a,#070c12);border:1px solid #315571;box-shadow:0 30px 100px #000b;position:relative}
+ #craftss-product-detail .detail-visual{min-height:440px;background:#050b12;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+ #craftss-product-detail .detail-visual img{width:100%;height:100%;max-height:620px;object-fit:contain;position:absolute;inset:0}
+ #craftss-product-detail .detail-info{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
+ #craftss-product-detail .detail-kicker{color:#91d8ff;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+ #craftss-product-detail h2{font-size:clamp(30px,4vw,48px);line-height:1.04;margin:18px 0}
+ #craftss-product-detail .detail-copy{color:#afc0cd;line-height:1.8;font-size:14px}
+ #craftss-product-detail .detail-options{margin:24px 0;padding:17px;border:1px solid #29465b;background:#0a1520}
+ #craftss-product-detail .detail-options strong{display:block;color:#eaf6ff;font-size:11px;letter-spacing:.12em;margin-bottom:8px}
+ #craftss-product-detail .detail-options span{font-size:12px;color:#9fb5c5;line-height:1.8}
+ #craftss-product-detail .detail-actions{display:flex;gap:10px;flex-wrap:wrap}
+ #craftss-product-detail .detail-close{position:absolute;z-index:3;right:13px;top:13px;width:40px;height:40px;border:1px solid #42617a;background:#08131d;color:#eaf6ff;font-size:20px;cursor:pointer}
+ #craftss-product-detail .detail-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);border:1px solid #8abddd;background:#071522dd;color:#eaf6ff;width:40px;height:44px;cursor:pointer}
+ #craftss-product-detail .detail-prev{left:12px}#craftss-product-detail .detail-next{right:12px}
+ #craftss-product-detail .detail-count{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#06101bcc;color:#dff4ff;padding:6px 11px;font-size:10px;letter-spacing:.12em}
+ .product-detail-trigger{margin:0 0 12px;width:100%;background:transparent;border:1px solid #42617a;color:#bfe8ff;padding:11px 14px;font:inherit;font-size:10px;letter-spacing:.15em;cursor:pointer;transition:.25s}
+ .product-detail-trigger:hover{border-color:#91d8ff;background:#91d8ff12;color:#fff}
+ @media(max-width:700px){#craftss-product-detail{padding:10px}#craftss-product-detail .detail-shell{grid-template-columns:1fr;max-height:94vh}#craftss-product-detail .detail-visual{min-height:270px;height:34vh}#craftss-product-detail .detail-info{padding:23px}#craftss-product-detail h2{font-size:32px;margin:10px 0}#craftss-product-detail .detail-copy{font-size:12px}#craftss-product-detail .detail-options{margin:14px 0;padding:12px}}
+ @media(prefers-reduced-motion:no-preference){#craftss-product-detail .detail-shell{animation:craftssDetailIn .28s ease-out}@keyframes craftssDetailIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}}
+ `;
+ document.head.appendChild(css);
+ const modal=document.createElement('div');modal.id='craftss-product-detail';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Product details');
+ modal.innerHTML='<div class="detail-shell"><button class="detail-close" type="button" aria-label="Close details">×</button><div class="detail-visual"><img alt=""><button class="detail-arrow detail-prev" type="button" aria-label="Previous image">‹</button><button class="detail-arrow detail-next" type="button" aria-label="Next image">›</button><span class="detail-count"></span></div><div class="detail-info"><div class="detail-kicker"></div><h2></h2><p class="detail-copy"></p><div class="detail-options"><strong>MAKE IT YOURS</strong><span></span></div><div class="detail-actions"><button type="button" class="btn detail-customize">CUSTOMISE THIS PIECE</button></div></div></div>';
+ document.body.append(modal);
+ const q=s=>modal.querySelector(s);let active=null,images=[],index=0,lastFocus=null;
+ function paint(){if(!images.length)return;q('.detail-visual img').src=images[index].src;q('.detail-visual img').alt=images[index].alt||q('h2').textContent;q('.detail-count').textContent=(index+1)+' / '+images.length;q('.detail-prev').hidden=images.length<2;q('.detail-next').hidden=images.length<2}
+ function close(){modal.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+ function open(card,trigger){
+  active=card;lastFocus=trigger;const body=card.querySelector('.productbody');
+  images=[...card.querySelectorAll('img')].filter(img=>img.getAttribute('src')&&!img.closest('[hidden]')).map(img=>({src:img.getAttribute('src'),alt:img.alt||''}));
+  if(!images.length){const img=card.querySelector('img');if(img)images=[{src:img.getAttribute('src'),alt:img.alt||''}]}
+  index=0;q('.detail-kicker').textContent=body.querySelector('.tag')?.textContent||'CRAFTSS_EG COLLECTION';
+  q('h2').textContent=body.querySelector('h3')?.textContent||'CRAFTSS Piece';
+  q('.detail-copy').textContent=body.querySelector('p')?.textContent.trim()||'A CRAFTSS_EG piece made around your passion.';
+  const controls=[...body.querySelectorAll('.field')].map(field=>{const label=field.querySelector('label')?.textContent.trim();const value=field.querySelector('select,input')?.value||field.querySelector('.price')?.textContent.trim();return label&&value?label+': '+value:null}).filter(Boolean);
+  const price=body.querySelector('.price')?.textContent.trim();if(price&&!controls.some(x=>x.includes(price)))controls.push('Price: '+price);
+  q('.detail-options span').textContent=controls.length?controls.join('  ·  '):'Custom details and pricing can be discussed with our team.';
+  paint();modal.classList.add('open');document.body.style.overflow='hidden';q('.detail-close').focus();
+ }
+ cards.forEach(card=>{
+  const body=card.querySelector('.productbody'),actions=body?.querySelector('.productactions');if(!body||!actions)return;
+  const b=document.createElement('button');b.type='button';b.className='product-detail-trigger';b.textContent='EXPLORE PRODUCT DETAILS  ↗';
+  b.addEventListener('click',()=>open(card,b));body.insertBefore(b,actions);
+ });
+ q('.detail-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ q('.detail-prev').addEventListener('click',()=>{index=(index-1+images.length)%images.length;paint()});
+ q('.detail-next').addEventListener('click',()=>{index=(index+1)%images.length;paint()});
+ q('.detail-customize').addEventListener('click',()=>{const target=active;close();target?.scrollIntoView({behavior:'smooth',block:'center'});const control=target?.querySelector('.productbody select,.productbody input');if(control)setTimeout(()=>control.focus({preventScroll:true}),350)});
+ document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft'&&images.length>1){index=(index-1+images.length)%images.length;paint()}if(e.key==='ArrowRight'&&images.length>1){index=(index+1)%images.length;paint()}});
+})();
