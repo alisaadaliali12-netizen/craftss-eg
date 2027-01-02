@@ -374,3 +374,32 @@ detail.onchange=color.onchange=draw;
  const garage=document.querySelector('a[href="#garage"]');
  if(garage){garage.addEventListener('click',()=>{const saved=getSaved();setTimeout(()=>{const panel=document.getElementById('craftss-experience-suite');if(panel){const status=panel.querySelector('#cx-status');if(status)status.textContent=saved.length+' saved custom build(s) are stored on this device. Saved builds are separate from product favourites.'}},0)})}
 })();
+
+
+/* Cart UX: add items quietly without opening the checkout drawer */
+(function(){
+ if(window.__craftssQuietAddToBag)return;
+ window.__craftssQuietAddToBag=true;
+ const style=document.createElement('style');
+ style.textContent=`
+ #craftss-cart-toast{position:fixed;right:22px;bottom:22px;z-index:11000;display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(135deg,#10283a,#08131e);border:1px solid #6daed2;color:#eaf7ff;box-shadow:0 12px 38px #0009;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s ease,transform .22s ease;font-size:12px}
+ #craftss-cart-toast.show{opacity:1;transform:translateY(0)}
+ #craftss-cart-toast .toast-check{color:#91d8ff;font-size:18px}
+ #craftss-cart-toast button{border:0;background:none;color:#91d8ff;text-decoration:underline;cursor:pointer;font:inherit;font-size:10px;letter-spacing:.08em}
+ @media(max-width:600px){#craftss-cart-toast{left:12px;right:12px;bottom:12px;justify-content:space-between}}
+ `;
+ document.head.appendChild(style);
+ const toast=document.createElement('div');toast.id='craftss-cart-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');
+ toast.innerHTML='<span class="toast-check">✓</span><span class="toast-message">Added to your bag</span><button type="button">VIEW BAG</button>';
+ document.body.append(toast);
+ toast.querySelector('button').addEventListener('click',()=>{toast.classList.remove('show');if(typeof toggleCart==='function')toggleCart(true)});
+ let hideTimer;
+ window.addItem=function(item){
+  bag.push(item);
+  render();
+  toast.querySelector('.toast-message').textContent='Added to your bag · '+bag.length+(bag.length===1?' item':' items');
+  toast.classList.add('show');
+  clearTimeout(hideTimer);
+  hideTimer=setTimeout(()=>toast.classList.remove('show'),2600);
+ };
+})();
