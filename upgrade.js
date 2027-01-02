@@ -6,7 +6,7 @@ const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const base=render;
 const savedBag=get('crBag');
-bag.push(...(Array.isArray(savedBag)?savedBag.map(v=>String(v??'')):[]).filter(Boolean));
+bag.push(...(Array.isArray(savedBag) ? savedBag.filter(v => v && typeof v === 'object' ? (v.name || v.productId) : String(v ?? '').trim()) : []));
 render=function(){
   base();
   set('crBag',bag);
