@@ -43,7 +43,7 @@ arts.forEach((a,i)=>{const box=document.createElement('div');box.className='extr
 box.innerHTML='<button class="outlinebtn" type="button" data-f></button>'+(i==1||i==3?'<button class="outlinebtn" type="button" data-w>SEE IT ON YOUR WALL</button>':'');
 a.querySelector('.productbody').append(box);
 const f=box.querySelector('[data-f]');
-f.onclick=()=>{fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];set('crFav',fav);syncSaveButtons();if(location.hash==='#wishlist')route()};
+f.onclick=()=>{const alreadySaved=fav.includes(i);fav=alreadySaved?fav.filter(x=>x!==i):[...fav,i];set('crFav',fav);syncSaveButtons();if(!alreadySaved){location.hash='#wishlist';route()}else if(location.hash==='#wishlist'){route()}};
 const w=box.querySelector('[data-w]');if(w)w.onclick=()=>{const img=[...a.querySelectorAll('img')].find(m=>m.style.display!=='none');if(img)room(img.src)};
 const g=a.firstElementChild;let x=0;g.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
 g.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)g.querySelectorAll('button')[d<0?1:0].click()})});
