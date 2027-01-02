@@ -1474,16 +1474,6 @@ function checkout() {
         '\\nGift message: ' + (giftMessage || 'No personal message') +
         '\\nPlease do not include prices or invoice in the gift package.'
       : '') +
-    '\\n\\nPAYMENT SUMMARY' +
-    '\\nProducts subtotal: ' + formatEGP(totals.subtotal) +
-    (isGift ? '\\nGift packaging: ' + formatEGP(totals.giftFee) : '') +
-    '\\nOrder total: ' + formatEGP(totals.total) +
-    '\\n50% deposit to confirm: ' + formatEGP(totals.deposit) +
-    '\\nDelivery fee: To be confirmed separately' +
-    '\\nPayment method: InstaPay' +
-    '\\nInstaPay number: 01007573479' +
-    '\\n\\nNEXT STEP' +
-    '\\nPlease confirm the delivery fee and final deposit with the customer. The order is confirmed only after the customer transfers the 50% deposit and sends the transfer screenshot in this WhatsApp chat, quoting the Order ID.' +
     (notes ? '\\n\\nCustomer notes: ' + notes : '');
 
   if (!sheetsQueued) {
