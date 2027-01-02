@@ -635,6 +635,13 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
         </p>
         <div class="options">
           <div class="field">
+            <label for="tableauSize">Size</label>
+            <select id="tableauSize" onchange="updateTableauPrice()">
+              <option value="50 × 60 cm" data-price="1200" selected>50 × 60 cm — 1,200 EGP</option>
+              <option value="50 × 70 cm" data-price="1400">50 × 70 cm — 1,400 EGP</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="tableauCar">Car model</label>
             <input id="tableauCar" type="text" placeholder="e.g. BMW E46">
           </div>
@@ -644,16 +651,13 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
                    placeholder="Lighting colour, style or other details">
           </div>
         </div>
-        <div class="price">
-          Custom quote <small>· based on model, size &amp; design</small>
-        </div>
+        <div class="price" id="tableauPrice">1,200 EGP</div>
         <div class="productactions">
-          <button class="btn" onclick="orderTableau()">CUSTOMISE / ORDER</button>
-          <button class="outlinebtn" onclick="addTableau()">ADD TO BAG</button>
+          <button class="btn" onclick="addTableau()">ADD TO BAG</button>
+          <button class="outlinebtn" onclick="orderTableau()">CUSTOMISE / ORDER</button>
         </div>
         <div class="mini-note">
-          Illuminated framed wall art · Custom car designs ·
-          Final price depends on size and design.
+          Illuminated framed wall art · Choose your size and car design.
         </div>
       </div>
     </article>
@@ -1514,40 +1518,36 @@ function changeTableauSlide(direction) {
 }
 
 function tableauDetails() {
+  const car = document.getElementById('tableauCar').value.trim() || 'Not specified';
+  const name = document.getElementById('tableauNotes').value.trim() || 'No additional details';
+  const sizeSelect = document.getElementById('tableauSize');
+  const size = sizeSelect.value;
+  const price = Number(sizeSelect.selectedOptions[0].dataset.price || 1200);
+  return { car: car, name: name, size: size, price: price };
+}
 
-  const car =
-    document.getElementById('tableauCar').value.trim() ||
-    'Not specified';
-
-  const name =
-    document.getElementById('tableauNotes').value.trim() ||
-    'No additional details';
-
-  return { car: car, name: name };
+function updateTableauPrice() {
+  const details = tableauDetails();
+  document.getElementById('tableauPrice').textContent =
+    details.price.toLocaleString('en-US') + ' EGP';
 }
 
 function addTableau() {
-
   const details = tableauDetails();
-
   addItem(
-    'Tableau illuminated car wall art — Car: ' +
-    details.car +
-    ' — Design notes: ' +
-    details.name +
-    ' — Custom quote'
+    'Tableau — Size: ' + details.size +
+    ' — Price: ' + details.price.toLocaleString('en-US') + ' EGP' +
+    ' — Car: ' + details.car +
+    ' — Design notes: ' + details.name
   );
 }
 
 function orderTableau() {
-
   const details = tableauDetails();
-
   sendWhatsApp(
-    'Hello CRAFTSS_EG! I am interested in the TABLEAU illuminated car wall art. ' +
-    'Car model: ' + details.car +
-    '. Design notes: ' + details.name +
-    '. Please share available sizes, design options and a quote.'
+    'Hello CRAFTSS_EG! I would like to customise/order a TABLEAU illuminated car wall art. ' +
+    'Size: ' + details.size + '. Price: ' + details.price.toLocaleString('en-US') + ' EGP. ' +
+    'Car model: ' + details.car + '. Design notes: ' + details.name + '.'
   );
 }
 
