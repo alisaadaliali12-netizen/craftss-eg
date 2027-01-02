@@ -792,3 +792,52 @@ detail.onchange=color.onchange=draw;
  function boot(){add(document.querySelector('.nav'));add(document.getElementById('ign'));const mo=new MutationObserver(rs=>rs.forEach(r=>{if(r.type==='childList')r.addedNodes.forEach(scan);else scan(r.target)}));mo.observe(document.body,{subtree:true,childList:true,characterData:true});apply()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
+/* BRAND DIRECTION: premium automotive atelier, not a museum */
+(function(){
+ const boot=()=>{
+  const hero=document.querySelector('.hero');
+  if(hero){
+   const eyebrow=hero.querySelector('.eyebrow'),h=hero.querySelector('h1'),p=hero.querySelector('p'),actions=hero.querySelector('.actions');
+   if(eyebrow)eyebrow.textContent='CRAFTSS_EG · AUTOMOTIVE ART & CUSTOM DESIGN';
+   if(h)h.innerHTML='ART THAT<br><span>DRIVES YOU.</span>';
+   if(p)p.textContent='Distinctive automotive pieces, thoughtfully designed and crafted to bring your passion into your space.';
+   if(actions){const links=[...actions.querySelectorAll('a')];if(links[0]){links[0].textContent='DISCOVER THE COLLECTION';links[0].setAttribute('href','#shop')}if(links[1]){links[1].textContent='CREATE YOUR OWN';links[1].setAttribute('href','#custom')}}
+   hero.querySelectorAll('.museum-floorline,.museum-portal-label').forEach(n=>n.remove());
+  }
+  const shop=document.querySelector('#shop');
+  if(shop){
+   const heading=shop.querySelector('.sectionhead');
+   if(heading){const eyebrow=heading.querySelector('.eyebrow'),h=heading.querySelector('h2'),p=heading.querySelector('.muted'),decorative=heading.querySelector('.museum-gallery-heading');if(eyebrow)eyebrow.textContent='CRAFTSS COLLECTION · 01—06';if(h)h.textContent='Find your piece.';if(p)p.textContent='Explore our signature designs, choose your details and make your favourite piece yours.';if(decorative)decorative.remove()}
+   shop.querySelectorAll('.museum-exhibit-number,.museum-caption,.museum-scrollcue,.museum-corridor-axis,.museum-architecture').forEach(n=>n.remove());
+   shop.classList.remove('museum-gallery');shop.classList.add('craftss-collection');
+   shop.querySelectorAll('.product').forEach(card=>card.classList.remove('museum-reveal','museum-visible'));
+  }
+  const nav=document.querySelector('.navlinks');if(nav)nav.innerHTML='<a href="#shop">SHOP</a><a href="#atelier">3D ATELIER</a><a href="#custom">CUSTOM</a>';
+  document.querySelectorAll('.museum-tour-hud').forEach(n=>n.remove());
+  document.querySelectorAll('.museum-enter').forEach(n=>n.classList.remove('museum-enter'));
+  const css=document.createElement('style');
+  css.textContent=
+   '.museum-hero{min-height:76svh!important;align-items:center!important;padding-top:90px!important;padding-bottom:90px!important}'+
+   '.museum-hero .heroimage{opacity:.55!important}'+
+   '.museum-hero:before{background:linear-gradient(90deg,rgba(3,7,12,.9),rgba(3,7,12,.35) 65%,rgba(3,7,12,.15))!important}'+
+   '.museum-hero h1{font-size:clamp(48px,8vw,104px)!important;line-height:.98!important;letter-spacing:-.065em!important}'+
+   '#shop.craftss-collection{overflow:visible!important;perspective:none!important;background:radial-gradient(ellipse at 50% 0%,#102333 0,transparent 55%),#080c11!important;padding-top:72px!important}'+
+   '#shop.craftss-collection:before,#shop.craftss-collection:after{display:none!important}'+
+   '#shop.craftss-collection .sectionhead{max-width:1220px;margin:0 auto 34px!important;border-bottom:1px solid #263b4b!important;padding-bottom:22px!important}'+
+   '#shop.craftss-collection .sectionhead h2{text-transform:none!important;letter-spacing:-.045em!important}'+
+   '#shop.craftss-collection .museum-products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;flex-direction:initial!important;gap:24px!important;padding:0!important;perspective:none!important;transform-style:flat!important}'+
+   '#shop.craftss-collection .museum-products>.product,#shop.craftss-collection .museum-products>.product:nth-child(odd),#shop.craftss-collection .museum-products>.product:nth-child(even){width:100%!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-self:stretch!important;grid-template-columns:none!important;transform:none!important;transform-origin:center!important;will-change:auto!important;border:1px solid #273b4b!important;background:linear-gradient(160deg,#121b24,#0b1016)!important;box-shadow:0 16px 46px #0005!important;transition:border-color .25s,transform .25s,box-shadow .25s!important}'+
+   '#shop.craftss-collection .museum-products>.product:hover{transform:translateY(-4px)!important;border-color:#6da9ca!important;box-shadow:0 22px 55px #0008,0 0 24px #5cbcff12!important}'+
+   '#shop.craftss-collection .museum-products>.product:before,#shop.craftss-collection .museum-products>.product:after{display:none!important}'+
+   '#shop.craftss-collection .museum-products>.product>div:first-child{order:0!important;min-height:0!important;height:auto!important}'+
+   '#shop.craftss-collection .museum-products>.product>.productbody{order:1!important;padding:24px!important}'+
+   '#shop.craftss-collection .museum-products .productbody{justify-content:flex-start!important}'+
+   '#shop.craftss-collection .museum-products .product h3{font-size:clamp(21px,2.2vw,28px)!important;letter-spacing:-.025em!important}'+
+   '#shop.craftss-collection .museum-products .tag{letter-spacing:.12em!important}'+
+   '.craftss-language-toggle{border-radius:20px!important;background:#101a24!important}'+
+   '@media(max-width:800px){#shop.craftss-collection .museum-products{grid-template-columns:1fr!important;gap:18px!important}#shop.craftss-collection{padding:48px 14px 64px!important}.museum-hero{min-height:72svh!important;padding:58px 18px!important}}'+
+   '@media(prefers-reduced-motion:reduce){#shop.craftss-collection .museum-products>.product{transition:none!important}}';
+  document.head.appendChild(css);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
