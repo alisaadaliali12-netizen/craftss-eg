@@ -1086,16 +1086,6 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
         </div>
 
         <label class="wide">
-          Transfer screenshot
-          <input id="paymentProof" type="file" accept="image/*,.pdf">
-          <small>
-            Optional at first order request. After the 50% deposit is
-            transferred, choose the screenshot and attach it in WhatsApp.
-          </small>
-          <span id="proofName" class="proofname">No file selected</span>
-        </label>
-
-        <label class="wide">
           Order notes (optional)
           <textarea id="buyerNotes" rows="2"
                     placeholder="Preferred delivery time or extra details"></textarea>
@@ -1112,10 +1102,7 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
     </div>
 
       <p class="checkouthint">
-        Send the order request first. CRAFTSS_EG will confirm the final
-        total and exact 50% deposit. After transferring via InstaPay,
-        send the screenshot in the same WhatsApp chat. The website cannot
-        attach files to WhatsApp automatically, so attach it manually.
+        Your order is reserved when you send this request on WhatsApp. CRAFTSS_EG will confirm your final total, delivery fee and 50% deposit. To confirm the order, transfer the deposit via InstaPay, then send a screenshot of the transfer in the same WhatsApp chat with your Order ID.
       </p>
 
       <button class="btn" style="width:100%" onclick="checkout()">
@@ -1413,9 +1400,6 @@ function checkout() {
   const giftPhone = document.getElementById('giftPhone')?.value.trim() || '';
   const giftMessage = document.getElementById('giftMessage')?.value.trim() || '';
 
-  const proof =
-    document.getElementById('paymentProof').files[0];
-
   if (!name || !phone || !governorate || !address) {
     alert(
       'Please complete your name, phone number, governorate and address.'
@@ -1437,11 +1421,6 @@ function checkout() {
   if (giftPhone && !/^[+0-9\s()-]{8,20}$/.test(giftPhone)) {
     alert('Please enter a valid recipient phone number.');
     document.getElementById('giftPhone')?.focus();
-    return;
-  }
-
-  if (proof && proof.size > 8 * 1024 * 1024) {
-    alert('Please choose a file smaller than 8 MB.');
     return;
   }
 
@@ -1471,7 +1450,7 @@ function checkout() {
     depositRequired: '50%',
     depositStatus: 'Pending Deposit',
     orderStatus: 'Pending Deposit',
-    proofSelected: !!proof,
+    proofSelected: false,
     source: 'CRAFTSS_EG Website'
   };
 
@@ -1502,10 +1481,7 @@ function checkout() {
     '\nDelivery: calculated separately, if applicable.' +
     '\nPayment: InstaPay — 01007573479' +
     '\nDeposit policy: 50% of the displayed order total; delivery is calculated separately.' +
-    '\nTransfer screenshot: ' +
-    (proof
-      ? 'I have selected the screenshot and will attach it to this WhatsApp chat now.'
-      : 'I will send the screenshot in this WhatsApp chat after transferring the deposit.') +
+    '\nPayment confirmation: I will send the transfer screenshot in this WhatsApp chat after the order is reserved and the confirmed 50% deposit is transferred.' +
     (notes ? '\nNotes: ' + notes : '') +
     '\nGift packaging fee: ' + (isGift ? '150 EGP' : '0 EGP') +
     '\n\nPlease confirm delivery fees, if applicable.';
