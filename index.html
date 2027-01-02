@@ -309,6 +309,23 @@ body.lightbox-open{overflow:hidden}
   object-position: center bottom !important;
   transform: none !important;
 }
+
+/* GIFT MODE */
+.gift-mode-card{border:1px solid #31536a;background:linear-gradient(135deg,#102333,#0a141e);padding:14px;border-radius:4px}
+.gift-mode-toggle{display:flex!important;flex-direction:row!important;align-items:center;gap:11px;cursor:pointer;color:#eaf7ff!important}
+.gift-mode-toggle input{width:18px;height:18px;accent-color:#8fd8ff;flex:0 0 auto}
+.gift-icon{font-size:24px;color:#9fdfff}
+.gift-copy{display:flex;flex-direction:column;gap:4px}
+.gift-copy strong{font-size:11px;letter-spacing:.14em;color:#bceaff}
+.gift-copy small{font-size:10px;color:#aebdca;line-height:1.5}
+.gift-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid #29465a}
+.gift-fields[hidden]{display:none!important}
+.gift-fields label{display:flex;flex-direction:column;gap:6px;color:#d8eaf5;font-size:11px}
+.gift-fields input,.gift-fields textarea{width:100%;min-width:0;background:#080f16;border:1px solid #36546a;color:#fff;padding:11px;font:inherit;font-size:13px;border-radius:3px}
+.gift-fields textarea{resize:vertical}
+.gift-note{font-size:10px!important;color:#9db5c5!important;line-height:1.6;margin:0}
+@media(max-width:560px){.gift-fields{grid-template-columns:1fr}.gift-fields .wide{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -994,6 +1011,32 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
           </span>
         </div>
 
+        <div class="wide gift-mode-card">
+          <label class="gift-mode-toggle">
+            <input id="giftMode" type="checkbox" onchange="toggleGiftMode()">
+            <span class="gift-icon">✧</span>
+            <span class="gift-copy">
+              <strong>MAKE IT A GIFT</strong>
+              <small>Send your CRAFTSS piece to someone special.</small>
+            </span>
+          </label>
+          <div id="giftFields" class="gift-fields" hidden>
+            <label>
+              Recipient's name
+              <input id="giftRecipient" type="text" placeholder="Who is this gift for?">
+            </label>
+            <label>
+              Recipient's phone (optional)
+              <input id="giftPhone" type="tel" inputmode="tel" placeholder="Recipient contact number">
+            </label>
+            <label class="wide">
+              Gift message
+              <textarea id="giftMessage" rows="3" maxlength="240" placeholder="Write a personal message to include with the gift (max 240 characters)"></textarea>
+            </label>
+            <p class="gift-note wide">We'll mark this as a gift order and include your message with the order details. Please use the recipient's address in the delivery address field above.</p>
+          </div>
+        </div>
+
         <label class="wide">
           Payment method
           <select id="buyerPayment" required>
@@ -1217,6 +1260,21 @@ function removeItem(index) {
 }
 
 
+
+function toggleGiftMode() {
+  const enabled = document.getElementById('giftMode')?.checked || false;
+  const fields = document.getElementById('giftFields');
+  if (fields) fields.hidden = !enabled;
+  const recipient = document.getElementById('giftRecipient');
+  if (recipient) recipient.required = enabled;
+  if (!enabled) {
+    ['giftRecipient','giftPhone','giftMessage'].forEach(id => {
+      const field = document.getElementById(id);
+      if (field) field.value = '';
+    });
+  }
+}
+
 /* =========================
    CHECKOUT
 ========================= */
@@ -1243,6 +1301,11 @@ function checkout() {
   const notes =
     document.getElementById('buyerNotes').value.trim();
 
+  const isGift = document.getElementById('giftMode')?.checked || false;
+  const giftRecipient = document.getElementById('giftRecipient')?.value.trim() || '';
+  const giftPhone = document.getElementById('giftPhone')?.value.trim() || '';
+  const giftMessage = document.getElementById('giftMessage')?.value.trim() || '';
+
   const proof =
     document.getElementById('paymentProof').files[0];
 
@@ -1255,6 +1318,18 @@ function checkout() {
 
   if (!/^[+0-9\s()-]{8,20}$/.test(phone)) {
     alert('Please enter a valid phone number.');
+    return;
+  }
+
+  if (isGift && !giftRecipient) {
+    alert('Please enter the gift recipient name.');
+    document.getElementById('giftRecipient')?.focus();
+    return;
+  }
+
+  if (giftPhone && !/^[+0-9\s()-]{8,20}$/.test(giftPhone)) {
+    alert('Please enter a valid recipient phone number.');
+    document.getElementById('giftPhone')?.focus();
     return;
   }
 
@@ -1274,6 +1349,11 @@ function checkout() {
     address: address,
     items: bag.slice(),
     notes: notes,
+    isGift: isGift,
+    giftRecipient: isGift ? giftRecipient : '',
+    giftPhone: isGift ? giftPhone : '',
+    giftMessage: isGift ? giftMessage : '',
+    giftPackaging: isGift ? 'Gift order — please do not include prices in the package' : '',
     paymentMethod: 'InstaPay',
     instapayNumber: '01007573479',
     depositRequired: '50%',
@@ -1293,6 +1373,13 @@ function checkout() {
     '\nPhone: ' + phone +
     '\nGovernorate: ' + governorate +
     '\nAddress: ' + address +
+    (isGift
+      ? '\n\n✧ GIFT ORDER' +
+        '\nRecipient: ' + giftRecipient +
+        (giftPhone ? '\nRecipient phone: ' + giftPhone : '') +
+        '\nGift packaging: Please do not include prices in the package.' +
+        (giftMessage ? '\nGift message: ' + giftMessage : '\nGift message: No message provided.')
+      : '') +
     '\nPayment: InstaPay — 01007573479' +
     '\nDeposit policy: 50% of the agreed total is required to confirm the order.' +
     '\nTransfer screenshot: ' +
