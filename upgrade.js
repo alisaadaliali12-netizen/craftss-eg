@@ -923,3 +923,33 @@ detail.onchange=color.onchange=draw;
  style.textContent='.cart-open{overscroll-behavior:none}.drawer{touch-action:pan-y}.cartbox{overscroll-behavior:contain}';
  document.head.appendChild(style);
 })();
+
+
+/* NAVIGATION RELIABILITY FIX — SHOP / 3D ATELIER / CUSTOM */
+(function(){
+ function bindCraftssNavigation(){
+  const nav=document.querySelector('.navlinks');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a')];
+  const destinations=['#shop','#collections','#custom'];
+  const labels=['SHOP','3D ATELIER','CUSTOM'];
+  links.slice(0,3).forEach((link,index)=>{
+   link.setAttribute('href',destinations[index]);
+   link.textContent=labels[index];
+   link.removeAttribute('target');
+   link.addEventListener('click',function(event){
+    const target=document.getElementById(destinations[index].slice(1));
+    if(!target)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const header=document.querySelector('header');
+    const offset=(header?header.getBoundingClientRect().height:0)+12;
+    const top=window.scrollY+target.getBoundingClientRect().top-offset;
+    history.replaceState(null,'',destinations[index]);
+    window.scrollTo({top:Math.max(0,top),behavior:'auto'});
+   },true);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindCraftssNavigation,{once:true});
+ else bindCraftssNavigation();
+})();
