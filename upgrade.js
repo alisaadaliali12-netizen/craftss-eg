@@ -569,6 +569,7 @@ detail.onchange=color.onchange=draw;
   .museum-products .productactions{margin-top:auto!important;padding-top:18px}
   .museum-products>.product:nth-child(3) .productactions{margin-top:16px!important;padding-top:0!important}
   .museum-products>.product:nth-child(3){align-self:start!important;height:fit-content!important}
+  .museum-products>.product:nth-child(3)>.productbody{flex:0 0 auto!important}
   .museum-products .btn{box-shadow:0 0 24px #55bfff25}
   .museum-products .outlinebtn{border-color:#476c84!important}
   .museum-plinth{position:absolute;left:12%;right:12%;bottom:0;height:18px;pointer-events:none;background:linear-gradient(90deg,transparent,#6cb9e4 20%,#c1edff 50%,#6cb9e4 80%,transparent);filter:blur(8px);opacity:.45}
