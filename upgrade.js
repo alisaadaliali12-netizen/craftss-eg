@@ -33,7 +33,7 @@ window.removeItem=function(index){
 let fav=get('crFav');const arts=all('.products>article'),title=$('#shop h2');
 $('.navlinks').insertAdjacentHTML('beforeend','<a href="#garage">MY GARAGE</a>');
 arts.forEach((a,i)=>{const box=document.createElement('div');box.className='extra';
-box.innerHTML='<a class="outlinebtn" href="#p-'+i+'">VIEW PIECE</a><button class="outlinebtn" data-f></button>'+(i==1||i==3?'<button class="outlinebtn" data-w>SEE IT ON YOUR WALL</button>':'');
+box.innerHTML='<button class="outlinebtn" data-f></button>'+(i==1||i==3?'<button class="outlinebtn" data-w>SEE IT ON YOUR WALL</button>':'');
 a.querySelector('.productbody').append(box);
 const f=box.querySelector('[data-f]'),label=()=>f.textContent=fav.includes(i)?'♥ SAVED':'♡ SAVE';label();
 f.onclick=()=>{fav=fav.includes(i)?fav.filter(x=>x!=i):[...fav,i];set('crFav',fav);label();if(location.hash=='#garage')route()};
