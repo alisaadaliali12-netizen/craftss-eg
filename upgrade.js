@@ -649,3 +649,73 @@ detail.onchange=color.onchange=draw;
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
+
+
+/* MUSEUM WALKTHROUGH — scroll-driven 3D corridor */
+(function(){
+ const boot=()=>{
+  const hall=document.querySelector('#shop.museum-gallery');
+  const stage=document.querySelector('.museum-products');
+  if(!hall||!stage||stage.dataset.walkthroughReady)return;
+  stage.dataset.walkthroughReady='1';
+  const css=document.createElement('style');
+  css.id='craftss-museum-walkthrough-style';
+  css.textContent=`
+   #shop.museum-gallery{overflow:clip!important;perspective:1600px;perspective-origin:50% 42%}
+   #shop.museum-gallery:after{content:"";position:absolute;z-index:0;pointer-events:none;left:50%;top:300px;bottom:40px;width:min(76%,1100px);transform:translateX(-50%);background:linear-gradient(90deg,transparent 0%,rgba(86,164,204,.045) 18%,rgba(137,213,248,.10) 50%,rgba(86,164,204,.045) 82%,transparent 100%);border-left:1px solid #6eb5da22;border-right:1px solid #6eb5da22}
+   #shop.museum-gallery .sectionhead,#shop.museum-gallery .museum-products,#shop.museum-gallery .museum-scrollcue{position:relative;z-index:1}
+   .museum-products{display:flex!important;flex-direction:column!important;gap:clamp(90px,13vw,190px)!important;perspective:1400px;transform-style:preserve-3d;padding:55px 0 100px}
+   .museum-products>.product{width:min(100%,1060px)!important;min-height:500px!important;display:grid!important;grid-template-columns:1.08fr .92fr!important;align-items:stretch!important;transform-style:preserve-3d!important;transform:perspective(1400px) rotateY(var(--museum-y,0deg)) translateZ(var(--museum-z,0px)) translateY(var(--museum-lift,0px))!important;will-change:transform;backface-visibility:hidden}
+   .museum-products>.product:nth-child(odd){align-self:flex-start!important;transform-origin:12% 50%!important}
+   .museum-products>.product:nth-child(even){align-self:flex-end!important;transform-origin:88% 50%!important;grid-template-columns:.92fr 1.08fr!important}
+   .museum-products>.product:nth-child(even)>div:first-child{order:2}
+   .museum-products>.product:nth-child(even)>.productbody{order:1}
+   .museum-products>.product>div:first-child{height:100%!important;min-height:500px;display:flex;flex-direction:column;justify-content:flex-end}
+   .museum-products>.product .productbody{justify-content:center;min-width:0}
+   .museum-products>.product .museum-caption{position:relative;margin-top:auto}
+   .museum-products>.product:after{content:"";position:absolute;left:8%;right:8%;bottom:-42px;height:34px;pointer-events:none;background:radial-gradient(ellipse,rgba(100,190,239,.24),transparent 68%);filter:blur(10px);transform:rotateX(65deg);opacity:.7}
+   .museum-corridor-axis{position:absolute;z-index:0;top:420px;bottom:110px;left:50%;width:1px;pointer-events:none;background:linear-gradient(transparent,#6fbce2aa 12%,#6fbce233 88%,transparent);box-shadow:0 0 26px #62bce855}
+   .museum-corridor-axis:before,.museum-corridor-axis:after{content:"";position:absolute;left:50%;width:clamp(300px,78vw,1100px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#6fbce244,transparent)}
+   .museum-corridor-axis:before{top:16%}.museum-corridor-axis:after{bottom:16%}
+   .museum-tour-hud{transition:opacity .25s}
+   .museum-tour-hud span:after{content:" · WALKTHROUGH";color:#719bb4}
+   @media(max-width:800px){
+    .museum-products{gap:64px!important;padding:24px 0 70px}
+    .museum-products>.product,.museum-products>.product:nth-child(even){width:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-self:stretch!important;transform:perspective(900px) rotateY(var(--museum-y,0deg)) translateZ(var(--museum-z,0px)) translateY(var(--museum-lift,0px))!important}
+    .museum-products>.product:nth-child(even)>div:first-child,.museum-products>.product:nth-child(even)>.productbody{order:initial}
+    .museum-products>.product>div:first-child{min-height:0!important;height:auto!important}
+    .museum-products .mpower-stage,.museum-products .illuminated-stage,.museum-products .wood-stage,.museum-products .tableau-stage,.museum-products .miniature-stage,.museum-products .custom-neon-stage{height:clamp(260px,75vw,390px)!important}
+    .museum-corridor-axis{top:320px}
+   }
+   @media(prefers-reduced-motion:reduce){
+    .museum-products>.product,.museum-products>.product:nth-child(even){transform:none!important;will-change:auto;transition:none!important}
+   }
+  `;
+  document.head.appendChild(css);
+  const axis=document.createElement('div');axis.className='museum-corridor-axis';axis.setAttribute('aria-hidden','true');hall.insertBefore(axis,stage);
+  const cards=[...stage.querySelectorAll(':scope > .product')];
+  let scheduled=false;
+  const update=()=>{
+   scheduled=false;
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   const vh=window.innerHeight||800,center=vh*.52;
+   cards.forEach((card,index)=>{
+    const r=card.getBoundingClientRect();
+    const delta=(r.top+r.height*.5-center)/vh;
+    const depth=Math.max(-1,Math.min(1,delta));
+    const side=(index%2===0?1:-1);
+    const rotate=side*(Math.max(-1,Math.min(1,depth)))*3.2;
+    const z=(1-Math.min(1,Math.abs(depth)))*24;
+    const lift=Math.max(-5,Math.min(5,-depth*5));
+    card.style.setProperty('--museum-y',rotate.toFixed(2)+'deg');
+    card.style.setProperty('--museum-z',z.toFixed(1)+'px');
+    card.style.setProperty('--museum-lift',lift.toFixed(1)+'px');
+   });
+  };
+  const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}};
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  update();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
