@@ -1240,7 +1240,7 @@ function escapeHtml(text) {
 
 function getCartTotals() {
   const subtotal = bag.reduce(function(total, item) {
-    const matches = [...String(item).matchAll(/([\\d,]+)\\s*EGP/gi)];
+    const matches = [...String(item).matchAll(/([\d,]+)\s*EGP/gi)];
     if (!matches.length) return total;
     return total + Number(matches[matches.length - 1][1].replace(/,/g, ''));
   }, 0);
