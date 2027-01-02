@@ -35,6 +35,18 @@ wishlistLink.id='saved-wishlist-link';
 wishlistLink.innerHTML='SAVED TO WISHLIST <span id="saved-wishlist-count"></span>';
 const navBar=document.querySelector('.nav');
 if(navBar)navBar.insertBefore(wishlistLink,document.querySelector('.bag'));
+wishlistLink.addEventListener('click',event=>{event.preventDefault();if(location.hash!=='#saved-to-wishlist')history.pushState(null,'','#saved-to-wishlist');route()});
+document.querySelectorAll('.navlinks a').forEach(link=>link.addEventListener('click',event=>{
+ const target=link.getAttribute('href');
+ if(!target||!target.startsWith('#'))return;
+ event.preventDefault();
+ if(location.hash!==target)history.pushState(null,'',target);
+ route();
+ if(target==='#shop'||target==='#collections'||target==='#custom'){
+  const section=document.querySelector(target);
+  if(section)section.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+}));
 
 const wishlistStyle=document.createElement('style');
 wishlistStyle.textContent='#saved-wishlist .sectionhead{align-items:flex-end;margin-bottom:30px}#saved-wishlist .sectionhead h2{margin:8px 0;font-size:clamp(30px,4vw,48px)}#saved-wishlist .products{padding-top:0}#saved-wishlist-empty{padding:34px 0;text-align:center;border:1px dashed #34475a;color:#a9bac8}#saved-wishlist-link{display:inline-flex!important;align-items:center;color:#ccecff!important;white-space:nowrap;font-size:10px;letter-spacing:.13em;text-decoration:none;padding:10px 12px;border:1px solid #34475a;background:#0c141d;min-height:42px;position:relative;z-index:10}#saved-wishlist-link:hover{border-color:#9fd8ff;color:#9fd8ff!important}#saved-wishlist-count{color:#9fd8ff;font-size:10px;margin-left:4px}@media(max-width:800px){#saved-wishlist .sectionhead{align-items:flex-start;gap:16px;flex-direction:column}#saved-wishlist-link{font-size:9px;padding:8px}}';
@@ -45,7 +57,7 @@ arts.forEach((a,i)=>{const box=document.createElement('div');box.className='extr
 box.innerHTML='<button class="outlinebtn" type="button" data-f></button>'+(i==1||i==3?'<button class="outlinebtn" type="button" data-w>SEE IT ON YOUR WALL</button>':'');
 a.querySelector('.productbody').append(box);
 const f=box.querySelector('[data-f]');
-f.onclick=()=>{const alreadySaved=fav.includes(i);fav=alreadySaved?fav.filter(x=>x!==i):[...fav,i];set('crFav',fav);syncSaveButtons();if(location.hash==='#saved-to-wishlist'||location.hash==='#wishlist'||location.hash==='#garage')route()};
+f.onclick=(event)=>{if(event){event.preventDefault();event.stopPropagation()}const alreadySaved=fav.includes(i);fav=alreadySaved?fav.filter(x=>x!==i):[...fav,i];set('crFav',fav);syncSaveButtons();if(location.hash==='#saved-to-wishlist'||location.hash==='#wishlist'||location.hash==='#garage')route()};
 const w=box.querySelector('[data-w]');if(w)w.onclick=()=>{const img=[...a.querySelectorAll('img')].find(m=>m.style.display!=='none');if(img)room(img.src)};
 const g=a.firstElementChild;let x=0;g.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
 g.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)g.querySelectorAll('button')[d<0?1:0].click()})});
