@@ -1453,24 +1453,24 @@ function checkout() {
   const sheetsQueued = saveOrderToGoogleSheets(order);
 
   const message =
-    'NEW ORDER REQUEST — CRAFTSS_EG\\n' +
+    'NEW ORDER REQUEST — CRAFTSS_EG\n' +
     'Order ID: ' + orderId +
-    '\\n\\nORDER DETAILS' +
-    '\\n' + bag.map(function(item, index) { return (index + 1) + '. ' + item; }).join('\\n') +
-    '\\n\\nCUSTOMER DETAILS' +
-    '\\nName: ' + name +
-    '\\nPhone: ' + phone +
-    '\\nGovernorate: ' + governorate +
-    '\\nAddress: ' + address +
+    '\n\nORDER DETAILS' +
+    '\n' + bag.map(function(item, index) { return (index + 1) + '. ' + item; }).join('\n') +
+    '\n\nCUSTOMER DETAILS' +
+    '\nName: ' + name +
+    '\nPhone: ' + phone +
+    '\nGovernorate: ' + governorate +
+    '\nAddress: ' + address +
     (isGift
-      ? '\\n\\nGIFT PACKAGING' +
-        '\\nRecipient: ' + giftRecipient +
-        (giftPhone ? '\\nRecipient phone: ' + giftPhone : '') +
-        '\\nGift wrap + printed CRAFTSS_EG card: Included' +
-        '\\nGift message: ' + (giftMessage || 'No personal message') +
-        '\\nPlease do not include prices or invoice in the gift package.'
-      : '\\n\\nGift packaging: No') +
-    (notes ? '\\n\\nCustomer notes: ' + notes : '');
+      ? '\n\nGIFT PACKAGING' +
+        '\nRecipient: ' + giftRecipient +
+        (giftPhone ? '\nRecipient phone: ' + giftPhone : '') +
+        '\nGift wrap + printed CRAFTSS_EG card: Included' +
+        '\nGift message: ' + (giftMessage || 'No personal message') +
+        '\nPlease do not include prices or invoice in the gift package.'
+      : '\n\nGift packaging: No') +
+    (notes ? '\n\nCustomer notes: ' + notes : '');
 
   if (!sheetsQueued) {
     alert(
