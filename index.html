@@ -1017,7 +1017,7 @@ DELIVERY AVAILABLE TO ALL GOVERNORATES IN EGYPT · MADE FOR AUTOMOTIVE ENTHUSIAS
             <span class="gift-icon">✧</span>
             <span class="gift-copy">
               <strong>MAKE IT A GIFT · +150 EGP</strong>
-              <small>Premium gift packaging with a personal message. An additional 150 EGP will be added to your order.</small>
+              <small>Premium gift packaging + a printed CRAFTSS_EG gift card with your personal message. Add 150 EGP to your order.</small>
             </span>
           </label>
           <div id="giftFields" class="gift-fields" hidden>
@@ -1353,7 +1353,7 @@ function checkout() {
     giftRecipient: isGift ? giftRecipient : '',
     giftPhone: isGift ? giftPhone : '',
     giftMessage: isGift ? giftMessage : '',
-    giftPackaging: isGift ? 'Premium gift packaging' : '',
+    giftPackaging: isGift ? 'Premium gift packaging + printed CRAFTSS_EG branded gift card' : '',
     giftPackagingFee: isGift ? 150 : 0,
     paymentMethod: 'InstaPay',
     instapayNumber: '01007573479',
@@ -1379,9 +1379,10 @@ function checkout() {
         '\nRecipient: ' + giftRecipient +
         (giftPhone ? '\nRecipient phone: ' + giftPhone : '') +
         '\nGift packaging: Premium gift packaging (+150 EGP).' +
+        '\nPrinted CRAFTSS_EG branded gift card: Included.' +
         '\nPlease do not include prices in the package.' +
         '\nGift packaging fee: 150 EGP' +
-        (giftMessage ? '\nGift message: ' + giftMessage : '\nGift message: No message provided.')
+        (giftMessage ? '\nMessage to print on the gift card: ' + giftMessage : '\nGift card: Include a CRAFTSS_EG branded card without a personal message.')
       : '') +
     '\nPayment: InstaPay — 01007573479' +
     '\nDeposit policy: 50% of the agreed total is required to confirm the order.' +
