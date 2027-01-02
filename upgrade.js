@@ -501,3 +501,151 @@ detail.onchange=color.onchange=draw;
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeNeonEntry,{once:true});
  else removeNeonEntry();
 })();
+
+
+/* THE MUSEUM OF MACHINES — REALISTIC 3D EXPERIENCE */
+(function(){
+ const boot=()=>{
+  if(document.getElementById('craftss-museum'))return;
+  const main=document.querySelector('main');
+  const hero=document.querySelector('.hero');
+  const shop=document.getElementById('shop');
+  const products=document.querySelector('.products');
+  if(!main||!hero||!shop||!products)return;
+
+  const css=document.createElement('style');
+  css.id='craftss-museum-style';
+  css.textContent=`
+  :root{--museum-ice:#9cddff;--museum-blue:#3f9ed0;--museum-black:#05080d}
+  body{background:#05080d!important;color:#edf7ff}
+  body:before{opacity:.14!important}
+  .announcement{background:#07111c!important;color:#b8e7ff!important;border-bottom:1px solid #31536a!important}
+  header{background:rgba(4,8,14,.92)!important;border-bottom:1px solid #31536a!important}
+  .museum-navmark{font-size:9px;letter-spacing:.2em;color:#8bbbd8;margin-left:12px;white-space:nowrap}
+  .museum-hero{position:relative!important;display:flex!important;align-items:center!important;min-height:min(780px,86svh)!important;padding:clamp(44px,8vw,110px) max(22px,calc((100% - 1220px)/2)) 90px!important;overflow:hidden!important;isolation:isolate!important;background:radial-gradient(ellipse at 50% 55%,#18364b 0%,#0a1723 38%,#05080d 78%)!important}
+  .museum-hero .heroimage{position:absolute!important;inset:0!important;height:100%!important;z-index:-2!important;opacity:.42!important;border:0!important}
+  .museum-hero .heroimage img{object-fit:cover!important;filter:grayscale(.35) saturate(.7) contrast(1.2)!important;opacity:.62!important}
+  .museum-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(3,7,12,.96),rgba(3,7,12,.48) 58%,rgba(3,7,12,.18)),linear-gradient(0deg,#05080d 0%,transparent 35%); }
+  .museum-hero:after{content:"";position:absolute;left:50%;top:-20%;width:min(68vw,900px);height:125%;transform:translateX(-50%);z-index:-1;pointer-events:none;background:conic-gradient(from 180deg at 50% 0%,transparent 0 38deg,rgba(104,195,245,.10) 42deg,transparent 48deg 132deg,rgba(104,195,245,.10) 138deg,transparent 144deg);filter:blur(14px)}
+  .museum-hero>div:first-child{width:min(760px,100%)!important;padding:0!important}
+  .museum-hero .eyebrow{color:#a9e3ff!important;letter-spacing:.36em!important}
+  .museum-hero h1{font-size:clamp(48px,8.7vw,112px)!important;line-height:.88!important;letter-spacing:-.075em!important;text-transform:uppercase!important;font-weight:780!important;margin:22px 0!important}
+  .museum-hero h1 span{color:#9cddff!important;text-shadow:0 0 36px #5cbcff55}
+  .museum-hero p{max-width:560px!important;color:#c3d5e2!important;font-size:14px!important;line-height:1.9!important}
+  .museum-hero .actions{margin-top:30px!important}
+  .museum-enter{display:inline-flex;align-items:center;gap:13px;padding:15px 22px;border:1px solid #8dd8ff;background:linear-gradient(110deg,#bdeaff,#68c7fa);color:#06121b;font-size:10px;font-weight:900;letter-spacing:.17em;cursor:pointer;box-shadow:0 0 34px #54bfff35}
+  .museum-enter:after{content:"↗";font-size:16px}
+  .museum-outline{background:rgba(4,13,22,.6)!important;border-color:#547b96!important;color:#e6f5ff!important}
+  .museum-floorline{position:absolute;left:0;right:0;bottom:0;height:140px;pointer-events:none;opacity:.42;background:linear-gradient(180deg,transparent,#07111b),repeating-linear-gradient(90deg,transparent 0 79px,rgba(132,204,239,.12) 80px),repeating-linear-gradient(0deg,transparent 0 49px,rgba(132,204,239,.10) 50px);mask-image:linear-gradient(transparent,#000)}
+  .museum-portal-label{position:absolute;right:clamp(20px,5vw,80px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:#a8d9f3;font-size:9px;letter-spacing:.35em;opacity:.8}
+  #shop.museum-gallery{width:100%;max-width:none;padding:80px max(22px,calc((100% - 1220px)/2)) 100px!important;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 0%,#17354a 0%,#091521 32%,#05080d 78%)!important;overflow:hidden}
+  #shop.museum-gallery:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:linear-gradient(90deg,transparent 49.8%,#6fc7f0 50%,transparent 50.2%),repeating-linear-gradient(90deg,transparent 0 119px,rgba(115,186,222,.12) 120px),linear-gradient(180deg,transparent 72%,#05080d)}
+  #shop.museum-gallery .sectionhead{max-width:1220px;margin:0 auto 52px;border:0;align-items:end}
+  #shop.museum-gallery .sectionhead h2{font-size:clamp(34px,5vw,64px)!important;letter-spacing:-.065em!important;text-transform:uppercase}
+  #shop.museum-gallery .sectionhead .eyebrow{letter-spacing:.3em}
+  #shop.museum-gallery .sectionhead .muted{max-width:460px;color:#9bb7c9}
+  .museum-gallery-heading{display:flex;align-items:center;gap:14px;color:#a9defb;font-size:9px;letter-spacing:.28em;margin-bottom:13px}
+  .museum-gallery-heading:before,.museum-gallery-heading:after{content:"";height:1px;background:linear-gradient(90deg,transparent,#5f9cbd);width:45px}
+  .museum-gallery-heading:after{background:linear-gradient(90deg,#5f9cbd,transparent);width:90px}
+  .museum-architecture{position:absolute;left:0;right:0;top:230px;height:380px;pointer-events:none;z-index:-1;perspective:800px;opacity:.6}
+  .museum-architecture:before{content:"";position:absolute;left:8%;right:8%;top:0;height:100%;transform:rotateX(58deg);transform-origin:top;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(108,189,229,.14) 120px),repeating-linear-gradient(0deg,transparent 0 69px,rgba(108,189,229,.12) 70px);border:1px solid #24445a;box-shadow:0 0 90px #398ab322}
+  .museum-products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(22px,4vw,54px)!important;align-items:stretch!important;perspective:1400px}
+  .museum-products>.product{position:relative!important;display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important;align-self:stretch!important;overflow:hidden!important;border:1px solid rgba(108,173,208,.4)!important;background:linear-gradient(150deg,rgba(18,37,52,.98),rgba(5,11,18,.99))!important;box-shadow:0 24px 70px #0009, inset 0 1px #b8eaff12!important;transform:none!important;transition:transform .45s,border-color .45s,box-shadow .45s!important}
+  .museum-products>.product:before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;z-index:4;background:linear-gradient(90deg,transparent,#b9eaff,transparent);box-shadow:0 0 20px #8bd8ff}
+  .museum-products>.product:hover{transform:translateY(-8px)!important;border-color:#8dd8ff!important;box-shadow:0 34px 90px #000b,0 0 36px #55baff20!important}
+  .museum-products>.product>div:first-child{position:relative!important;overflow:hidden!important;background:#04080d!important;border-bottom:1px solid #284a61!important}
+  .museum-products .mpower-stage,.museum-products .illuminated-stage,.museum-products .wood-stage,.museum-products .tableau-stage,.museum-products .miniature-stage,.museum-products .custom-neon-stage{height:clamp(250px,30vw,390px)!important;aspect-ratio:auto!important}
+  .museum-products .mpower-slide,.museum-products .illuminated-slide,.museum-products .wood-slide,.museum-products .tableau-slide,.museum-products .miniature-slide,.museum-products .custom-neon-slide{object-fit:cover!important;filter:saturate(.78) contrast(1.08)!important}
+  .museum-products .productbody{padding:clamp(20px,3vw,34px)!important;display:flex;flex-direction:column;flex:1}
+  .museum-products .tag{color:#9bdcff!important;letter-spacing:.24em!important}
+  .museum-products h3{color:#eff8ff!important;font-size:clamp(22px,2.5vw,32px)!important;letter-spacing:-.045em!important}
+  .museum-products p{color:#a9bdcb!important;line-height:1.8!important}
+  .museum-products .price{color:#bdeaff!important}
+  .museum-products .field select,.museum-products .field input{background:#07131e!important;border-color:#31536a!important}
+  .museum-products .productactions{margin-top:auto!important;padding-top:18px}
+  .museum-products .btn{box-shadow:0 0 24px #55bfff25}
+  .museum-products .outlinebtn{border-color:#476c84!important}
+  .museum-plinth{position:absolute;left:12%;right:12%;bottom:0;height:18px;pointer-events:none;background:linear-gradient(90deg,transparent,#6cb9e4 20%,#c1edff 50%,#6cb9e4 80%,transparent);filter:blur(8px);opacity:.45}
+  .museum-exhibit-number{position:absolute;top:16px;left:16px;z-index:5;padding:7px 10px;background:#06111bdc;border:1px solid #5c91af;color:#bdeaff;font-size:9px;letter-spacing:.18em;backdrop-filter:blur(8px)}
+  .museum-caption{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 18px;background:linear-gradient(90deg,#0c1a27,#07111b);color:#93b7cc;font-size:9px;letter-spacing:.16em;border-top:1px solid #284a61}
+  .museum-caption span:last-child{color:#b9e8ff}
+  .museum-scrollcue{display:flex;align-items:center;justify-content:center;gap:12px;margin:34px auto 0;color:#8ebbd5;font-size:9px;letter-spacing:.25em}
+  .museum-scrollcue:before,.museum-scrollcue:after{content:"";height:1px;width:50px;background:linear-gradient(90deg,transparent,#568ba8)}
+  .museum-scrollcue:after{transform:scaleX(-1)}
+  #collections,#custom{position:relative}
+  #collections .collection,#custom .customband{border-color:#31536a!important;background:linear-gradient(145deg,#11283a,#07111b)!important}
+  .museum-reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .museum-reveal.museum-visible{opacity:1;transform:none}
+  .museum-tour-hud{position:fixed;right:18px;bottom:18px;z-index:1000;display:flex;gap:8px;align-items:center;padding:10px 12px;background:rgba(5,14,23,.88);border:1px solid #426b84;backdrop-filter:blur(14px);color:#c9eaff;font-size:9px;letter-spacing:.14em;box-shadow:0 12px 35px #0008}
+  .museum-tour-hud button{border:0;background:transparent;color:#bdeaff;font-size:10px;cursor:pointer;letter-spacing:.12em}
+  .museum-tour-hud i{display:block;width:6px;height:6px;border-radius:50%;background:#8bd8ff;box-shadow:0 0 12px #8bd8ff}
+  @media(max-width:800px){
+   .museum-hero{min-height:74svh!important;padding:60px 22px 70px!important}
+   .museum-portal-label{display:none}
+   #shop.museum-gallery{padding:55px 16px 70px!important}
+   .museum-products{grid-template-columns:1fr!important;gap:28px!important}
+   .museum-products .mpower-stage,.museum-products .illuminated-stage,.museum-products .wood-stage,.museum-products .tableau-stage,.museum-products .miniature-stage,.museum-products .custom-neon-stage{height:clamp(260px,75vw,390px)!important}
+   .museum-tour-hud{right:10px;bottom:10px}
+  }
+  @media(prefers-reduced-motion:reduce){.museum-reveal{opacity:1;transform:none;transition:none}.museum-products>.product{transition:none!important}}
+  `;
+  document.head.appendChild(css);
+
+  hero.classList.add('museum-hero');
+  const heroBody=hero.querySelector(':scope > div:first-child');
+  if(heroBody){
+   heroBody.innerHTML=`
+    <div class="eyebrow">CRAFTSS_EG PRESENTS · A DIGITAL EXHIBITION</div>
+    <h1>THE MUSEUM<br><span>OF MACHINES.</span></h1>
+    <p>Where automotive passion becomes art. Explore a collection of illuminated pieces, sculptural forms and custom creations — each one crafted to be experienced.</p>
+    <div class="actions"><a class="museum-enter" href="#shop">ENTER THE EXHIBITION</a><a class="btn alt museum-outline" href="#custom">COMMISSION A PIECE</a></div>
+   `;
+  }
+  const floor=document.createElement('div');floor.className='museum-floorline';hero.appendChild(floor);
+  const portal=document.createElement('div');portal.className='museum-portal-label';portal.textContent='EXHIBITION 001 · AUTOMOTIVE ART';hero.appendChild(portal);
+
+  shop.classList.add('museum-gallery');
+  shop.querySelector('.sectionhead').innerHTML=`
+   <div>
+    <div class="museum-gallery-heading">THE PERMANENT COLLECTION</div>
+    <div class="eyebrow">EXHIBITION HALL · 001—006</div>
+    <h2>Explore the exhibits.</h2>
+    <div class="muted">Six pieces. Six interpretations of automotive passion. Select an exhibit to explore its details and make it yours.</div>
+   </div>
+  `;
+  products.classList.add('museum-products');
+  const architecture=document.createElement('div');architecture.className='museum-architecture';architecture.setAttribute('aria-hidden','true');shop.insertBefore(architecture,products);
+  [...products.querySelectorAll(':scope > .product')].forEach((card,index)=>{
+   card.classList.add('museum-reveal');
+   const gallery=card.querySelector(':scope > div:first-child');
+   if(gallery){
+    const number=document.createElement('div');number.className='museum-exhibit-number';number.textContent='EXHIBIT · '+String(index+1).padStart(2,'0');
+    gallery.appendChild(number);
+    const plinth=document.createElement('div');plinth.className='museum-plinth';gallery.appendChild(plinth);
+    const caption=document.createElement('div');caption.className='museum-caption';
+    caption.innerHTML='<span>CRAFTSS DIGITAL ARCHIVE</span><span>OBJECT '+String(index+1).padStart(3,'0')+'</span>';
+    gallery.appendChild(caption);
+   }
+  });
+  const cue=document.createElement('div');cue.className='museum-scrollcue';cue.textContent='CONTINUE EXPLORING';shop.appendChild(cue);
+
+  const nav=document.querySelector('.navlinks');
+  if(nav){
+   nav.innerHTML='<a href="#shop">THE EXHIBITION</a><a href="#collections">COLLECTIONS</a><a href="#custom">COMMISSION</a>';
+   const mark=document.createElement('span');mark.className='museum-navmark';mark.textContent='MUSEUM · 001';nav.appendChild(mark);
+  }
+  const logo=document.querySelector('.logo');
+  if(logo)logo.setAttribute('aria-label','CRAFTSS_EG Museum of Machines');
+
+  const hud=document.createElement('div');hud.className='museum-tour-hud';hud.innerHTML='<i></i><span>EXHIBITION MODE</span><button type="button" aria-label="Back to entrance">↑ ENTRANCE</button>';
+  document.body.appendChild(hud);
+  hud.querySelector('button').addEventListener('click',()=>hero.scrollIntoView({behavior:'smooth',block:'start'}));
+
+  const reveals=[...shop.querySelectorAll('.museum-reveal')];
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('museum-visible');io.unobserve(entry.target)}}),{threshold:.12});
+   reveals.forEach(card=>io.observe(card));
+  }else reveals.forEach(card=>card.classList.add('museum-visible'));
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
